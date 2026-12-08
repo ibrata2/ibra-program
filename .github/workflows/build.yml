@@ -37,6 +37,12 @@ jobs:
           npm version "1.0.${{ github.run_number }}" --no-git-tag-version
           echo "VER=1.0.${{ github.run_number }}" >> "$GITHUB_ENV"
 
+      - name: Create version tag
+        shell: bash
+        run: |
+          git tag "v${VER}" "${GITHUB_SHA}"
+          git push origin "v${VER}"
+
       - name: Build installer and publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
