@@ -2,7 +2,7 @@
  "schema": 1,
  "owner": "ibrata2",
  "site": "https://ibraprogram.netlify.app/",
- "generatedAt": "2026-12-08T09:43:27+00:00",
+ "generatedAt": "2026-12-08T17:11:28+00:00",
  "apps": [
   {
    "repo": "ibra-program",
@@ -12,11 +12,11 @@
    "about": "متجر برامج IBRA PROGRAM للويندوز — يجمع كل برامجي بمكان واحد: الاسم، الأيقونة، صور البرنامج، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة. والبرنامج يحدّث نفسه.\n\n• كل ساعة يفحص مستودعاتي؛ أي إصدار فيه ملف ويندوز (‎.exe / .msi / .zip) يظهر لحاله، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الويندوز»).\n• تخصيص اختياري لأي برنامج بملف ibra-windows.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden, regName).",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-08T09:41:39Z",
-   "version": "v1.0.5",
-   "releaseName": "IBRA PROGRAM v1.0.5",
-   "releaseNotes": "IBRA PROGRAM v1.0.5\nمتجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.\nحمّل IBRA-PROGRAM-Setup-1.0.5.exe وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
-   "releasedAt": "2026-12-08T09:42:32Z",
+   "pushedAt": "2026-12-08T17:08:59Z",
+   "version": "v1.0.6",
+   "releaseName": "IBRA PROGRAM v1.0.6",
+   "releaseNotes": "IBRA PROGRAM v1.0.6\nمتجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.\nحمّل IBRA-PROGRAM-Setup-1.0.6.exe وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
+   "releasedAt": "2026-12-08T17:10:36Z",
    "platforms": [
     "windows"
    ],
@@ -38,18 +38,18 @@
    },
    "files": [
     {
-     "name": "IBRA-PROGRAM-Setup-1.0.5.exe",
-     "url": "https://github.com/ibrata2/ibra-program/releases/download/v1.0.5/IBRA-PROGRAM-Setup-1.0.5.exe",
-     "size": 123490745,
+     "name": "IBRA-PROGRAM-Setup-1.0.6.exe",
+     "url": "https://github.com/ibrata2/ibra-program/releases/download/v1.0.6/IBRA-PROGRAM-Setup-1.0.6.exe",
+     "size": 123492646,
      "type": "installer",
-     "id": 849772628
+     "id": 851437804
     }
    ],
-   "size": 123490745,
-   "versionName": "1.0.5",
+   "size": 123492646,
+   "versionName": "1.0.6",
    "_exeIcon": null,
    "_relIcon": null,
-   "_fileId": 849772628,
+   "_fileId": 851437804,
    "regName": ""
   },
   {
@@ -60,11 +60,11 @@
    "about": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن، ويخليك تحذف بالتحديد بعد ما تشوف الملفات.\n\nالمميزات\n• محلل المساحة: فحص سريع لأي مجلد أو قرص (افتراضياً C:\\Users) مع خريطة مرئية للأحجام، تنقل بين المجلدات، ملفات كل مجلد، وتفاصيل كاملة (الحجم، عدد الملفات، آخر تعديل).\n• شرح لكل مجلد: قاعدة معرفة تقول شنو هذا المجلد (AppData، كاش كروم، مشاريع كاب كات، نسخ الآيفون...) وتصنيفه: آمن / راجعه / لا تحذفه / نظام.\n• المؤقتة والكاش: Temp، كاش المتصفحات، كرت الشاشة، تقارير الأعطال، تحديثات ويندوز، سلة المحذوفات، تيليكرام، ديسكورد، npm/pip/Gradle...\n• تحميلات تلقائية بدون علمك: نموذج الذكاء حق كروم (Gemini Nano) مع زر منع التحميل التلقائي، نماذج Edge، نسخ الآيفون الاحتياطية (iTunes / Apple Devices)، تحديثات IPSW، ملفات 3uTools، كاش أوفيس.\n• المونتاج والتصميم: كاش ومسودات CapCut (كل مشروع لوحده بحجمه وتاريخه)، كاش Adobe (بريمير، أفتر، فوتوشوب، Camera Raw) والحفظ التلقائي والمعاينات.\n• الملفات الكبيرة: أكبر 1500 ملف مع فلترة حسب النوع والحجم والعمر والبحث.\n• اقتراحات ذكية: node_modules والبيئات البرمجية القديمة، ملفات ISO والمثبتات الضخمة، أكبر مجلدات AppData.\n• حذف آمن: تأكيد يعرض كل العناصر، اختيار سلة المحذوفات أو حذف نهائي، حماية مجلدات النظام، تخطي الاختصارات والـ Junction، وسجل لكل عملية حذف.\n• مخلفات التثبيت (Windows Installer Cleaner): يفحص C:\\Windows\\Installer بمحرك مستقل — Windows Installer API (ProductsEx / PatchesEx عبر كائن COM الرسمي، بكل السياقات والحسابات، 32 و64 بت) + تحقق ثاني من سجل الويندوز. لا يستخدم Win32_Product. التصنيف: مستخدمة / يتيمة محتملة / مستثناة / غير معروفة. أي فحص ناقص",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-08T09:37:48Z",
-   "version": "v2.0.0",
-   "releaseName": "IBRA CLEAN UP 2.0.0",
-   "releaseNotes": "IBRA CLEAN UP 2.0.0 — آخر إصدار\n\nالجديد\n• فحص شامل بضغطة وحدة من الرئيسية: يفحص الكاش والمؤقتة وملفات النظام الكبيرة ومخلفات التثبيت، ويرتبها من الأكبر، مع زر «نظّف الآمن كله».\n• تحرير المساحة صار قسم واحد، وانضافت له مكونات ويندوز الكبيرة:\n• ملف السبات hiberfil.sys: إيقاف أو تصغير أو إرجاع.\n• نقاط استعادة النظام: تخلي آخر نقطة بس أو تحدد حد أعلى للمساحة.\n• مخزن WinSxS: تحليل وتنظيف بأداة DISM الرسمية مع شريط تقدم.\n• Windows.old: حذف بأداة تنظيف ويندوز الرسمية.\n• مركز الاستعادة: السجل، تغييرات النظام (مع زر رجّعه)، نسخ مخلفات التثبيت، ونسخ حذف البرامج، كلها بمكان واحد.\n• محلل المساحة صار بتبويبات: المجلدات، الملفات الكبيرة، أنواع الملفات، الاقتراحات.\n• بعد الحذف لسلة المحذوفات يطلع زر «تفريغ السلة».\n• البرنامج يشتغل كمسؤول تلقائياً حتى تشتغل كل الأدوات.\n• إصلاح: كاش أدوبي المؤقت كان ينحسب مرتين.\n\nالتثبيت\n1. حمّل IBRA-CLEAN-UP-Setup-2.0.0.exe وشغّله.\n2. إذا طلع تحذير SmartScreen اضغط \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".\n3. التحديثات القادمة تكدر تنصبها من داخل البرنامج (الإعدادات ← تحديث البرنامج).\n\nالملف: IBRA-CLEAN-UP-Setup-2.0.0.exe — 81 MB — ويندوز 10/11 (64-bit)\n\nSHA-256: ddc843d48655eefb0bf08e375a5e4951c16bf5b3b709018a7fec3da025d61a6e\n\nبرمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/",
-   "releasedAt": "2026-12-08T09:37:49Z",
+   "pushedAt": "2026-12-08T13:42:09Z",
+   "version": "v2.0.3",
+   "releaseName": "IBRA CLEAN UP 2.0.3",
+   "releaseNotes": "IBRA CLEAN UP 2.0.3 — آخر إصدار\n\nإصلاح\n• رسالة «Error opening file for writing» بالتنصيب فوق نسخة شغّالة: ملف التثبيت صار يسكّر البرنامج بنفسه حتى لو جان شغّال كمسؤول (يطلب موافقة ويندوز مرة وحدة).\n• نفس إصلاحات 2.0.2: مخلفات التثبيت، تقرير WinSxS، ملف السبات، حماية Windows.old، تأكيد تفريغ السلة.\n\nالتثبيت\n1. حمّل IBRA-CLEAN-UP-Setup-2.0.3.exe وشغّله.\n2. إذا طلع تحذير SmartScreen اضغط \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".\n3. البرنامج يطلب صلاحيات المسؤول عند الفتح — وافق عليها.\n\nالملف: IBRA-CLEAN-UP-Setup-2.0.3.exe — 81 MB — ويندوز 10/11 (64-bit)\n\nSHA-256: a41f20f406e6d53d6ae903c7008105e7afdb41c51d585872872f1ce1a6ceda44\n\nبرمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/",
+   "releasedAt": "2026-12-08T13:42:10Z",
    "platforms": [
     "windows"
    ],
@@ -82,18 +82,225 @@
    },
    "files": [
     {
-     "name": "IBRA-CLEAN-UP-Setup-2.0.0.exe",
-     "url": "https://github.com/ibrata2/ibra-clean-up/releases/download/v2.0.0/IBRA-CLEAN-UP-Setup-2.0.0.exe",
-     "size": 84409488,
+     "name": "IBRA-CLEAN-UP-Setup-2.0.3.exe",
+     "url": "https://github.com/ibrata2/ibra-clean-up/releases/download/v2.0.3/IBRA-CLEAN-UP-Setup-2.0.3.exe",
+     "size": 84443246,
      "type": "installer",
-     "id": 849756023
+     "id": 850636925
     }
    ],
-   "size": 84409488,
-   "versionName": "2.0.0",
+   "size": 84443246,
+   "versionName": "2.0.3",
    "_exeIcon": null,
    "_relIcon": null,
-   "_fileId": 849756023,
+   "_fileId": 850636925,
+   "regName": ""
+  },
+  {
+   "repo": "ibdm-pro",
+   "kind": "windows",
+   "name": "IBDM PRO",
+   "description": "مدير تحميل لـ Windows يحمّل كل أنواع الملفات: برامج، ملفات مضغوطة، مستندات، صور، صوت وفيديو — بسرعة على عدة اتصالات.",
+   "about": "مدير تحميل لـ Windows يحمّل كل أنواع الملفات: برامج، ملفات مضغوطة، مستندات، صور، صوت وفيديو — بسرعة على عدة اتصالات.\n\nبرمجة و تطوير ابراهيم الخزرجي\n\nالتحميل\nآخر إصدار: IBRA-Download-Manager-Setup.exe\n(إذا طلع تحذير Windows: More info ← Run anyway)\n\nالمميزات\n• يحمّل أي ملف: برامج (exe، msi، apk)، ملفات مضغوطة (zip، rar، 7z)، مستندات (pdf، docx…)، صور، صوت، فيديو، ISO — من أي رابط.\n• التقاط التحميلات من أي موقع: إضافة للمتصفح (Chrome / Edge) توقف تحميل المتصفح وترسل الملف للبرنامج.\n• نافذة «معلومات الملف» قبل التحميل: الاسم، الحجم، النوع، هل يدعم التحميل المجزأ، والمساحة المتوفرة — وتختار وين ينحفظ.\n• تحميل سريع بعدة اتصالات (حتى 32 اتصال لكل ملف) مع إيقاف واستئناف حتى بعد إطفاء الجهاز.\n• صوت فقط: MP3 أو M4A بالجودة الأصلية.\n• مجلد خاص للبرنامج التنزيلات\\IBRA Download Manager وبداخله مجلد لكل نوع: Video، Audio، Compressed، Programs، Documents، Images، Torrent، Other — وتقدر تغيّر الأنواع والمجلدات.\n• تتحكم بالملفات التي يلتقطها: قائمة الامتدادات، الحد الأدنى للحجم، ومواقع يتركها للمتصفح.\n• زر «تحميل هذا الفيديو» يظهر فوق أي فيديو بالصفحة، وقائمة زر يمين «تحميل بواسطة IBRA Download Manager».\n• حد أقصى للسرعة، عدد التحميلات بنفس الوقت، تشغيل مع Windows، إشعار عند الاكتمال.\n\nالبناء\nكل دفع (push) لـ main يشغّل اختبارات المحرك الحقيقية ثم يبني البرنامج والمثبّت وينشر إصدار جديد تلقائياً.\n• src/IbdmPro.Core — محرك التحميل (يُختبر على Linux بـ tests/run.sh)\n• src/IbdmPro.App — واجهة Windows (WPF، عربي من اليمين لليسار)\n• extension — إضافة المتصفح\n• installer — مثبّت Inno Setup بالعربي",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-08T11:54:10Z",
+   "version": "v1.0.117",
+   "releaseName": "IBRA Download Manager 1.0.117",
+   "releaseNotes": "IBRA Download Manager 1.0.117\nمدير تحميل — برمجة و تطوير ابراهيم الخزرجي\n\nالتثبيت: حمّل IBRA-Download-Manager-1.0.117.zip، فكّه وشغّل ملف التثبيت اللي بداخله (وبيه ملف تعليمات التثبيت). أو حمّل ملف التثبيت مباشرة IBRA-Download-Manager-Setup-1.0.117.exe. إذا طلع تحذير Windows: More info ← Run anyway.\n\nإضافة المتصفح: موجودة داخل البرنامج (زر «الإضافة» بالأعلى يشرح الخطوات)، أو حمّل IBRA-Download-Manager-Extension.zip وفكّه ثم من chrome://extensions فعّل Developer mode ← Load unpacked.\nبعد كل تحديث اضغط ⟳ على بطاقة الإضافة.\n\nأندرويد: حمّل IBRA-Download-Manager-Android-arm64.apk (أغلب الهواتف)، أو ‑armv7.apk للهواتف القديمة، وثبّته.\nشاشة السيارة (أندرويد): IBRA-Download-Manager-Android-Car-arm64.apk، أو ‑Car-armv7.apk للشاشات القديمة — واجهة عرضية تناسب شاشة السيارة، وتتنصب ويا تطبيق الموبايل.\nماك: IBRA-Download-Manager-1.0.117-mac-arm64.dmg لأجهزة Apple (M1، M2، M3، M4…)، أو ‑mac-x64.dmg لأجهزة Intel. افتحه واسحب البرنامج على Applications، وأول مرة: إعدادات النظام ← الخصوصية والأمان ← «فتح على أي حال». إضافة Safari تنزل ويا البرنامج.\nآيفون: IBRA-Download-Manager-iPhone-unsigned.ipa غير موقّع — وقّعه وثبّته بأداة مثل Sideloadly أو AltStore.",
+   "releasedAt": "2026-12-08T11:49:04Z",
+   "platforms": [
+    "android",
+    "ios",
+    "mac",
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibdm-pro/main/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+   "screenshots": [],
+   "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-Download-Manager-1.0.117-mac-arm64.dmg",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-1.0.117-mac-arm64.dmg",
+     "size": 199391632,
+     "platform": "mac",
+     "version": "v1.0.117"
+    },
+    {
+     "name": "IBRA-Download-Manager-1.0.117-mac-x64.dmg",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-1.0.117-mac-x64.dmg",
+     "size": 220882910,
+     "platform": "mac",
+     "version": "v1.0.117"
+    },
+    {
+     "name": "IBRA-Download-Manager-Android-arm64.apk",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-Android-arm64.apk",
+     "size": 61861584,
+     "platform": "android",
+     "version": "v1.0.117"
+    },
+    {
+     "name": "IBRA-Download-Manager-Android-armv7.apk",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-Android-armv7.apk",
+     "size": 55208768,
+     "platform": "android",
+     "version": "v1.0.117"
+    },
+    {
+     "name": "IBRA-Download-Manager-Android-Car-arm64.apk",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-Android-Car-arm64.apk",
+     "size": 61861596,
+     "platform": "android",
+     "version": "v1.0.117"
+    },
+    {
+     "name": "IBRA-Download-Manager-Android-Car-armv7.apk",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-Android-Car-armv7.apk",
+     "size": 55208780,
+     "platform": "android",
+     "version": "v1.0.117"
+    },
+    {
+     "name": "IBRA-Download-Manager-iPhone-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-iPhone-unsigned.ipa",
+     "size": 3781910,
+     "platform": "ios",
+     "version": "v1.0.117"
+    },
+    {
+     "name": "IBRA-Download-Manager-mac-arm64-app.zip",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-mac-arm64-app.zip",
+     "size": 185601705,
+     "platform": "mac",
+     "version": "v1.0.117"
+    },
+    {
+     "name": "IBRA-Download-Manager-mac-x64-app.zip",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-mac-x64-app.zip",
+     "size": 202869016,
+     "platform": "mac",
+     "version": "v1.0.117"
+    }
+   ],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibdm-pro/main/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "shots": [],
+    "about": "مدير تحميل لـ Windows يحمّل كل أنواع الملفات: برامج، ملفات مضغوطة، مستندات، صور، صوت وفيديو — بسرعة على عدة اتصالات.\n\nبرمجة و تطوير ابراهيم الخزرجي\n\nالتحميل\nآخر إصدار: IBRA-Download-Manager-Setup.exe\n(إذا طلع تحذير Windows: More info ← Run anyway)\n\nالمميزات\n• يحمّل أي ملف: برامج (exe، msi، apk)، ملفات مضغوطة (zip، rar، 7z)، مستندات (pdf، docx…)، صور، صوت، فيديو، ISO — من أي رابط.\n• التقاط التحميلات من أي موقع: إضافة للمتصفح (Chrome / Edge) توقف تحميل المتصفح وترسل الملف للبرنامج.\n• نافذة «معلومات الملف» قبل التحميل: الاسم، الحجم، النوع، هل يدعم التحميل المجزأ، والمساحة المتوفرة — وتختار وين ينحفظ.\n• تحميل سريع بعدة اتصالات (حتى 32 اتصال لكل ملف) مع إيقاف واستئناف حتى بعد إطفاء الجهاز.\n• صوت فقط: MP3 أو M4A بالجودة الأصلية.\n• مجلد خاص للبرنامج التنزيلات\\IBRA Download Manager وبداخله مجلد لكل نوع: Video، Audio، Compressed، Programs، Documents، Images، Torrent، Other — وتقدر تغيّر الأنواع والمجلدات.\n• تتحكم بالملفات التي يلتقطها: قائمة الامتدادات، الحد الأدنى للحجم، ومواقع يتركها للمتصفح.\n• زر «تحميل هذا الفيديو» يظهر فوق أي فيديو بالصفحة، وقائمة زر يمين «تحميل بواسطة IBRA Download Manager».\n• حد أقصى للسرعة، عدد التحميلات بنفس الوقت، تشغيل مع Windows، إشعار عند الاكتمال.\n\nالبناء\nكل دفع (push) لـ main يشغّل اختبارات المحرك الحقيقية ثم يبني البرنامج والمثبّت وينشر إصدار جديد تلقائياً.\n• src/IbdmPro.Core — محرك التحميل (يُختبر على Linux بـ tests/run.sh)\n• src/IbdmPro.App — واجهة Windows (WPF، عربي من اليمين لليسار)\n• extension — إضافة المتصفح\n• installer — مثبّت Inno Setup بالعربي",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibdm-pro/main/"
+   },
+   "files": [
+    {
+     "name": "IBRA-Download-Manager-Setup-1.0.117.exe",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-Setup-1.0.117.exe",
+     "size": 202142806,
+     "type": "installer",
+     "id": 850222504
+    },
+    {
+     "name": "IBRA-Download-Manager-Setup.exe",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-Setup.exe",
+     "size": 202142806,
+     "type": "installer",
+     "id": 850222502
+    },
+    {
+     "name": "IBRA-Download-Manager-1.0.117.zip",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-1.0.117.zip",
+     "size": 201697629,
+     "type": "zip",
+     "id": 850222503
+    },
+    {
+     "name": "IBRA-Download-Manager-Extension.zip",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.117/IBRA-Download-Manager-Extension.zip",
+     "size": 71830,
+     "type": "zip",
+     "id": 850222501
+    }
+   ],
+   "size": 202142806,
+   "versionName": "1.0.117",
+   "_exeIcon": null,
+   "_relIcon": null,
+   "_fileId": 850222504,
+   "regName": ""
+  },
+  {
+   "repo": "ibra-attendance",
+   "kind": "windows",
+   "name": "IBRA ATTENDANCE",
+   "description": "برنامج حضور وانصراف الموظفين ببصمة الوجه، للمحلات والشركات اللي عندها فرع واحد أو أكثر.",
+   "about": "برنامج حضور وانصراف الموظفين ببصمة الوجه، للمحلات والشركات اللي عندها فرع واحد أو أكثر.\n\nفكرة البرنامج\nالموظف يكتب الكود مالته على الحاسبة، والبرنامج يفتح الكاميرا ويتأكد من وجهه قبل ما يسجل الحضور أو الانصراف. البرنامج يحسب التأخير والغياب والانصراف المبكر، ويطلع الراتب الصافي لكل موظف آخر الشهر.\n\nالأجزاء\n• برنامج الحاسبة (ويندوز): البصمة، والموظفين، والورديات، والخصومات، والتقارير، وتصدير Excel. يشتغل حتى بدون إنترنت ويرفع التسجيلات من يرجع النت.\n• تطبيق المدير (ايفون): يعرض السجل المباشر مع صور الوجوه والفرع والوقت، ولوحة اليوم، والرواتب، ويطلع إشعار بكل بصمة.\n\nالفائدة\nينهي التلاعب بالبصمة (البصمة عن غيرك أو بصورة)، ويوفر على صاحب المحل حساب الرواتب والخصومات يدوياً، ويخليه يتابع كل فروعه من الموبايل.",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-08T10:47:54Z",
+   "version": "v1.4.2",
+   "releaseName": "بصمة IBRA v1.4.2",
+   "releaseNotes": "بصمة IBRA — حضور وانصراف الموظفين ببصمة الوجه\n• IBRA-Attendance-v*.zip برنامج الحاسبة (ويندوز) مع ملف الترحيب وتعليمات التنصيب — للمستخدمين\n• IBRA-Attendance-Setup-*.exe ملف التنصيب نفسه (يستخدمه التحديث الداخلي)\n• IBRA-Attendance-Manager.ipa تطبيق المدير للايفون (يتوقع على الجهاز)\n• IBRA-Attendance-Staff.apk تطبيق الموظفين للأندرويد — IBRA-Attendance-Staff.ipa للايفون — أو رابط الويب بدون تنصيب\n• جديد 1.4.2: رمز رابط التطبيق يطلع فوراً (حتى قبل تحديث SQL) + أزرار نسخ SQL وفتح Supabase مباشرة بقسم تطبيق الموظفين\n• جديد 1.4.1: رمز تطبيق الموظفين بالواجهة الرئيسية جنب الساعة (اضغط عليه يتكبر) — ورمز تسجيل الدخول بالإعدادات\n• جديد 1.4.0: تطبيق الموظفين (دخول بمسح رمز + كود الموظف): دردشة الفرع كتابة وصوت وصور، حضور اليوم، بصماتي وخصوماتي\n• إرسال صور بالدردشة من الحاسبة (زر الصورة أو لصق)\n• منع موظف من التطبيق أو إخراجه من كل الأجهزة (للي ترك العمل)\n• حماية أقوى للسحابة: كل فرع يشوف بياناته بس (تحديث SQL من الإعدادات)\n• تفعيل المايكروفون بضغطة إذا كان الويندوز مانعه (أو فتح صفحة الإعدادات مباشرة مع الشرح)\n• واجهة البصمة الجديدة: صور حضور اليوم (حاضر/غائب) + دردشة بين الحاسبات المربوطة (كتابة وصوت بالضغط والتحدث، تشغيل تلقائي، تنمسح بعد 3 أيام)\n• ملف تحميل ZIP بيه ترحيب ومعلومات المطور وتعليمات التنصيب ورابط طلب التطبيقات\n• تثبيت التحديث بدون كلمة مرور الأدمن\n• 4 تسجيلات صوتية جاهزة للتنبيهات + اختيار صوت مختلف لكل نوع إشعار\n• اختيار صوت التنبيه من ملفات الحاسبة (للتنبيه الكبير والإشعار الصغير) مع مستوى الصوت\n• تذكير الحضور يتكرر كل 10 دقائق خلال وقت السماح لين يبصم الموظف\n• تذكير الحضور يطلع ببداية الدوام بالضبط (تنبيه كبير) + إشعارات صغيرة جنب الساعة مضمونة الظهور\n• إصلاح حفظ ملف Excel بالويندوز\n• استرجاع النسخة الاحتياطية يرجّع كل شي: الإعدادات وربط السحابة واسم الفرع والحاسبة\n• انصراف تلقائي إذا نسي الموظف البصمة (حتى لو انطفت الحاسبة) + إشعار للمدير بالايفون\n• تحديث داخلي: من قسم \"حول\" يفحص ويحمّل ويثبّت الإصدار الجديد بموافقة المستخدم\n• بصمة وجه دقيقة: 3 لقطات متتالية + رفض الوجه إذا كان أقرب لموظف ثاني\n• زر تجربة البصمة للأدمن مع نسبة التطابق\n• تذكير الحضور: إشعار ببداية الدوام وتنبيه كبير بعد وقت السماح",
+   "releasedAt": "2026-12-08T10:47:54Z",
+   "platforms": [
+    "android",
+    "ios",
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-attendance/main/app/icon.png",
+   "screenshots": [],
+   "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-Attendance-Manager.ipa",
+     "url": "https://github.com/ibrata2/ibra-attendance/releases/download/v1.4.2/IBRA-Attendance-Manager.ipa",
+     "size": 878157,
+     "platform": "ios",
+     "version": "v1.4.2"
+    },
+    {
+     "name": "IBRA-Attendance-Staff.apk",
+     "url": "https://github.com/ibrata2/ibra-attendance/releases/download/v1.4.2/IBRA-Attendance-Staff.apk",
+     "size": 4003382,
+     "platform": "android",
+     "version": "v1.4.2"
+    },
+    {
+     "name": "IBRA-Attendance-Staff.ipa",
+     "url": "https://github.com/ibrata2/ibra-attendance/releases/download/v1.4.2/IBRA-Attendance-Staff.ipa",
+     "size": 802733,
+     "platform": "ios",
+     "version": "v1.4.2"
+    }
+   ],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-attendance/main/app/icon.png",
+    "shots": [],
+    "about": "برنامج حضور وانصراف الموظفين ببصمة الوجه، للمحلات والشركات اللي عندها فرع واحد أو أكثر.\n\nفكرة البرنامج\nالموظف يكتب الكود مالته على الحاسبة، والبرنامج يفتح الكاميرا ويتأكد من وجهه قبل ما يسجل الحضور أو الانصراف. البرنامج يحسب التأخير والغياب والانصراف المبكر، ويطلع الراتب الصافي لكل موظف آخر الشهر.\n\nالأجزاء\n• برنامج الحاسبة (ويندوز): البصمة، والموظفين، والورديات، والخصومات، والتقارير، وتصدير Excel. يشتغل حتى بدون إنترنت ويرفع التسجيلات من يرجع النت.\n• تطبيق المدير (ايفون): يعرض السجل المباشر مع صور الوجوه والفرع والوقت، ولوحة اليوم، والرواتب، ويطلع إشعار بكل بصمة.\n\nالفائدة\nينهي التلاعب بالبصمة (البصمة عن غيرك أو بصورة)، ويوفر على صاحب المحل حساب الرواتب والخصومات يدوياً، ويخليه يتابع كل فروعه من الموبايل.",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-attendance/main/"
+   },
+   "files": [
+    {
+     "name": "IBRA-Attendance-Setup-1.4.2.exe",
+     "url": "https://github.com/ibrata2/ibra-attendance/releases/download/v1.4.2/IBRA-Attendance-Setup-1.4.2.exe",
+     "size": 89533947,
+     "type": "installer",
+     "id": 850004810
+    },
+    {
+     "name": "IBRA-Attendance-v1.4.2.zip",
+     "url": "https://github.com/ibrata2/ibra-attendance/releases/download/v1.4.2/IBRA-Attendance-v1.4.2.zip",
+     "size": 89465731,
+     "type": "zip",
+     "id": 850004813
+    }
+   ],
+   "size": 89533947,
+   "versionName": "1.4.2",
+   "_exeIcon": null,
+   "_relIcon": null,
+   "_fileId": 850004810,
    "regName": ""
   },
   {
@@ -234,138 +441,6 @@
    "regName": ""
   },
   {
-   "repo": "ibdm-pro",
-   "kind": "windows",
-   "name": "IBDM PRO",
-   "description": "مدير تحميل لـ Windows يحمّل كل أنواع الملفات: برامج، ملفات مضغوطة، مستندات، صور، صوت وفيديو — بسرعة على عدة اتصالات.",
-   "about": "مدير تحميل لـ Windows يحمّل كل أنواع الملفات: برامج، ملفات مضغوطة، مستندات، صور، صوت وفيديو — بسرعة على عدة اتصالات.\n\nبرمجة و تطوير ابراهيم الخزرجي\n\nالتحميل\nآخر إصدار: IBRA-Download-Manager-Setup.exe\n(إذا طلع تحذير Windows: More info ← Run anyway)\n\nالمميزات\n• يحمّل أي ملف: برامج (exe، msi، apk)، ملفات مضغوطة (zip، rar، 7z)، مستندات (pdf، docx…)، صور، صوت، فيديو، ISO — من أي رابط.\n• التقاط التحميلات من أي موقع: إضافة للمتصفح (Chrome / Edge) توقف تحميل المتصفح وترسل الملف للبرنامج.\n• نافذة «معلومات الملف» قبل التحميل: الاسم، الحجم، النوع، هل يدعم التحميل المجزأ، والمساحة المتوفرة — وتختار وين ينحفظ.\n• تحميل سريع بعدة اتصالات (حتى 32 اتصال لكل ملف) مع إيقاف واستئناف حتى بعد إطفاء الجهاز.\n• صوت فقط: MP3 أو M4A بالجودة الأصلية.\n• مجلد خاص للبرنامج التنزيلات\\IBRA Download Manager وبداخله مجلد لكل نوع: Video، Audio، Compressed، Programs، Documents، Images، Torrent، Other — وتقدر تغيّر الأنواع والمجلدات.\n• تتحكم بالملفات التي يلتقطها: قائمة الامتدادات، الحد الأدنى للحجم، ومواقع يتركها للمتصفح.\n• زر «تحميل هذا الفيديو» يظهر فوق أي فيديو بالصفحة، وقائمة زر يمين «تحميل بواسطة IBRA Download Manager».\n• حد أقصى للسرعة، عدد التحميلات بنفس الوقت، تشغيل مع Windows، إشعار عند الاكتمال.\n\nالبناء\nكل دفع (push) لـ main يشغّل اختبارات المحرك الحقيقية ثم يبني البرنامج والمثبّت وينشر إصدار جديد تلقائياً.\n• src/IbdmPro.Core — محرك التحميل (يُختبر على Linux بـ tests/run.sh)\n• src/IbdmPro.App — واجهة Windows (WPF، عربي من اليمين لليسار)\n• extension — إضافة المتصفح\n• installer — مثبّت Inno Setup بالعربي",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-12-07T20:21:10Z",
-   "version": "v1.0.116",
-   "releaseName": "IBRA Download Manager 1.0.116",
-   "releaseNotes": "IBRA Download Manager 1.0.116\nمدير تحميل — برمجة و تطوير ابراهيم الخزرجي\n\nالتثبيت: حمّل IBRA-Download-Manager-1.0.116.zip، فكّه وشغّل ملف التثبيت اللي بداخله (وبيه ملف تعليمات التثبيت). أو حمّل ملف التثبيت مباشرة IBRA-Download-Manager-Setup-1.0.116.exe. إذا طلع تحذير Windows: More info ← Run anyway.\n\nإضافة المتصفح: موجودة داخل البرنامج (زر «الإضافة» بالأعلى يشرح الخطوات)، أو حمّل IBRA-Download-Manager-Extension.zip وفكّه ثم من chrome://extensions فعّل Developer mode ← Load unpacked.\nبعد كل تحديث اضغط ⟳ على بطاقة الإضافة.\n\nأندرويد: حمّل IBRA-Download-Manager-Android-arm64.apk (أغلب الهواتف)، أو ‑armv7.apk للهواتف القديمة، وثبّته.\nشاشة السيارة (أندرويد): IBRA-Download-Manager-Android-Car-arm64.apk، أو ‑Car-armv7.apk للشاشات القديمة — واجهة عرضية تناسب شاشة السيارة، وتتنصب ويا تطبيق الموبايل.\nماك: IBRA-Download-Manager-1.0.116-mac-arm64.dmg لأجهزة Apple (M1، M2، M3، M4…)، أو ‑mac-x64.dmg لأجهزة Intel. افتحه واسحب البرنامج على Applications، وأول مرة: إعدادات النظام ← الخصوصية والأمان ← «فتح على أي حال». إضافة Safari تنزل ويا البرنامج.\nآيفون: IBRA-Download-Manager-iPhone-unsigned.ipa غير موقّع — وقّعه وثبّته بأداة مثل Sideloadly أو AltStore.",
-   "releasedAt": "2026-12-07T20:12:03Z",
-   "platforms": [
-    "android",
-    "ios",
-    "mac",
-    "windows"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibdm-pro/main/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-   "screenshots": [],
-   "self": false,
-   "deviceFiles": [
-    {
-     "name": "IBRA-Download-Manager-1.0.116-mac-arm64.dmg",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-1.0.116-mac-arm64.dmg",
-     "size": 199427476,
-     "platform": "mac",
-     "version": "v1.0.116"
-    },
-    {
-     "name": "IBRA-Download-Manager-1.0.116-mac-x64.dmg",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-1.0.116-mac-x64.dmg",
-     "size": 221004378,
-     "platform": "mac",
-     "version": "v1.0.116"
-    },
-    {
-     "name": "IBRA-Download-Manager-Android-arm64.apk",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Android-arm64.apk",
-     "size": 61861584,
-     "platform": "android",
-     "version": "v1.0.116"
-    },
-    {
-     "name": "IBRA-Download-Manager-Android-armv7.apk",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Android-armv7.apk",
-     "size": 55208768,
-     "platform": "android",
-     "version": "v1.0.116"
-    },
-    {
-     "name": "IBRA-Download-Manager-Android-Car-arm64.apk",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Android-Car-arm64.apk",
-     "size": 61861596,
-     "platform": "android",
-     "version": "v1.0.116"
-    },
-    {
-     "name": "IBRA-Download-Manager-Android-Car-armv7.apk",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Android-Car-armv7.apk",
-     "size": 55208780,
-     "platform": "android",
-     "version": "v1.0.116"
-    },
-    {
-     "name": "IBRA-Download-Manager-iPhone-unsigned.ipa",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-iPhone-unsigned.ipa",
-     "size": 3781910,
-     "platform": "ios",
-     "version": "v1.0.116"
-    },
-    {
-     "name": "IBRA-Download-Manager-mac-arm64-app.zip",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-mac-arm64-app.zip",
-     "size": 185599391,
-     "platform": "mac",
-     "version": "v1.0.116"
-    },
-    {
-     "name": "IBRA-Download-Manager-mac-x64-app.zip",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-mac-x64-app.zip",
-     "size": 202866710,
-     "platform": "mac",
-     "version": "v1.0.116"
-    }
-   ],
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibdm-pro/main/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-    "shots": [],
-    "about": "مدير تحميل لـ Windows يحمّل كل أنواع الملفات: برامج، ملفات مضغوطة، مستندات، صور، صوت وفيديو — بسرعة على عدة اتصالات.\n\nبرمجة و تطوير ابراهيم الخزرجي\n\nالتحميل\nآخر إصدار: IBRA-Download-Manager-Setup.exe\n(إذا طلع تحذير Windows: More info ← Run anyway)\n\nالمميزات\n• يحمّل أي ملف: برامج (exe، msi، apk)، ملفات مضغوطة (zip، rar، 7z)، مستندات (pdf، docx…)، صور، صوت، فيديو، ISO — من أي رابط.\n• التقاط التحميلات من أي موقع: إضافة للمتصفح (Chrome / Edge) توقف تحميل المتصفح وترسل الملف للبرنامج.\n• نافذة «معلومات الملف» قبل التحميل: الاسم، الحجم، النوع، هل يدعم التحميل المجزأ، والمساحة المتوفرة — وتختار وين ينحفظ.\n• تحميل سريع بعدة اتصالات (حتى 32 اتصال لكل ملف) مع إيقاف واستئناف حتى بعد إطفاء الجهاز.\n• صوت فقط: MP3 أو M4A بالجودة الأصلية.\n• مجلد خاص للبرنامج التنزيلات\\IBRA Download Manager وبداخله مجلد لكل نوع: Video، Audio، Compressed، Programs، Documents، Images، Torrent، Other — وتقدر تغيّر الأنواع والمجلدات.\n• تتحكم بالملفات التي يلتقطها: قائمة الامتدادات، الحد الأدنى للحجم، ومواقع يتركها للمتصفح.\n• زر «تحميل هذا الفيديو» يظهر فوق أي فيديو بالصفحة، وقائمة زر يمين «تحميل بواسطة IBRA Download Manager».\n• حد أقصى للسرعة، عدد التحميلات بنفس الوقت، تشغيل مع Windows، إشعار عند الاكتمال.\n\nالبناء\nكل دفع (push) لـ main يشغّل اختبارات المحرك الحقيقية ثم يبني البرنامج والمثبّت وينشر إصدار جديد تلقائياً.\n• src/IbdmPro.Core — محرك التحميل (يُختبر على Linux بـ tests/run.sh)\n• src/IbdmPro.App — واجهة Windows (WPF، عربي من اليمين لليسار)\n• extension — إضافة المتصفح\n• installer — مثبّت Inno Setup بالعربي",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibdm-pro/main/"
-   },
-   "files": [
-    {
-     "name": "IBRA-Download-Manager-Setup-1.0.116.exe",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Setup-1.0.116.exe",
-     "size": 202150542,
-     "type": "installer",
-     "id": 847187758
-    },
-    {
-     "name": "IBRA-Download-Manager-Setup.exe",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Setup.exe",
-     "size": 202150542,
-     "type": "installer",
-     "id": 847187756
-    },
-    {
-     "name": "IBRA-Download-Manager-1.0.116.zip",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-1.0.116.zip",
-     "size": 201705042,
-     "type": "zip",
-     "id": 847187757
-    },
-    {
-     "name": "IBRA-Download-Manager-Extension.zip",
-     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Extension.zip",
-     "size": 71049,
-     "type": "zip",
-     "id": 847187761
-    }
-   ],
-   "size": 202150542,
-   "versionName": "1.0.116",
-   "_exeIcon": null,
-   "_relIcon": null,
-   "_fileId": 847187758,
-   "regName": ""
-  },
-  {
    "repo": "ibra-phone",
    "kind": "windows",
    "name": "IBRA PHONE",
@@ -414,66 +489,6 @@
    "_exeIcon": null,
    "_relIcon": null,
    "_fileId": 840635514,
-   "regName": ""
-  },
-  {
-   "repo": "ibra-attendance",
-   "kind": "windows",
-   "name": "IBRA ATTENDANCE",
-   "description": "برنامج حضور وانصراف الموظفين ببصمة الوجه، للمحلات والشركات اللي عندها فرع واحد أو أكثر.",
-   "about": "برنامج حضور وانصراف الموظفين ببصمة الوجه، للمحلات والشركات اللي عندها فرع واحد أو أكثر.\n\nفكرة البرنامج\nالموظف يكتب الكود مالته على الحاسبة، والبرنامج يفتح الكاميرا ويتأكد من وجهه قبل ما يسجل الحضور أو الانصراف. البرنامج يحسب التأخير والغياب والانصراف المبكر، ويطلع الراتب الصافي لكل موظف آخر الشهر.\n\nالأجزاء\n• برنامج الحاسبة (ويندوز): البصمة، والموظفين، والورديات، والخصومات، والتقارير، وتصدير Excel. يشتغل حتى بدون إنترنت ويرفع التسجيلات من يرجع النت.\n• تطبيق المدير (ايفون): يعرض السجل المباشر مع صور الوجوه والفرع والوقت، ولوحة اليوم، والرواتب، ويطلع إشعار بكل بصمة.\n\nالفائدة\nينهي التلاعب بالبصمة (البصمة عن غيرك أو بصورة)، ويوفر على صاحب المحل حساب الرواتب والخصومات يدوياً، ويخليه يتابع كل فروعه من الموبايل.",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-12-08T09:42:12Z",
-   "version": "v1.3.1",
-   "releaseName": "بصمة IBRA v1.3.1",
-   "releaseNotes": "بصمة IBRA — حضور وانصراف الموظفين ببصمة الوجه\n• IBRA-Attendance-v*.zip برنامج الحاسبة (ويندوز) مع ملف الترحيب وتعليمات التنصيب — للمستخدمين\n• IBRA-Attendance-Setup-*.exe ملف التنصيب نفسه (يستخدمه التحديث الداخلي)\n• IBRA-Attendance-Manager.ipa تطبيق المدير للايفون (يتوقع على الجهاز)\n• تفعيل المايكروفون بضغطة إذا كان الويندوز مانعه (أو فتح صفحة الإعدادات مباشرة مع الشرح)\n• واجهة البصمة الجديدة: صور حضور اليوم (حاضر/غائب) + دردشة بين الحاسبات المربوطة (كتابة وصوت بالضغط والتحدث، تشغيل تلقائي، تنمسح بعد 3 أيام)\n• ملف تحميل ZIP بيه ترحيب ومعلومات المطور وتعليمات التنصيب ورابط طلب التطبيقات\n• تثبيت التحديث بدون كلمة مرور الأدمن\n• 4 تسجيلات صوتية جاهزة للتنبيهات + اختيار صوت مختلف لكل نوع إشعار\n• اختيار صوت التنبيه من ملفات الحاسبة (للتنبيه الكبير والإشعار الصغير) مع مستوى الصوت\n• تذكير الحضور يتكرر كل 10 دقائق خلال وقت السماح لين يبصم الموظف\n• تذكير الحضور يطلع ببداية الدوام بالضبط (تنبيه كبير) + إشعارات صغيرة جنب الساعة مضمونة الظهور\n• إصلاح حفظ ملف Excel بالويندوز\n• استرجاع النسخة الاحتياطية يرجّع كل شي: الإعدادات وربط السحابة واسم الفرع والحاسبة\n• انصراف تلقائي إذا نسي الموظف البصمة (حتى لو انطفت الحاسبة) + إشعار للمدير بالايفون\n• تحديث داخلي: من قسم \"حول\" يفحص ويحمّل ويثبّت الإصدار الجديد بموافقة المستخدم\n• بصمة وجه دقيقة: 3 لقطات متتالية + رفض الوجه إذا كان أقرب لموظف ثاني\n• زر تجربة البصمة للأدمن مع نسبة التطابق\n• تذكير الحضور: إشعار ببداية الدوام وتنبيه كبير بعد وقت السماح",
-   "releasedAt": "2026-12-06T09:18:17Z",
-   "platforms": [
-    "ios",
-    "windows"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-attendance/main/app/icon.png",
-   "screenshots": [],
-   "self": false,
-   "deviceFiles": [
-    {
-     "name": "IBRA-Attendance-Manager.ipa",
-     "url": "https://github.com/ibrata2/ibra-attendance/releases/download/v1.3.1/IBRA-Attendance-Manager.ipa",
-     "size": 878135,
-     "platform": "ios",
-     "version": "v1.3.1"
-    }
-   ],
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-attendance/main/app/icon.png",
-    "shots": [],
-    "about": "برنامج حضور وانصراف الموظفين ببصمة الوجه، للمحلات والشركات اللي عندها فرع واحد أو أكثر.\n\nفكرة البرنامج\nالموظف يكتب الكود مالته على الحاسبة، والبرنامج يفتح الكاميرا ويتأكد من وجهه قبل ما يسجل الحضور أو الانصراف. البرنامج يحسب التأخير والغياب والانصراف المبكر، ويطلع الراتب الصافي لكل موظف آخر الشهر.\n\nالأجزاء\n• برنامج الحاسبة (ويندوز): البصمة، والموظفين، والورديات، والخصومات، والتقارير، وتصدير Excel. يشتغل حتى بدون إنترنت ويرفع التسجيلات من يرجع النت.\n• تطبيق المدير (ايفون): يعرض السجل المباشر مع صور الوجوه والفرع والوقت، ولوحة اليوم، والرواتب، ويطلع إشعار بكل بصمة.\n\nالفائدة\nينهي التلاعب بالبصمة (البصمة عن غيرك أو بصورة)، ويوفر على صاحب المحل حساب الرواتب والخصومات يدوياً، ويخليه يتابع كل فروعه من الموبايل.",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-attendance/main/"
-   },
-   "files": [
-    {
-     "name": "IBRA-Attendance-Setup-1.3.1.exe",
-     "url": "https://github.com/ibrata2/ibra-attendance/releases/download/v1.3.1/IBRA-Attendance-Setup-1.3.1.exe",
-     "size": 89611790,
-     "type": "installer",
-     "id": 840261611
-    },
-    {
-     "name": "IBRA-Attendance-v1.3.1.zip",
-     "url": "https://github.com/ibrata2/ibra-attendance/releases/download/v1.3.1/IBRA-Attendance-v1.3.1.zip",
-     "size": 89543600,
-     "type": "zip",
-     "id": 840261610
-    }
-   ],
-   "size": 89611790,
-   "versionName": "1.3.1",
-   "_exeIcon": null,
-   "_relIcon": null,
-   "_fileId": 840261611,
    "regName": ""
   },
   {
@@ -2139,11 +2154,11 @@
    "about": "تطبيق أندرويد لشاشة السيارة — أزرار كبيرة، شاشة عرضية.\n\nالصفحات (من الأعلى)\n\n• 🎬 فيديوهات — الفيديوهات بذاكرة الشاشة، الفلاش USB، الكارت أو الهارد: اختر المكان، افتح المجلد، اضغط على الفيديو. الفيديو التالي يشتغل وحده، وكل فيديو يكمل من وين وقفته.\n• 🎵 صوتيات — نفس الشي للأغاني، ومشغّل يكمل بالخلفية (تكرار، عشوائي) ويشتغل بأزرار الستيرن والبلوتوث.\n• ▶ يوتيوب — تصفّح وشاهد وحمّل.\n• ⬇ المحمّل — الصق رابط أو شاركه للتطبيق وحمّل بالجودة اللي تريدها.\n• 📁 ملفاتي و ⚙ الإعدادات.",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-08T09:42:19Z",
-   "version": "v1.0.29",
-   "releaseName": "IBRA TUBE 1.0.29",
-   "releaseNotes": "IBRA TUBE — تطبيق شاشة السيارة (أندرويد)\nبرمجة وتطوير ابراهيم الخزرجي\n\nالتحميل: حمّل IBRA-TUBE-arm64.apk لأغلب الشاشات الحديثة، أو IBRA-TUBE-armv7.apk للشاشات القديمة. إذا ما تعرف نوع شاشتك جرّب arm64 أولاً.\n\n• 🎬 فيديوهات — تفتح الفيديو من ذاكرة الشاشة أو الفلاش أو الكارت أو الهارد\n• 🎵 صوتيات — تشغّل الأغاني من الذاكرة أو الفلاش، وتكمل بالخلفية، وتشتغل بأزرار الستيرن\n• ▶ يوتيوب — تصفّح وشاهد وحمّل\n• ⬇ المحمّل — الصق أي رابط وحمّل بالجودة اللي تريدها\n\nموقع البرامج: https://ibraprogram.netlify.app/\nتيليجرام: https://t.me/ibraprogram\nتيك توك: ibraprogram",
-   "releasedAt": "2026-12-08T09:24:51Z",
+   "pushedAt": "2026-12-08T13:41:05Z",
+   "version": "v1.0.42",
+   "releaseName": "IBRA TUBE 1.0.42",
+   "releaseNotes": "IBRA TUBE — تطبيق شاشة السيارة (أندرويد)\nبرمجة وتطوير ابراهيم الخزرجي\n\nالتحميل: حمّل IBRA-TUBE-arm64.apk لأغلب الشاشات الحديثة، أو IBRA-TUBE-armv7.apk للشاشات القديمة. إذا ما تعرف نوع شاشتك جرّب arm64 أولاً.\n\n• 🎬 فيديوهات — تفتح كل صيغ الفيديو (محرك VLC) من الذاكرة أو الفلاش أو الهارد: الفيديو يسار والملفات يمين، تشغيل فولدر كامل أو قوائم تشغيل\n• ▶ الفيديو والأغاني تكمل بالخلفية، وتكمل من نفس المكان بعد إطفاء السيارة وتشغيلها\n• 🎵 صوتيات — المشغل يسار والملفات يمين، قوائم تشغيل، تكمل بالخلفية، والتالي/السابق بالدركسون\n• ▶ يوتيوب — تصفّح وشاهد وحمّل\n• ⬇ المحمّل — الصق أي رابط وحمّل بالجودة اللي تريدها\n• 📻 الراديو — FM من الاريل: كتابة أسماء المحطات، بحث أونلاين عن إذاعات مدينتك وحفظها بالمفضلة، وحذف المحطات غير المرغوبة\n• 🌐 إذاعات أونلاين — قسم منفصل داخل الراديو لإذاعات العراق والدول العربية (يحتاج إنترنت)\n\nموقع البرامج: https://ibraprogram.netlify.app/\nتيليجرام: https://t.me/ibraprogram\nتيك توك: ibraprogram",
+   "releasedAt": "2026-12-08T13:41:05Z",
    "platforms": [
     "android"
    ],
@@ -2153,17 +2168,17 @@
    "deviceFiles": [
     {
      "name": "IBRA-TUBE-arm64.apk",
-     "url": "https://github.com/ibrata2/ibra-tube/releases/download/v1.0.29/IBRA-TUBE-arm64.apk",
-     "size": 57664368,
+     "url": "https://github.com/ibrata2/ibra-tube/releases/download/v1.0.42/IBRA-TUBE-arm64.apk",
+     "size": 77831049,
      "platform": "android",
-     "version": "v1.0.29"
+     "version": "v1.0.42"
     },
     {
      "name": "IBRA-TUBE-armv7.apk",
-     "url": "https://github.com/ibrata2/ibra-tube/releases/download/v1.0.29/IBRA-TUBE-armv7.apk",
-     "size": 51011553,
+     "url": "https://github.com/ibrata2/ibra-tube/releases/download/v1.0.42/IBRA-TUBE-armv7.apk",
+     "size": 70992089,
      "platform": "android",
-     "version": "v1.0.29"
+     "version": "v1.0.42"
     }
    ],
    "_meta": {
@@ -2173,6 +2188,55 @@
     "about": "تطبيق أندرويد لشاشة السيارة — أزرار كبيرة، شاشة عرضية.\n\nالصفحات (من الأعلى)\n\n• 🎬 فيديوهات — الفيديوهات بذاكرة الشاشة، الفلاش USB، الكارت أو الهارد: اختر المكان، افتح المجلد، اضغط على الفيديو. الفيديو التالي يشتغل وحده، وكل فيديو يكمل من وين وقفته.\n• 🎵 صوتيات — نفس الشي للأغاني، ومشغّل يكمل بالخلفية (تكرار، عشوائي) ويشتغل بأزرار الستيرن والبلوتوث.\n• ▶ يوتيوب — تصفّح وشاهد وحمّل.\n• ⬇ المحمّل — الصق رابط أو شاركه للتطبيق وحمّل بالجودة اللي تريدها.\n• 📁 ملفاتي و ⚙ الإعدادات.",
     "override": {},
     "raw": "https://raw.githubusercontent.com/ibrata2/ibra-tube/dev/"
+   }
+  },
+  {
+   "repo": "ibra-apk-share",
+   "kind": "other",
+   "name": "IBRA APK SHARE",
+   "description": "تطبيق أندرويد لمشاركة وحفظ التطبيقات المثبتة على جهازك كملفات APK.",
+   "about": "تطبيق أندرويد لمشاركة وحفظ التطبيقات المثبتة على جهازك كملفات APK.\n\nالمميزات\n• عرض كل التطبيقات المثبتة مع الأيقونة والإصدار والحجم\n• خيار إظهار تطبيقات النظام\n• إرسال APK عبر البلوتوث مباشرة (تطبيق واحد أو عدة تطبيقات)\n• حفظ APK في Download/Ibra APK Share\n• مشاركة عبر أي تطبيق آخر\n• دعم التطبيقات المقسّمة (Split APKs) بحفظها كملف .apks\n• وضع ZIP للأجهزة التي ترفض استقبال APK بالبلوتوث\n• بحث وترتيب (الاسم / الحجم / الأحدث) وتحديد متعدد\n• يعمل على أندرويد 5.0 فما فوق — بدون إعلانات وبدون أي مكتبات خارجية",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-08T09:49:22Z",
+   "version": "v1.2.0",
+   "releaseName": "Ibra APK Share v1.2.0",
+   "releaseNotes": "Ibra APK Share v1.2.0\n• عرض التطبيقات المثبتة مع خيار تطبيقات النظام\n• إرسال APK عبر البلوتوث\n• حفظ APK في Download/Ibra APK Share\nبرمجة وتطوير ابراهيم الخزرجي",
+   "releasedAt": "2026-12-08T09:45:35Z",
+   "platforms": [
+    "android",
+    "ios"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+   "screenshots": [
+    "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/art/icon-1024.png"
+   ],
+   "self": false,
+   "deviceFiles": [
+    {
+     "name": "Ibra-APK-Share-v1.2.0.apk",
+     "url": "https://github.com/ibrata2/ibra-apk-share/releases/download/v1.2.0/Ibra-APK-Share-v1.2.0.apk",
+     "size": 839355,
+     "platform": "android",
+     "version": "v1.2.0"
+    },
+    {
+     "name": "Ibra-APK-Share-v1.2.0.ipa",
+     "url": "https://github.com/ibrata2/ibra-apk-share/releases/download/v1.2.0/Ibra-APK-Share-v1.2.0.ipa",
+     "size": 3842620,
+     "platform": "ios",
+     "version": "v1.2.0"
+    }
+   ],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "shots": [
+     "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/art/icon-1024.png"
+    ],
+    "about": "تطبيق أندرويد لمشاركة وحفظ التطبيقات المثبتة على جهازك كملفات APK.\n\nالمميزات\n• عرض كل التطبيقات المثبتة مع الأيقونة والإصدار والحجم\n• خيار إظهار تطبيقات النظام\n• إرسال APK عبر البلوتوث مباشرة (تطبيق واحد أو عدة تطبيقات)\n• حفظ APK في Download/Ibra APK Share\n• مشاركة عبر أي تطبيق آخر\n• دعم التطبيقات المقسّمة (Split APKs) بحفظها كملف .apks\n• وضع ZIP للأجهزة التي ترفض استقبال APK بالبلوتوث\n• بحث وترتيب (الاسم / الحجم / الأحدث) وتحديد متعدد\n• يعمل على أندرويد 5.0 فما فوق — بدون إعلانات وبدون أي مكتبات خارجية",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/"
    }
   },
   {
@@ -2214,47 +2278,6 @@
      "icon": "icon.png"
     },
     "raw": "https://raw.githubusercontent.com/ibrata2/ibra-android/main/"
-   }
-  },
-  {
-   "repo": "ibra-apk-share",
-   "kind": "other",
-   "name": "IBRA APK SHARE",
-   "description": "تطبيق أندرويد لمشاركة وحفظ التطبيقات المثبتة على جهازك كملفات APK.",
-   "about": "تطبيق أندرويد لمشاركة وحفظ التطبيقات المثبتة على جهازك كملفات APK.\n\nالمميزات\n• عرض كل التطبيقات المثبتة مع الأيقونة والإصدار والحجم\n• خيار إظهار تطبيقات النظام\n• إرسال APK عبر البلوتوث مباشرة (تطبيق واحد أو عدة تطبيقات)\n• حفظ APK في Download/Ibra APK Share\n• مشاركة عبر أي تطبيق آخر\n• دعم التطبيقات المقسّمة (Split APKs) بحفظها كملف .apks\n• وضع ZIP للأجهزة التي ترفض استقبال APK بالبلوتوث\n• بحث وترتيب (الاسم / الحجم / الأحدث) وتحديد متعدد\n• يعمل على أندرويد 5.0 فما فوق — بدون إعلانات وبدون أي مكتبات خارجية",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-12-08T09:36:01Z",
-   "version": "v1.1.0",
-   "releaseName": "Ibra APK Share v1.1.0",
-   "releaseNotes": "Ibra APK Share v1.1.0\n• عرض التطبيقات المثبتة مع خيار تطبيقات النظام\n• إرسال APK عبر البلوتوث\n• حفظ APK في Download/Ibra APK Share\nبرمجة وتطوير ابراهيم الخزرجي",
-   "releasedAt": "2026-12-08T08:42:56Z",
-   "platforms": [
-    "android"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-   "screenshots": [
-    "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/art/icon-1024.png"
-   ],
-   "self": false,
-   "deviceFiles": [
-    {
-     "name": "Ibra-APK-Share-v1.1.0.apk",
-     "url": "https://github.com/ibrata2/ibra-apk-share/releases/download/v1.1.0/Ibra-APK-Share-v1.1.0.apk",
-     "size": 535363,
-     "platform": "android",
-     "version": "v1.1.0"
-    }
-   ],
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-    "shots": [
-     "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/art/icon-1024.png"
-    ],
-    "about": "تطبيق أندرويد لمشاركة وحفظ التطبيقات المثبتة على جهازك كملفات APK.\n\nالمميزات\n• عرض كل التطبيقات المثبتة مع الأيقونة والإصدار والحجم\n• خيار إظهار تطبيقات النظام\n• إرسال APK عبر البلوتوث مباشرة (تطبيق واحد أو عدة تطبيقات)\n• حفظ APK في Download/Ibra APK Share\n• مشاركة عبر أي تطبيق آخر\n• دعم التطبيقات المقسّمة (Split APKs) بحفظها كملف .apks\n• وضع ZIP للأجهزة التي ترفض استقبال APK بالبلوتوث\n• بحث وترتيب (الاسم / الحجم / الأحدث) وتحديد متعدد\n• يعمل على أندرويد 5.0 فما فوق — بدون إعلانات وبدون أي مكتبات خارجية",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/"
    }
   },
   {
