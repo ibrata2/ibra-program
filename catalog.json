@@ -2,7 +2,7 @@
  "schema": 1,
  "owner": "ibrata2",
  "site": "https://ibraprogram.netlify.app/",
- "generatedAt": "2026-12-08T09:18:04+00:00",
+ "generatedAt": "2026-12-08T09:43:27+00:00",
  "apps": [
   {
    "repo": "ibra-program",
@@ -12,17 +12,18 @@
    "about": "متجر برامج IBRA PROGRAM للويندوز — يجمع كل برامجي بمكان واحد: الاسم، الأيقونة، صور البرنامج، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة. والبرنامج يحدّث نفسه.\n\n• كل ساعة يفحص مستودعاتي؛ أي إصدار فيه ملف ويندوز (‎.exe / .msi / .zip) يظهر لحاله، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الويندوز»).\n• تخصيص اختياري لأي برنامج بملف ibra-windows.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden, regName).",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-08T09:16:21Z",
-   "version": "v1.0.4",
-   "releaseName": "IBRA PROGRAM v1.0.4",
-   "releaseNotes": "IBRA PROGRAM v1.0.4\nمتجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.\nحمّل IBRA-PROGRAM-Setup-1.0.4.exe وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
-   "releasedAt": "2026-12-08T09:17:26Z",
+   "pushedAt": "2026-12-08T09:41:39Z",
+   "version": "v1.0.5",
+   "releaseName": "IBRA PROGRAM v1.0.5",
+   "releaseNotes": "IBRA PROGRAM v1.0.5\nمتجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.\nحمّل IBRA-PROGRAM-Setup-1.0.5.exe وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
+   "releasedAt": "2026-12-08T09:42:32Z",
    "platforms": [
     "windows"
    ],
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-program/main/icon.png",
    "screenshots": [],
    "self": true,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-program/main/icon.png",
@@ -37,18 +38,62 @@
    },
    "files": [
     {
-     "name": "IBRA-PROGRAM-Setup-1.0.4.exe",
-     "url": "https://github.com/ibrata2/ibra-program/releases/download/v1.0.4/IBRA-PROGRAM-Setup-1.0.4.exe",
-     "size": 123489781,
+     "name": "IBRA-PROGRAM-Setup-1.0.5.exe",
+     "url": "https://github.com/ibrata2/ibra-program/releases/download/v1.0.5/IBRA-PROGRAM-Setup-1.0.5.exe",
+     "size": 123490745,
      "type": "installer",
-     "id": 849682889
+     "id": 849772628
     }
    ],
-   "size": 123489781,
-   "versionName": "1.0.4",
+   "size": 123490745,
+   "versionName": "1.0.5",
    "_exeIcon": null,
    "_relIcon": null,
-   "_fileId": 849682889,
+   "_fileId": 849772628,
+   "regName": ""
+  },
+  {
+   "repo": "ibra-clean-up",
+   "kind": "windows",
+   "name": "IBRA CLEAN UP",
+   "description": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن،…",
+   "about": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن، ويخليك تحذف بالتحديد بعد ما تشوف الملفات.\n\nالمميزات\n• محلل المساحة: فحص سريع لأي مجلد أو قرص (افتراضياً C:\\Users) مع خريطة مرئية للأحجام، تنقل بين المجلدات، ملفات كل مجلد، وتفاصيل كاملة (الحجم، عدد الملفات، آخر تعديل).\n• شرح لكل مجلد: قاعدة معرفة تقول شنو هذا المجلد (AppData، كاش كروم، مشاريع كاب كات، نسخ الآيفون...) وتصنيفه: آمن / راجعه / لا تحذفه / نظام.\n• المؤقتة والكاش: Temp، كاش المتصفحات، كرت الشاشة، تقارير الأعطال، تحديثات ويندوز، سلة المحذوفات، تيليكرام، ديسكورد، npm/pip/Gradle...\n• تحميلات تلقائية بدون علمك: نموذج الذكاء حق كروم (Gemini Nano) مع زر منع التحميل التلقائي، نماذج Edge، نسخ الآيفون الاحتياطية (iTunes / Apple Devices)، تحديثات IPSW، ملفات 3uTools، كاش أوفيس.\n• المونتاج والتصميم: كاش ومسودات CapCut (كل مشروع لوحده بحجمه وتاريخه)، كاش Adobe (بريمير، أفتر، فوتوشوب، Camera Raw) والحفظ التلقائي والمعاينات.\n• الملفات الكبيرة: أكبر 1500 ملف مع فلترة حسب النوع والحجم والعمر والبحث.\n• اقتراحات ذكية: node_modules والبيئات البرمجية القديمة، ملفات ISO والمثبتات الضخمة، أكبر مجلدات AppData.\n• حذف آمن: تأكيد يعرض كل العناصر، اختيار سلة المحذوفات أو حذف نهائي، حماية مجلدات النظام، تخطي الاختصارات والـ Junction، وسجل لكل عملية حذف.\n• مخلفات التثبيت (Windows Installer Cleaner): يفحص C:\\Windows\\Installer بمحرك مستقل — Windows Installer API (ProductsEx / PatchesEx عبر كائن COM الرسمي، بكل السياقات والحسابات، 32 و64 بت) + تحقق ثاني من سجل الويندوز. لا يستخدم Win32_Product. التصنيف: مستخدمة / يتيمة محتملة / مستثناة / غير معروفة. أي فحص ناقص",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-08T09:37:48Z",
+   "version": "v2.0.0",
+   "releaseName": "IBRA CLEAN UP 2.0.0",
+   "releaseNotes": "IBRA CLEAN UP 2.0.0 — آخر إصدار\n\nالجديد\n• فحص شامل بضغطة وحدة من الرئيسية: يفحص الكاش والمؤقتة وملفات النظام الكبيرة ومخلفات التثبيت، ويرتبها من الأكبر، مع زر «نظّف الآمن كله».\n• تحرير المساحة صار قسم واحد، وانضافت له مكونات ويندوز الكبيرة:\n• ملف السبات hiberfil.sys: إيقاف أو تصغير أو إرجاع.\n• نقاط استعادة النظام: تخلي آخر نقطة بس أو تحدد حد أعلى للمساحة.\n• مخزن WinSxS: تحليل وتنظيف بأداة DISM الرسمية مع شريط تقدم.\n• Windows.old: حذف بأداة تنظيف ويندوز الرسمية.\n• مركز الاستعادة: السجل، تغييرات النظام (مع زر رجّعه)، نسخ مخلفات التثبيت، ونسخ حذف البرامج، كلها بمكان واحد.\n• محلل المساحة صار بتبويبات: المجلدات، الملفات الكبيرة، أنواع الملفات، الاقتراحات.\n• بعد الحذف لسلة المحذوفات يطلع زر «تفريغ السلة».\n• البرنامج يشتغل كمسؤول تلقائياً حتى تشتغل كل الأدوات.\n• إصلاح: كاش أدوبي المؤقت كان ينحسب مرتين.\n\nالتثبيت\n1. حمّل IBRA-CLEAN-UP-Setup-2.0.0.exe وشغّله.\n2. إذا طلع تحذير SmartScreen اضغط \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".\n3. التحديثات القادمة تكدر تنصبها من داخل البرنامج (الإعدادات ← تحديث البرنامج).\n\nالملف: IBRA-CLEAN-UP-Setup-2.0.0.exe — 81 MB — ويندوز 10/11 (64-bit)\n\nSHA-256: ddc843d48655eefb0bf08e375a5e4951c16bf5b3b709018a7fec3da025d61a6e\n\nبرمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/",
+   "releasedAt": "2026-12-08T09:37:49Z",
+   "platforms": [
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/build/icon.png",
+   "screenshots": [],
+   "self": false,
+   "deviceFiles": [],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/build/icon.png",
+    "shots": [],
+    "about": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن، ويخليك تحذف بالتحديد بعد ما تشوف الملفات.\n\nالمميزات\n• محلل المساحة: فحص سريع لأي مجلد أو قرص (افتراضياً C:\\Users) مع خريطة مرئية للأحجام، تنقل بين المجلدات، ملفات كل مجلد، وتفاصيل كاملة (الحجم، عدد الملفات، آخر تعديل).\n• شرح لكل مجلد: قاعدة معرفة تقول شنو هذا المجلد (AppData، كاش كروم، مشاريع كاب كات، نسخ الآيفون...) وتصنيفه: آمن / راجعه / لا تحذفه / نظام.\n• المؤقتة والكاش: Temp، كاش المتصفحات، كرت الشاشة، تقارير الأعطال، تحديثات ويندوز، سلة المحذوفات، تيليكرام، ديسكورد، npm/pip/Gradle...\n• تحميلات تلقائية بدون علمك: نموذج الذكاء حق كروم (Gemini Nano) مع زر منع التحميل التلقائي، نماذج Edge، نسخ الآيفون الاحتياطية (iTunes / Apple Devices)، تحديثات IPSW، ملفات 3uTools، كاش أوفيس.\n• المونتاج والتصميم: كاش ومسودات CapCut (كل مشروع لوحده بحجمه وتاريخه)، كاش Adobe (بريمير، أفتر، فوتوشوب، Camera Raw) والحفظ التلقائي والمعاينات.\n• الملفات الكبيرة: أكبر 1500 ملف مع فلترة حسب النوع والحجم والعمر والبحث.\n• اقتراحات ذكية: node_modules والبيئات البرمجية القديمة، ملفات ISO والمثبتات الضخمة، أكبر مجلدات AppData.\n• حذف آمن: تأكيد يعرض كل العناصر، اختيار سلة المحذوفات أو حذف نهائي، حماية مجلدات النظام، تخطي الاختصارات والـ Junction، وسجل لكل عملية حذف.\n• مخلفات التثبيت (Windows Installer Cleaner): يفحص C:\\Windows\\Installer بمحرك مستقل — Windows Installer API (ProductsEx / PatchesEx عبر كائن COM الرسمي، بكل السياقات والحسابات، 32 و64 بت) + تحقق ثاني من سجل الويندوز. لا يستخدم Win32_Product. التصنيف: مستخدمة / يتيمة محتملة / مستثناة / غير معروفة. أي فحص ناقص",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/"
+   },
+   "files": [
+    {
+     "name": "IBRA-CLEAN-UP-Setup-2.0.0.exe",
+     "url": "https://github.com/ibrata2/ibra-clean-up/releases/download/v2.0.0/IBRA-CLEAN-UP-Setup-2.0.0.exe",
+     "size": 84409488,
+     "type": "installer",
+     "id": 849756023
+    }
+   ],
+   "size": 84409488,
+   "versionName": "2.0.0",
+   "_exeIcon": null,
+   "_relIcon": null,
+   "_fileId": 849756023,
    "regName": ""
   },
   {
@@ -81,6 +126,22 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-welcome1.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBMC-Android.apk",
+     "url": "https://github.com/ibrata2/ibra-adawat/releases/download/v2.0.58/IBMC-Android.apk",
+     "size": 65268384,
+     "platform": "android",
+     "version": "v2.0.58"
+    },
+    {
+     "name": "IBMC-iOS-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-adawat/releases/download/v2.0.58/IBMC-iOS-unsigned.ipa",
+     "size": 64834991,
+     "platform": "ios",
+     "version": "v2.0.58"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -140,6 +201,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-net/main/web/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-net/main/web/icon.png",
@@ -193,6 +255,71 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibdm-pro/main/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-Download-Manager-1.0.116-mac-arm64.dmg",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-1.0.116-mac-arm64.dmg",
+     "size": 199427476,
+     "platform": "mac",
+     "version": "v1.0.116"
+    },
+    {
+     "name": "IBRA-Download-Manager-1.0.116-mac-x64.dmg",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-1.0.116-mac-x64.dmg",
+     "size": 221004378,
+     "platform": "mac",
+     "version": "v1.0.116"
+    },
+    {
+     "name": "IBRA-Download-Manager-Android-arm64.apk",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Android-arm64.apk",
+     "size": 61861584,
+     "platform": "android",
+     "version": "v1.0.116"
+    },
+    {
+     "name": "IBRA-Download-Manager-Android-armv7.apk",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Android-armv7.apk",
+     "size": 55208768,
+     "platform": "android",
+     "version": "v1.0.116"
+    },
+    {
+     "name": "IBRA-Download-Manager-Android-Car-arm64.apk",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Android-Car-arm64.apk",
+     "size": 61861596,
+     "platform": "android",
+     "version": "v1.0.116"
+    },
+    {
+     "name": "IBRA-Download-Manager-Android-Car-armv7.apk",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-Android-Car-armv7.apk",
+     "size": 55208780,
+     "platform": "android",
+     "version": "v1.0.116"
+    },
+    {
+     "name": "IBRA-Download-Manager-iPhone-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-iPhone-unsigned.ipa",
+     "size": 3781910,
+     "platform": "ios",
+     "version": "v1.0.116"
+    },
+    {
+     "name": "IBRA-Download-Manager-mac-arm64-app.zip",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-mac-arm64-app.zip",
+     "size": 185599391,
+     "platform": "mac",
+     "version": "v1.0.116"
+    },
+    {
+     "name": "IBRA-Download-Manager-mac-x64-app.zip",
+     "url": "https://github.com/ibrata2/ibdm-pro/releases/download/v1.0.116/IBRA-Download-Manager-mac-x64-app.zip",
+     "size": 202866710,
+     "platform": "mac",
+     "version": "v1.0.116"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibdm-pro/main/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -257,6 +384,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-phone/main/build/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-phone/main/build/icon.png",
@@ -296,7 +424,7 @@
    "about": "برنامج حضور وانصراف الموظفين ببصمة الوجه، للمحلات والشركات اللي عندها فرع واحد أو أكثر.\n\nفكرة البرنامج\nالموظف يكتب الكود مالته على الحاسبة، والبرنامج يفتح الكاميرا ويتأكد من وجهه قبل ما يسجل الحضور أو الانصراف. البرنامج يحسب التأخير والغياب والانصراف المبكر، ويطلع الراتب الصافي لكل موظف آخر الشهر.\n\nالأجزاء\n• برنامج الحاسبة (ويندوز): البصمة، والموظفين، والورديات، والخصومات، والتقارير، وتصدير Excel. يشتغل حتى بدون إنترنت ويرفع التسجيلات من يرجع النت.\n• تطبيق المدير (ايفون): يعرض السجل المباشر مع صور الوجوه والفرع والوقت، ولوحة اليوم، والرواتب، ويطلع إشعار بكل بصمة.\n\nالفائدة\nينهي التلاعب بالبصمة (البصمة عن غيرك أو بصورة)، ويوفر على صاحب المحل حساب الرواتب والخصومات يدوياً، ويخليه يتابع كل فروعه من الموبايل.",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-06T09:18:16Z",
+   "pushedAt": "2026-12-08T09:42:12Z",
    "version": "v1.3.1",
    "releaseName": "بصمة IBRA v1.3.1",
    "releaseNotes": "بصمة IBRA — حضور وانصراف الموظفين ببصمة الوجه\n• IBRA-Attendance-v*.zip برنامج الحاسبة (ويندوز) مع ملف الترحيب وتعليمات التنصيب — للمستخدمين\n• IBRA-Attendance-Setup-*.exe ملف التنصيب نفسه (يستخدمه التحديث الداخلي)\n• IBRA-Attendance-Manager.ipa تطبيق المدير للايفون (يتوقع على الجهاز)\n• تفعيل المايكروفون بضغطة إذا كان الويندوز مانعه (أو فتح صفحة الإعدادات مباشرة مع الشرح)\n• واجهة البصمة الجديدة: صور حضور اليوم (حاضر/غائب) + دردشة بين الحاسبات المربوطة (كتابة وصوت بالضغط والتحدث، تشغيل تلقائي، تنمسح بعد 3 أيام)\n• ملف تحميل ZIP بيه ترحيب ومعلومات المطور وتعليمات التنصيب ورابط طلب التطبيقات\n• تثبيت التحديث بدون كلمة مرور الأدمن\n• 4 تسجيلات صوتية جاهزة للتنبيهات + اختيار صوت مختلف لكل نوع إشعار\n• اختيار صوت التنبيه من ملفات الحاسبة (للتنبيه الكبير والإشعار الصغير) مع مستوى الصوت\n• تذكير الحضور يتكرر كل 10 دقائق خلال وقت السماح لين يبصم الموظف\n• تذكير الحضور يطلع ببداية الدوام بالضبط (تنبيه كبير) + إشعارات صغيرة جنب الساعة مضمونة الظهور\n• إصلاح حفظ ملف Excel بالويندوز\n• استرجاع النسخة الاحتياطية يرجّع كل شي: الإعدادات وربط السحابة واسم الفرع والحاسبة\n• انصراف تلقائي إذا نسي الموظف البصمة (حتى لو انطفت الحاسبة) + إشعار للمدير بالايفون\n• تحديث داخلي: من قسم \"حول\" يفحص ويحمّل ويثبّت الإصدار الجديد بموافقة المستخدم\n• بصمة وجه دقيقة: 3 لقطات متتالية + رفض الوجه إذا كان أقرب لموظف ثاني\n• زر تجربة البصمة للأدمن مع نسبة التطابق\n• تذكير الحضور: إشعار ببداية الدوام وتنبيه كبير بعد وقت السماح",
@@ -308,6 +436,15 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-attendance/main/app/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-Attendance-Manager.ipa",
+     "url": "https://github.com/ibrata2/ibra-attendance/releases/download/v1.3.1/IBRA-Attendance-Manager.ipa",
+     "size": 878135,
+     "platform": "ios",
+     "version": "v1.3.1"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-attendance/main/app/icon.png",
@@ -362,6 +499,22 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-jamii/main/www/img/logo.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-Jamii-1.3.2.apk",
+     "url": "https://github.com/ibrata2/ibra-jamii/releases/download/v1.3.2-build12/IBRA-Jamii-1.3.2.apk",
+     "size": 15718169,
+     "platform": "android",
+     "version": "v1.3.2-build12"
+    },
+    {
+     "name": "IBRA-Jamii-1.3.2.ipa",
+     "url": "https://github.com/ibrata2/ibra-jamii/releases/download/v1.3.2-build12/IBRA-Jamii-1.3.2.ipa",
+     "size": 12333735,
+     "platform": "ios",
+     "version": "v1.3.2-build12"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-jamii/main/assets/icon.png",
@@ -407,6 +560,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-humanvsAI/main/build/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-humanvsAI/main/build/icon.png",
@@ -461,6 +615,22 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-tank/main/build/icon.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-TANK-1.18.1-android.apk",
+     "url": "https://github.com/ibrata2/ibra-tank/releases/download/v1.18.1/IBRA-TANK-1.18.1-android.apk",
+     "size": 56210452,
+     "platform": "android",
+     "version": "v1.18.1"
+    },
+    {
+     "name": "IBRA-TANK-1.18.1-ios-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-tank/releases/download/v1.18.1/IBRA-TANK-1.18.1-ios-unsigned.ipa",
+     "size": 43178547,
+     "platform": "ios",
+     "version": "v1.18.1"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-tank/main/build/icon.png",
@@ -515,6 +685,22 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/IBRA-STUDIO/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-STUDIO-Android.apk",
+     "url": "https://github.com/ibrata2/IBRA-STUDIO/releases/download/v1.0.9/IBRA-STUDIO-Android.apk",
+     "size": 65367799,
+     "platform": "android",
+     "version": "v1.0.9"
+    },
+    {
+     "name": "IBRA-STUDIO-iOS-unsigned.ipa",
+     "url": "https://github.com/ibrata2/IBRA-STUDIO/releases/download/v1.0.9/IBRA-STUDIO-iOS-unsigned.ipa",
+     "size": 64922948,
+     "platform": "ios",
+     "version": "v1.0.9"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/IBRA-STUDIO/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -569,6 +755,22 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-fawateh/main/resources/icon.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-Fawateh-1.7.2-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-fawateh/releases/download/v1.7.2/IBRA-Fawateh-1.7.2-unsigned.ipa",
+     "size": 5304208,
+     "platform": "ios",
+     "version": "v1.7.2"
+    },
+    {
+     "name": "IBRA-Fawateh-1.7.2.apk",
+     "url": "https://github.com/ibrata2/ibra-fawateh/releases/download/v1.7.2/IBRA-Fawateh-1.7.2.apk",
+     "size": 4265256,
+     "platform": "android",
+     "version": "v1.7.2"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-fawateh/main/resources/android/mipmap-xxxhdpi/ic_launcher.png",
@@ -632,6 +834,22 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-rescue/main/build/icon.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-RESCUE-1.7.1-android.apk",
+     "url": "https://github.com/ibrata2/ibra-rescue/releases/download/v1.7.1/IBRA-RESCUE-1.7.1-android.apk",
+     "size": 11681626,
+     "platform": "android",
+     "version": "v1.7.1"
+    },
+    {
+     "name": "IBRA-RESCUE-1.7.1-ios-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-rescue/releases/download/v1.7.1/IBRA-RESCUE-1.7.1-ios-unsigned.ipa",
+     "size": 8365244,
+     "platform": "ios",
+     "version": "v1.7.1"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-rescue/main/app/icon.png",
@@ -693,6 +911,7 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-penguins/main/build/icon.png"
    ],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-penguins/main/build/icon.png",
@@ -756,6 +975,22 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-zombie/main/docs/screenshots/08-driving-kia.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-ZOMBIE-1.13.1.apk",
+     "url": "https://github.com/ibrata2/ibra-zombie/releases/download/v1.13.1/IBRA-ZOMBIE-1.13.1.apk",
+     "size": 49023213,
+     "platform": "android",
+     "version": "v1.13.1"
+    },
+    {
+     "name": "IBRA-ZOMBIE-1.13.1.ipa",
+     "url": "https://github.com/ibrata2/ibra-zombie/releases/download/v1.13.1/IBRA-ZOMBIE-1.13.1.ipa",
+     "size": 45533514,
+     "platform": "ios",
+     "version": "v1.13.1"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-zombie/main/build/icon.png",
@@ -817,6 +1052,22 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-drive/main/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA_DRIVE_2.8.1.apk",
+     "url": "https://github.com/ibrata2/ibra-drive/releases/download/v2.8.1/IBRA_DRIVE_2.8.1.apk",
+     "size": 136656081,
+     "platform": "android",
+     "version": "v2.8.1"
+    },
+    {
+     "name": "IBRA_DRIVE_2.8.1_unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-drive/releases/download/v2.8.1/IBRA_DRIVE_2.8.1_unsigned.ipa",
+     "size": 111167723,
+     "platform": "ios",
+     "version": "v2.8.1"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-drive/main/icon.png",
@@ -876,6 +1127,22 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-sigils/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-SIGILS-Android-1.2.0.apk",
+     "url": "https://github.com/ibrata2/ibra-sigils/releases/download/v1.2.0/IBRA-SIGILS-Android-1.2.0.apk",
+     "size": 1833571,
+     "platform": "android",
+     "version": "v1.2.0"
+    },
+    {
+     "name": "IBRA-SIGILS-iPhone-1.2.0.ipa",
+     "url": "https://github.com/ibrata2/ibra-sigils/releases/download/v1.2.0/IBRA-SIGILS-iPhone-1.2.0.ipa",
+     "size": 310275,
+     "platform": "ios",
+     "version": "v1.2.0"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-sigils/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -926,6 +1193,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-program/catalog/icons/ibra-mind.png?v=835851516",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": null,
@@ -980,6 +1248,36 @@
     "https://raw.githubusercontent.com/ibrata2/Ibratv/main/logo.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRATV-2.7.9-Android-Car.apk",
+     "url": "https://github.com/ibrata2/Ibratv/releases/download/v2.7.9/IBRATV-2.7.9-Android-Car.apk",
+     "size": 6272128,
+     "platform": "android",
+     "version": "v2.7.9"
+    },
+    {
+     "name": "IBRATV-2.7.9-Android-Mobile.apk",
+     "url": "https://github.com/ibrata2/Ibratv/releases/download/v2.7.9/IBRATV-2.7.9-Android-Mobile.apk",
+     "size": 6272240,
+     "platform": "android",
+     "version": "v2.7.9"
+    },
+    {
+     "name": "IBRATV-2.7.9-Android-TV.apk",
+     "url": "https://github.com/ibrata2/Ibratv/releases/download/v2.7.9/IBRATV-2.7.9-Android-TV.apk",
+     "size": 6272236,
+     "platform": "android",
+     "version": "v2.7.9"
+    },
+    {
+     "name": "IBRATV-2.7.9-iPhone.ipa",
+     "url": "https://github.com/ibrata2/Ibratv/releases/download/v2.7.9/IBRATV-2.7.9-iPhone.ipa",
+     "size": 5328487,
+     "platform": "ios",
+     "version": "v2.7.9"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/Ibratv/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -1032,6 +1330,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-drive-check/main/assets/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-drive-check/main/assets/icon.png",
@@ -1064,49 +1363,6 @@
    "regName": ""
   },
   {
-   "repo": "ibra-clean-up",
-   "kind": "windows",
-   "name": "IBRA CLEAN UP",
-   "description": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن،…",
-   "about": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن، ويخليك تحذف بالتحديد بعد ما تشوف الملفات.\n\nالمميزات\n• محلل المساحة: فحص سريع لأي مجلد أو قرص (افتراضياً C:\\Users) مع خريطة مرئية للأحجام، تنقل بين المجلدات، ملفات كل مجلد، وتفاصيل كاملة (الحجم، عدد الملفات، آخر تعديل).\n• شرح لكل مجلد: قاعدة معرفة تقول شنو هذا المجلد (AppData، كاش كروم، مشاريع كاب كات، نسخ الآيفون...) وتصنيفه: آمن / راجعه / لا تحذفه / نظام.\n• المؤقتة والكاش: Temp، كاش المتصفحات، كرت الشاشة، تقارير الأعطال، تحديثات ويندوز، سلة المحذوفات، تيليكرام، ديسكورد، npm/pip/Gradle...\n• تحميلات تلقائية بدون علمك: نموذج الذكاء حق كروم (Gemini Nano) مع زر منع التحميل التلقائي، نماذج Edge، نسخ الآيفون الاحتياطية (iTunes / Apple Devices)، تحديثات IPSW، ملفات 3uTools، كاش أوفيس.\n• المونتاج والتصميم: كاش ومسودات CapCut (كل مشروع لوحده بحجمه وتاريخه)، كاش Adobe (بريمير، أفتر، فوتوشوب، Camera Raw) والحفظ التلقائي والمعاينات.\n• الملفات الكبيرة: أكبر 1500 ملف مع فلترة حسب النوع والحجم والعمر والبحث.\n• اقتراحات ذكية: node_modules والبيئات البرمجية القديمة، ملفات ISO والمثبتات الضخمة، أكبر مجلدات AppData.\n• حذف آمن: تأكيد يعرض كل العناصر، اختيار سلة المحذوفات أو حذف نهائي، حماية مجلدات النظام، تخطي الاختصارات والـ Junction، وسجل لكل عملية حذف.\n• مخلفات التثبيت (Windows Installer Cleaner): يفحص C:\\Windows\\Installer بمحرك مستقل — Windows Installer API (ProductsEx / PatchesEx عبر كائن COM الرسمي، بكل السياقات والحسابات، 32 و64 بت) + تحقق ثاني من سجل الويندوز. لا يستخدم Win32_Product. التصنيف: مستخدمة / يتيمة محتملة / مستثناة / غير معروفة. أي فحص ناقص",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-12-08T09:10:17Z",
-   "version": "v1.1.1",
-   "releaseName": "IBRA CLEAN UP 1.1.1",
-   "releaseNotes": "IBRA CLEAN UP 1.1.1 — آخر إصدار\n\nالجديد\n• شريط العنوان صار بنفس الاتجاه بالعربي والإنكليزي: الأيقونة واسم البرنامج يسار، وأزرار التصغير والتكبير والخروج يمين.\n\nالتثبيت\n1. حمّل IBRA-CLEAN-UP-Setup-1.1.1.exe وشغّله.\n2. إذا طلع تحذير SmartScreen اضغط \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".\n3. التحديثات القادمة تكدر تنصبها من داخل البرنامج (الإعدادات ← تحديث البرنامج).\n\nالملف: IBRA-CLEAN-UP-Setup-1.1.1.exe — 81 MB — ويندوز 10/11 (64-bit)\n\nSHA-256: 2cfdc2c386e1c59a9f16f9c4b94898d853ac4e7b0a037cddff43f07b3f6e6746\n\nبرمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/",
-   "releasedAt": "2026-11-25T08:59:52Z",
-   "platforms": [
-    "windows"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/build/icon.png",
-   "screenshots": [],
-   "self": false,
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/build/icon.png",
-    "shots": [],
-    "about": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن، ويخليك تحذف بالتحديد بعد ما تشوف الملفات.\n\nالمميزات\n• محلل المساحة: فحص سريع لأي مجلد أو قرص (افتراضياً C:\\Users) مع خريطة مرئية للأحجام، تنقل بين المجلدات، ملفات كل مجلد، وتفاصيل كاملة (الحجم، عدد الملفات، آخر تعديل).\n• شرح لكل مجلد: قاعدة معرفة تقول شنو هذا المجلد (AppData، كاش كروم، مشاريع كاب كات، نسخ الآيفون...) وتصنيفه: آمن / راجعه / لا تحذفه / نظام.\n• المؤقتة والكاش: Temp، كاش المتصفحات، كرت الشاشة، تقارير الأعطال، تحديثات ويندوز، سلة المحذوفات، تيليكرام، ديسكورد، npm/pip/Gradle...\n• تحميلات تلقائية بدون علمك: نموذج الذكاء حق كروم (Gemini Nano) مع زر منع التحميل التلقائي، نماذج Edge، نسخ الآيفون الاحتياطية (iTunes / Apple Devices)، تحديثات IPSW، ملفات 3uTools، كاش أوفيس.\n• المونتاج والتصميم: كاش ومسودات CapCut (كل مشروع لوحده بحجمه وتاريخه)، كاش Adobe (بريمير، أفتر، فوتوشوب، Camera Raw) والحفظ التلقائي والمعاينات.\n• الملفات الكبيرة: أكبر 1500 ملف مع فلترة حسب النوع والحجم والعمر والبحث.\n• اقتراحات ذكية: node_modules والبيئات البرمجية القديمة، ملفات ISO والمثبتات الضخمة، أكبر مجلدات AppData.\n• حذف آمن: تأكيد يعرض كل العناصر، اختيار سلة المحذوفات أو حذف نهائي، حماية مجلدات النظام، تخطي الاختصارات والـ Junction، وسجل لكل عملية حذف.\n• مخلفات التثبيت (Windows Installer Cleaner): يفحص C:\\Windows\\Installer بمحرك مستقل — Windows Installer API (ProductsEx / PatchesEx عبر كائن COM الرسمي، بكل السياقات والحسابات، 32 و64 بت) + تحقق ثاني من سجل الويندوز. لا يستخدم Win32_Product. التصنيف: مستخدمة / يتيمة محتملة / مستثناة / غير معروفة. أي فحص ناقص",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/"
-   },
-   "files": [
-    {
-     "name": "IBRA-CLEAN-UP-Setup-1.1.1.exe",
-     "url": "https://github.com/ibrata2/ibra-clean-up/releases/download/v1.1.1/IBRA-CLEAN-UP-Setup-1.1.1.exe",
-     "size": 84375878,
-     "type": "installer",
-     "id": 790813638
-    }
-   ],
-   "size": 84375878,
-   "versionName": "1.1.1",
-   "_exeIcon": null,
-   "_relIcon": null,
-   "_fileId": 790813638,
-   "regName": ""
-  },
-  {
    "repo": "ibra-antivirus",
    "kind": "windows",
    "name": "IBRA ANTIVIRUS",
@@ -1127,6 +1383,7 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-antivirus/main/assets/icon.png"
    ],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-antivirus/main/assets/icon.png",
@@ -1181,6 +1438,50 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/IBRA-VPN/main/android/res/mipmap-xxxhdpi/ic_launcher.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-VPN-Android-1.0.9_arm64-v8a.apk",
+     "url": "https://github.com/ibrata2/IBRA-VPN/releases/download/v1.0.9/IBRA-VPN-Android-1.0.9_arm64-v8a.apk",
+     "size": 33065148,
+     "platform": "android",
+     "version": "v1.0.9"
+    },
+    {
+     "name": "IBRA-VPN-Android-1.0.9_armeabi-v7a.apk",
+     "url": "https://github.com/ibrata2/IBRA-VPN/releases/download/v1.0.9/IBRA-VPN-Android-1.0.9_armeabi-v7a.apk",
+     "size": 33609822,
+     "platform": "android",
+     "version": "v1.0.9"
+    },
+    {
+     "name": "IBRA-VPN-Android-1.0.9_universal.apk",
+     "url": "https://github.com/ibrata2/IBRA-VPN/releases/download/v1.0.9/IBRA-VPN-Android-1.0.9_universal.apk",
+     "size": 72722545,
+     "platform": "android",
+     "version": "v1.0.9"
+    },
+    {
+     "name": "IBRA-VPN-Android-1.0.9_x86.apk",
+     "url": "https://github.com/ibrata2/IBRA-VPN/releases/download/v1.0.9/IBRA-VPN-Android-1.0.9_x86.apk",
+     "size": 34646286,
+     "platform": "android",
+     "version": "v1.0.9"
+    },
+    {
+     "name": "IBRA-VPN-Android-1.0.9_x86_64.apk",
+     "url": "https://github.com/ibrata2/IBRA-VPN/releases/download/v1.0.9/IBRA-VPN-Android-1.0.9_x86_64.apk",
+     "size": 34122287,
+     "platform": "android",
+     "version": "v1.0.9"
+    },
+    {
+     "name": "IBRA-VPN-iOS-1.0.9.ipa",
+     "url": "https://github.com/ibrata2/IBRA-VPN/releases/download/v1.0.9/IBRA-VPN-iOS-1.0.9.ipa",
+     "size": 46174120,
+     "platform": "ios",
+     "version": "v1.0.9"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/IBRA-VPN/main/android/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -1225,6 +1526,15 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-player/main/apps/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "iBRA.PLAYER.Android.1.0.10.apk",
+     "url": "https://github.com/ibrata2/ibra-player/releases/download/v1.0.10/iBRA.PLAYER.Android.1.0.10.apk",
+     "size": 8355546,
+     "platform": "android",
+     "version": "v1.0.10"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-player/main/apps/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -1275,6 +1585,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/IBRACROM/main/build/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/IBRACROM/main/build/icon.png",
@@ -1318,6 +1629,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-3d/main/build/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-3d/main/build/icon.png",
@@ -1363,6 +1675,22 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-world-tour/main/mobile/icons/mipmap-xxxhdpi/ic_launcher.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-World-Tour-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-world-tour/releases/download/mobile-latest/IBRA-World-Tour-unsigned.ipa",
+     "size": 16166625,
+     "platform": "ios",
+     "version": "mobile-latest"
+    },
+    {
+     "name": "IBRA-World-Tour.apk",
+     "url": "https://github.com/ibrata2/ibra-world-tour/releases/download/mobile-latest/IBRA-World-Tour.apk",
+     "size": 20791289,
+     "platform": "android",
+     "version": "mobile-latest"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-world-tour/main/mobile/icons/mipmap-xxxhdpi/ic_launcher.png",
@@ -1406,6 +1734,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-program/catalog/icons/iraq-platformer.png?v=732423156",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": null,
@@ -1451,6 +1780,7 @@
     "https://raw.githubusercontent.com/ibrata2/IBRA-GLASS/main/build/icon-256.png"
    ],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/IBRA-GLASS/main/build/icon.png",
@@ -1498,6 +1828,7 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-lens/main/ibralens/assets/icon.png"
    ],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-lens/main/ibralens/assets/icon.png",
@@ -1546,6 +1877,29 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-tv-tuner/main/assets/icon/ibra-tv-tuner-1024.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "ibra-home-installer.apk",
+     "url": "https://github.com/ibrata2/ibra-tv-tuner/releases/download/v0.1.0/ibra-home-installer.apk",
+     "size": 586595,
+     "platform": "android",
+     "version": "v0.1.0"
+    },
+    {
+     "name": "ibra-tv-launcher.apk",
+     "url": "https://github.com/ibrata2/ibra-tv-tuner/releases/download/v0.1.0/ibra-tv-launcher.apk",
+     "size": 516656,
+     "platform": "android",
+     "version": "v0.1.0"
+    },
+    {
+     "name": "ibra-tv-testapp.apk",
+     "url": "https://github.com/ibrata2/ibra-tv-tuner/releases/download/v0.1.0/ibra-tv-testapp.apk",
+     "size": 66415,
+     "platform": "android",
+     "version": "v0.1.0"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-tv-tuner/main/android/installer/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -1600,6 +1954,7 @@
     "https://raw.githubusercontent.com/ibrata2/IBRA-SAVE/main/assets/icon.png"
    ],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/IBRA-SAVE/main/assets/icon.png",
@@ -1645,6 +2000,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-program/catalog/icons/ibdm-pro-plus.png?v=688166540",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": null,
@@ -1697,6 +2053,7 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-system-care/main/assets/ibracare-256.png"
    ],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": null,
@@ -1749,6 +2106,7 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-fonts/main/site/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-fonts/main/site/icon.png",
@@ -1774,14 +2132,58 @@
    "regName": ""
   },
   {
+   "repo": "ibra-tube",
+   "kind": "other",
+   "name": "IBRA TUBE",
+   "description": "تطبيق أندرويد لشاشة السيارة — أزرار كبيرة، شاشة عرضية.",
+   "about": "تطبيق أندرويد لشاشة السيارة — أزرار كبيرة، شاشة عرضية.\n\nالصفحات (من الأعلى)\n\n• 🎬 فيديوهات — الفيديوهات بذاكرة الشاشة، الفلاش USB، الكارت أو الهارد: اختر المكان، افتح المجلد، اضغط على الفيديو. الفيديو التالي يشتغل وحده، وكل فيديو يكمل من وين وقفته.\n• 🎵 صوتيات — نفس الشي للأغاني، ومشغّل يكمل بالخلفية (تكرار، عشوائي) ويشتغل بأزرار الستيرن والبلوتوث.\n• ▶ يوتيوب — تصفّح وشاهد وحمّل.\n• ⬇ المحمّل — الصق رابط أو شاركه للتطبيق وحمّل بالجودة اللي تريدها.\n• 📁 ملفاتي و ⚙ الإعدادات.",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-08T09:42:19Z",
+   "version": "v1.0.29",
+   "releaseName": "IBRA TUBE 1.0.29",
+   "releaseNotes": "IBRA TUBE — تطبيق شاشة السيارة (أندرويد)\nبرمجة وتطوير ابراهيم الخزرجي\n\nالتحميل: حمّل IBRA-TUBE-arm64.apk لأغلب الشاشات الحديثة، أو IBRA-TUBE-armv7.apk للشاشات القديمة. إذا ما تعرف نوع شاشتك جرّب arm64 أولاً.\n\n• 🎬 فيديوهات — تفتح الفيديو من ذاكرة الشاشة أو الفلاش أو الكارت أو الهارد\n• 🎵 صوتيات — تشغّل الأغاني من الذاكرة أو الفلاش، وتكمل بالخلفية، وتشتغل بأزرار الستيرن\n• ▶ يوتيوب — تصفّح وشاهد وحمّل\n• ⬇ المحمّل — الصق أي رابط وحمّل بالجودة اللي تريدها\n\nموقع البرامج: https://ibraprogram.netlify.app/\nتيليجرام: https://t.me/ibraprogram\nتيك توك: ibraprogram",
+   "releasedAt": "2026-12-08T09:24:51Z",
+   "platforms": [
+    "android"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-tube/dev/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+   "screenshots": [],
+   "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-TUBE-arm64.apk",
+     "url": "https://github.com/ibrata2/ibra-tube/releases/download/v1.0.29/IBRA-TUBE-arm64.apk",
+     "size": 57664368,
+     "platform": "android",
+     "version": "v1.0.29"
+    },
+    {
+     "name": "IBRA-TUBE-armv7.apk",
+     "url": "https://github.com/ibrata2/ibra-tube/releases/download/v1.0.29/IBRA-TUBE-armv7.apk",
+     "size": 51011553,
+     "platform": "android",
+     "version": "v1.0.29"
+    }
+   ],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-tube/dev/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "shots": [],
+    "about": "تطبيق أندرويد لشاشة السيارة — أزرار كبيرة، شاشة عرضية.\n\nالصفحات (من الأعلى)\n\n• 🎬 فيديوهات — الفيديوهات بذاكرة الشاشة، الفلاش USB، الكارت أو الهارد: اختر المكان، افتح المجلد، اضغط على الفيديو. الفيديو التالي يشتغل وحده، وكل فيديو يكمل من وين وقفته.\n• 🎵 صوتيات — نفس الشي للأغاني، ومشغّل يكمل بالخلفية (تكرار، عشوائي) ويشتغل بأزرار الستيرن والبلوتوث.\n• ▶ يوتيوب — تصفّح وشاهد وحمّل.\n• ⬇ المحمّل — الصق رابط أو شاركه للتطبيق وحمّل بالجودة اللي تريدها.\n• 📁 ملفاتي و ⚙ الإعدادات.",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-tube/dev/"
+   }
+  },
+  {
    "repo": "ibra-android",
    "kind": "other",
    "name": "IBRA ANDROID",
    "description": "متجر تطبيقات IBRA PROGRAM — كل التطبيقات بمكان واحد مع تحديث تلقائي",
-   "about": "متجر تطبيقات IBRA PROGRAM للأندرويد — يجمع كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة.\n\nشلون يشتغل\n• كل ساعة يفحص كل مستودعاتي على GitHub. أي مستودع عنده إصدار (Release) فيه ملف .apk يظهر بالتطبيق لحاله، والبرامج اللي إصداراتها للحاسبة أو الآيفون تظهر بقسم «برامج الحاسبة والآيفون».\n• الاسم والأيقونة والإصدار تنقرى من ملف الـ APK نفسه، والشرح من وصف المستودع وملف README، وصور التطبيق من مجلد screenshots أو الصور الموجودة بالـ README.\n• من تنزل نسخة جديدة رقم إصدارها (versionCode) أعلى، التطبيق يعرض «تحديث» ويحدّث تلقائياً بالخلفية.\n\nتخصيص أي تطبيق (اختياري)\nضع ملف ibra-android.json بجذر مستودع التطبيق:",
+   "about": "متجر تطبيقات IBRA PROGRAM للأندرويد — يجمع كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة.\n\nشلون يشتغل\n• كل ساعة يفحص كل تطبيقاتي. أي تطبيق تنزل له نسخة أندرويد جديدة يظهر بالمتجر لحاله، والبرامج اللي نسخها للحاسبة أو الآيفون تظهر بقسم «برامج الحاسبة والآيفون».\n• الاسم والأيقونة والإصدار تنقرى من ملف التطبيق نفسه، ومعاها الشرح وصور التطبيق.\n• من تنزل نسخة جديدة، التطبيق يعرض «تحديث» ويحدّث تلقائياً بالخلفية.\n\nتخصيص أي تطبيق (اختياري)\nضع ملف ibra-android.json بجذر مستودع التطبيق:",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-08T08:48:05Z",
+   "pushedAt": "2026-12-08T09:41:14Z",
    "version": "v1.0.5",
    "releaseName": "IBRA ANDROID v1.0.5",
    "releaseNotes": "IBRA ANDROID v1.0.5\nمتجر تطبيقات IBRA PROGRAM — كل التطبيقات بمكان واحد، تثبيت وتحديث تلقائي.\nنسخة واحدة (Universal) تشتغل على كل أجهزة الأندرويد: موبايل، تابلت، تلفزيون، شاشة سيارة.\nبرمجة وتطوير ابراهيم الخزرجي",
@@ -1792,11 +2194,20 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-android/main/icon.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-ANDROID-v1.0.5-universal.apk",
+     "url": "https://github.com/ibrata2/ibra-android/releases/download/v1.0.5/IBRA-ANDROID-v1.0.5-universal.apk",
+     "size": 2917711,
+     "platform": "android",
+     "version": "v1.0.5"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-android/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
     "shots": [],
-    "about": "متجر تطبيقات IBRA PROGRAM للأندرويد — يجمع كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة.\n\nشلون يشتغل\n• كل ساعة يفحص كل مستودعاتي على GitHub. أي مستودع عنده إصدار (Release) فيه ملف .apk يظهر بالتطبيق لحاله، والبرامج اللي إصداراتها للحاسبة أو الآيفون تظهر بقسم «برامج الحاسبة والآيفون».\n• الاسم والأيقونة والإصدار تنقرى من ملف الـ APK نفسه، والشرح من وصف المستودع وملف README، وصور التطبيق من مجلد screenshots أو الصور الموجودة بالـ README.\n• من تنزل نسخة جديدة رقم إصدارها (versionCode) أعلى، التطبيق يعرض «تحديث» ويحدّث تلقائياً بالخلفية.\n\nتخصيص أي تطبيق (اختياري)\nضع ملف ibra-android.json بجذر مستودع التطبيق:",
+    "about": "متجر تطبيقات IBRA PROGRAM للأندرويد — يجمع كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة.\n\nشلون يشتغل\n• كل ساعة يفحص كل تطبيقاتي. أي تطبيق تنزل له نسخة أندرويد جديدة يظهر بالمتجر لحاله، والبرامج اللي نسخها للحاسبة أو الآيفون تظهر بقسم «برامج الحاسبة والآيفون».\n• الاسم والأيقونة والإصدار تنقرى من ملف التطبيق نفسه، ومعاها الشرح وصور التطبيق.\n• من تنزل نسخة جديدة، التطبيق يعرض «تحديث» ويحدّث تلقائياً بالخلفية.\n\nتخصيص أي تطبيق (اختياري)\nضع ملف ibra-android.json بجذر مستودع التطبيق:",
     "override": {
      "name": "IBRA ANDROID",
      "description": "متجر تطبيقات IBRA PROGRAM — كل التطبيقات بمكان واحد مع تحديث تلقائي",
@@ -1813,7 +2224,7 @@
    "about": "تطبيق أندرويد لمشاركة وحفظ التطبيقات المثبتة على جهازك كملفات APK.\n\nالمميزات\n• عرض كل التطبيقات المثبتة مع الأيقونة والإصدار والحجم\n• خيار إظهار تطبيقات النظام\n• إرسال APK عبر البلوتوث مباشرة (تطبيق واحد أو عدة تطبيقات)\n• حفظ APK في Download/Ibra APK Share\n• مشاركة عبر أي تطبيق آخر\n• دعم التطبيقات المقسّمة (Split APKs) بحفظها كملف .apks\n• وضع ZIP للأجهزة التي ترفض استقبال APK بالبلوتوث\n• بحث وترتيب (الاسم / الحجم / الأحدث) وتحديد متعدد\n• يعمل على أندرويد 5.0 فما فوق — بدون إعلانات وبدون أي مكتبات خارجية",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-08T09:17:31Z",
+   "pushedAt": "2026-12-08T09:36:01Z",
    "version": "v1.1.0",
    "releaseName": "Ibra APK Share v1.1.0",
    "releaseNotes": "Ibra APK Share v1.1.0\n• عرض التطبيقات المثبتة مع خيار تطبيقات النظام\n• إرسال APK عبر البلوتوث\n• حفظ APK في Download/Ibra APK Share\nبرمجة وتطوير ابراهيم الخزرجي",
@@ -1826,6 +2237,15 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/art/icon-1024.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "Ibra-APK-Share-v1.1.0.apk",
+     "url": "https://github.com/ibrata2/ibra-apk-share/releases/download/v1.1.0/Ibra-APK-Share-v1.1.0.apk",
+     "size": 535363,
+     "platform": "android",
+     "version": "v1.1.0"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -1835,34 +2255,6 @@
     "about": "تطبيق أندرويد لمشاركة وحفظ التطبيقات المثبتة على جهازك كملفات APK.\n\nالمميزات\n• عرض كل التطبيقات المثبتة مع الأيقونة والإصدار والحجم\n• خيار إظهار تطبيقات النظام\n• إرسال APK عبر البلوتوث مباشرة (تطبيق واحد أو عدة تطبيقات)\n• حفظ APK في Download/Ibra APK Share\n• مشاركة عبر أي تطبيق آخر\n• دعم التطبيقات المقسّمة (Split APKs) بحفظها كملف .apks\n• وضع ZIP للأجهزة التي ترفض استقبال APK بالبلوتوث\n• بحث وترتيب (الاسم / الحجم / الأحدث) وتحديد متعدد\n• يعمل على أندرويد 5.0 فما فوق — بدون إعلانات وبدون أي مكتبات خارجية",
     "override": {},
     "raw": "https://raw.githubusercontent.com/ibrata2/ibra-apk-share/main/"
-   }
-  },
-  {
-   "repo": "ibra-tube",
-   "kind": "other",
-   "name": "IBRA TUBE",
-   "description": "تطبيق أندرويد لشاشة السيارة — أزرار كبيرة، شاشة عرضية.",
-   "about": "تطبيق أندرويد لشاشة السيارة — أزرار كبيرة، شاشة عرضية.\n\nالصفحات (من الأعلى)\n\n• 🎬 فيديوهات — الفيديوهات بذاكرة الشاشة، الفلاش USB، الكارت أو الهارد: اختر المكان، افتح المجلد، اضغط على الفيديو. الفيديو التالي يشتغل وحده، وكل فيديو يكمل من وين وقفته.\n• 🎵 صوتيات — نفس الشي للأغاني، ومشغّل يكمل بالخلفية (تكرار، عشوائي) ويشتغل بأزرار الستيرن والبلوتوث.\n• ▶ يوتيوب — تصفّح وشاهد وحمّل.\n• ⬇ المحمّل — الصق رابط أو شاركه للتطبيق وحمّل بالجودة اللي تريدها.\n• 📁 ملفاتي و ⚙ الإعدادات.",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-12-08T09:17:02Z",
-   "version": "v1.0.26",
-   "releaseName": "IBRA TUBE 1.0.26",
-   "releaseNotes": "IBRA TUBE — تطبيق شاشة السيارة (أندرويد)\nبرمجة وتطوير ابراهيم الخزرجي\n\nالتحميل: حمّل IBRA-TUBE-arm64.apk لأغلب الشاشات الحديثة، أو IBRA-TUBE-armv7.apk للشاشات القديمة. إذا ما تعرف نوع شاشتك جرّب arm64 أولاً.\n\n• 🎬 فيديوهات — تفتح الفيديو من ذاكرة الشاشة أو الفلاش أو الكارت أو الهارد\n• 🎵 صوتيات — تشغّل الأغاني من الذاكرة أو الفلاش، وتكمل بالخلفية، وتشتغل بأزرار الستيرن\n• ▶ يوتيوب — تصفّح وشاهد وحمّل\n• ⬇ المحمّل — الصق أي رابط وحمّل بالجودة اللي تريدها\n\nموقع البرامج: https://ibraprogram.netlify.app/\nتيليجرام: https://t.me/ibraprogram\nتيك توك: ibraprogram",
-   "releasedAt": "2026-12-08T08:09:35Z",
-   "platforms": [
-    "android"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-tube/dev/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-   "screenshots": [],
-   "self": false,
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-tube/dev/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-    "shots": [],
-    "about": "تطبيق أندرويد لشاشة السيارة — أزرار كبيرة، شاشة عرضية.\n\nالصفحات (من الأعلى)\n\n• 🎬 فيديوهات — الفيديوهات بذاكرة الشاشة، الفلاش USB، الكارت أو الهارد: اختر المكان، افتح المجلد، اضغط على الفيديو. الفيديو التالي يشتغل وحده، وكل فيديو يكمل من وين وقفته.\n• 🎵 صوتيات — نفس الشي للأغاني، ومشغّل يكمل بالخلفية (تكرار، عشوائي) ويشتغل بأزرار الستيرن والبلوتوث.\n• ▶ يوتيوب — تصفّح وشاهد وحمّل.\n• ⬇ المحمّل — الصق رابط أو شاركه للتطبيق وحمّل بالجودة اللي تريدها.\n• 📁 ملفاتي و ⚙ الإعدادات.",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-tube/dev/"
    }
   },
   {
@@ -1891,6 +2283,29 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-carlink/main/screenshots/tv-2-about.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-CARLINK-CAR.apk",
+     "url": "https://github.com/ibrata2/ibra-carlink/releases/download/v1.3.1/IBRA-CARLINK-CAR.apk",
+     "size": 38467082,
+     "platform": "android",
+     "version": "v1.3.1"
+    },
+    {
+     "name": "IBRA-CARLINK-PHONE.apk",
+     "url": "https://github.com/ibrata2/ibra-carlink/releases/download/v1.3.1/IBRA-CARLINK-PHONE.apk",
+     "size": 2333119,
+     "platform": "android",
+     "version": "v1.3.1"
+    },
+    {
+     "name": "IBRA-CARLINK-TV.apk",
+     "url": "https://github.com/ibrata2/ibra-carlink/releases/download/v1.3.1/IBRA-CARLINK-TV.apk",
+     "size": 38583746,
+     "platform": "android",
+     "version": "v1.3.1"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-carlink/main/app/src/car/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -1929,6 +2344,36 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-qitv/main/art/tv-banner.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-QITV-v1.0.0-arm64.apk",
+     "url": "https://github.com/ibrata2/ibra-qitv/releases/download/v1.0.0/IBRA-QITV-v1.0.0-arm64.apk",
+     "size": 1863328,
+     "platform": "android",
+     "version": "v1.0.0"
+    },
+    {
+     "name": "IBRA-QITV-v1.0.0-armeabi-v7a.apk",
+     "url": "https://github.com/ibrata2/ibra-qitv/releases/download/v1.0.0/IBRA-QITV-v1.0.0-armeabi-v7a.apk",
+     "size": 1863328,
+     "platform": "android",
+     "version": "v1.0.0"
+    },
+    {
+     "name": "IBRA-QITV-v1.0.0-universal.apk",
+     "url": "https://github.com/ibrata2/ibra-qitv/releases/download/v1.0.0/IBRA-QITV-v1.0.0-universal.apk",
+     "size": 1863328,
+     "platform": "android",
+     "version": "v1.0.0"
+    },
+    {
+     "name": "IBRA-QITV-v1.0.0-x86_64.apk",
+     "url": "https://github.com/ibrata2/ibra-qitv/releases/download/v1.0.0/IBRA-QITV-v1.0.0-x86_64.apk",
+     "size": 1863328,
+     "platform": "android",
+     "version": "v1.0.0"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": null,
@@ -1961,6 +2406,22 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-castle-ar/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-CASTLE-AR.apk",
+     "url": "https://github.com/ibrata2/ibra-castle-ar/releases/download/v1.1/IBRA-CASTLE-AR.apk",
+     "size": 35503323,
+     "platform": "android",
+     "version": "v1.1"
+    },
+    {
+     "name": "IBRA-CASTLE-AR.ipa",
+     "url": "https://github.com/ibrata2/ibra-castle-ar/releases/download/v1.1/IBRA-CASTLE-AR.ipa",
+     "size": 398330,
+     "platform": "ios",
+     "version": "v1.1"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-castle-ar/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -1992,6 +2453,92 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-booking/main/assets/images/logo.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-BOOKING-1.1.8-android-arm32.apk",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-BOOKING-1.1.8-android-arm32.apk",
+     "size": 29622535,
+     "platform": "android",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-BOOKING-1.1.8-android-arm64.apk",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-BOOKING-1.1.8-android-arm64.apk",
+     "size": 33277589,
+     "platform": "android",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-BOOKING-1.1.8-android-universal.apk",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-BOOKING-1.1.8-android-universal.apk",
+     "size": 83069682,
+     "platform": "android",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-BOOKING-1.1.8-ios-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-BOOKING-1.1.8-ios-unsigned.ipa",
+     "size": 15017521,
+     "platform": "ios",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-Bookings-General-1.1.8-android-arm32.apk",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-Bookings-General-1.1.8-android-arm32.apk",
+     "size": 29697795,
+     "platform": "android",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-Bookings-General-1.1.8-android-arm64.apk",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-Bookings-General-1.1.8-android-arm64.apk",
+     "size": 33352849,
+     "platform": "android",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-Bookings-General-1.1.8-android-universal.apk",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-Bookings-General-1.1.8-android-universal.apk",
+     "size": 83144946,
+     "platform": "android",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-Bookings-General-1.1.8-ios-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-Bookings-General-1.1.8-ios-unsigned.ipa",
+     "size": 15113621,
+     "platform": "ios",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-Center-1.1.8-android-arm32.apk",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-Center-1.1.8-android-arm32.apk",
+     "size": 31339491,
+     "platform": "android",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-Center-1.1.8-android-arm64.apk",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-Center-1.1.8-android-arm64.apk",
+     "size": 34863473,
+     "platform": "android",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-Center-1.1.8-android-universal.apk",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-Center-1.1.8-android-universal.apk",
+     "size": 87866834,
+     "platform": "android",
+     "version": "v1.1.8"
+    },
+    {
+     "name": "IBRA-Center-1.1.8-ios-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-booking/releases/download/v1.1.8/IBRA-Center-1.1.8-ios-unsigned.ipa",
+     "size": 15748601,
+     "platform": "ios",
+     "version": "v1.1.8"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-booking/main/apps/rawsam/assets/images/logo.png",
@@ -2024,6 +2571,22 @@
     "https://raw.githubusercontent.com/ibrata2/ibra-player-kha/main/assets/icon.png"
    ],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "Ibra.Player.Kha.1.0.9.arm64.apk",
+     "url": "https://github.com/ibrata2/ibra-player-kha/releases/download/v1.0.9/Ibra.Player.Kha.1.0.9.arm64.apk",
+     "size": 61571089,
+     "platform": "android",
+     "version": "v1.0.9"
+    },
+    {
+     "name": "Ibra.Player.Kha.1.0.9.armv7.apk",
+     "url": "https://github.com/ibrata2/ibra-player-kha/releases/download/v1.0.9/Ibra.Player.Kha.1.0.9.armv7.apk",
+     "size": 54906327,
+     "platform": "android",
+     "version": "v1.0.9"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-player-kha/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
@@ -2054,6 +2617,22 @@
    "icon": "https://raw.githubusercontent.com/ibrata2/ibra-dl/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
    "screenshots": [],
    "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA.DL.1.2.2.arm64.apk",
+     "url": "https://github.com/ibrata2/ibra-dl/releases/download/v1.2.2/IBRA.DL.1.2.2.arm64.apk",
+     "size": 60190248,
+     "platform": "android",
+     "version": "v1.2.2"
+    },
+    {
+     "name": "IBRA.DL.1.2.2.armv7.apk",
+     "url": "https://github.com/ibrata2/ibra-dl/releases/download/v1.2.2/IBRA.DL.1.2.2.armv7.apk",
+     "size": 53537436,
+     "platform": "android",
+     "version": "v1.2.2"
+    }
+   ],
    "_meta": {
     "v": 1,
     "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-dl/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
