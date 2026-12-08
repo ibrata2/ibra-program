@@ -29,27 +29,82 @@ const norm = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""
 /** Strip version numbers and common words from an installed program's name. */
 const coreName = (s) => norm(String(s || "").replace(/\bv?\d+(\.\d+)+\b/g, "").replace(/\b(x64|x86|64-bit|32-bit|version|setup)\b/gi, ""));
 
-/**
- * Finds the installed program (from the Windows uninstall list) that belongs to
- * a catalog app, by the name set in the panel, the app name or the repo name.
- */
-function matchInstalled(app, installed) {
-  const keys = [app.regName, app.name, app.repo, app.repo && app.repo.replace(/[-_]/g, " ")]
-    .map(coreName).filter((k) => k.length >= 3);
-  if (!keys.length) return null;
-  let best = null, bestScore = 0;
-  for (const p of installed) {
-    const n = coreName(p.name);
-    if (!n) continue;
-    for (const k of keys) {
-      let s = 0;
-      if (n === k) s = 3;
-      else if (n.startsWith(k) || k.startsWith(n)) s = 2;
-      else if (k.length >= 6 && n.includes(k)) s = 1;
-      if (s > bestScore) { best = p; bestScore = s; }
+/** "IBRA-Download-Manager-Setup-1.0.117.exe" → "IBRA Download Manager" (the product name inside the file name). */
+function aliasFromFile(name) {
+  let n = String(name || "").replace(/\.(exe|msi|msix|appx|zip|7z)$/i, "");
+  n = n.replace(/[._-]+/g, " ");
+  n = n.replace(/\bv?\d+(\s\d+)+\b/gi, " ")                 // versions like 1 0 117 after dots became spaces
+       .replace(/\bv?\d+(\.\d+)*\b/gi, " ")
+       .replace(/\b(setup|installer|install|portable|lite|x64|x86|win64|win32|windows|win|amd64|arm64|64bit|32bit|full|release|build\s*\d*)\b/gi, " ")
+       .replace(/\s+/g, " ").trim();
+  return n;
+}
+
+/** Every name a catalog app might be registered under in Windows, strongest first. */
+function appKeys(app, learned) {
+  const out = [];
+  const add = (v, w) => { const k = coreName(v); if (k.length >= 3 && !out.some((x) => x.k === k)) out.push({ k, w }); };
+  if (learned) add(learned, 6);
+  add(app.regName, 5);
+  for (const f of app.files || []) add(aliasFromFile(f.name), 4);
+  for (const al of app.aliases || []) add(al, 4);
+  add(app.name, 3);
+  add(app.repo, 2);
+  add(app.repo && app.repo.replace(/[-_]/g, " "), 2);
+  return out;
+}
+
+/** Names Windows shows for an installed program: its title, its .exe and its folder. */
+function entryNames(p) {
+  const base = (x) => String(x || "").split(/[\\/]/).filter(Boolean).pop() || "";
+  return [p.name, base(p.icon).replace(/\.exe$/i, ""), base(p.location)].map(coreName).filter((x) => x.length >= 3);
+}
+
+function scorePair(keys, p) {
+  let best = 0;
+  const names = entryNames(p);
+  for (const { k, w } of keys) {
+    for (const n of names) {
+      let m = 0;
+      if (n === k) m = 3;
+      else if (n.startsWith(k) || k.startsWith(n)) m = Math.min(n.length, k.length) >= 4 ? 2 : 0;
+      else if (k.length >= 6 && n.includes(k)) m = 1;
+      if (m) best = Math.max(best, w * 10 + m);
     }
   }
   return best;
+}
+
+/** Finds the installed program that belongs to one catalog app. */
+function matchInstalled(app, installed, learned) {
+  const keys = appKeys(app, learned);
+  let best = null, bestScore = 0;
+  for (const p of installed) {
+    const sc = scorePair(keys, p);
+    if (sc > bestScore) { best = p; bestScore = sc; }
+  }
+  return best;
+}
+
+/**
+ * Pairs every catalog app with at most one installed program (and the other
+ * way round), strongest matches first — so "IBDM Pro" isn't claimed by two apps.
+ */
+function assignInstalled(apps, installed, learnedMap = {}) {
+  const pairs = [];
+  for (const a of apps) {
+    if (a.kind !== "windows") continue;
+    const keys = appKeys(a, learnedMap[a.repo]);
+    installed.forEach((p, i) => { const sc = scorePair(keys, p); if (sc) pairs.push({ repo: a.repo, i, sc }); });
+  }
+  pairs.sort((x, y) => y.sc - x.sc);
+  const map = new Map(), used = new Set();
+  for (const { repo, i } of pairs) {
+    if (map.has(repo) || used.has(i)) continue;
+    map.set(repo, installed[i]);
+    used.add(i);
+  }
+  return map;
 }
 
 /** Best file to install: installer .exe, then .msi, then .exe, then .zip. */
@@ -209,5 +264,5 @@ function uninstallPlan(entry, kind) {
 
 module.exports = {
   CATALOG_URL, CONTROL_URL, SOURCE_OWNER, SITE,
-  parseVersion, compareVersions, norm, coreName, matchInstalled, pickFile, statusOf, applyControl, winType, mapUninstallEntries, installerKind, silentArgs, splitCommand, uninstallPlan,
+  parseVersion, compareVersions, norm, coreName, matchInstalled, assignInstalled, aliasFromFile, appKeys, pickFile, statusOf, applyControl, winType, mapUninstallEntries, installerKind, silentArgs, splitCommand, uninstallPlan,
 };

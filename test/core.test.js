@@ -70,3 +70,33 @@ test("uninstall commands", () => {
   assert.deepStrictEqual(c.silentArgs("nsis", "C:\\Program Files\\IBRA X"), ["/S", "/allusers"]);
   assert.deepStrictEqual(c.silentArgs("nsis", "C:\\Users\\a\\AppData"), ["/S"]);
 });
+
+test("matching by product name, exe and folder", () => {
+  assert.strictEqual(c.aliasFromFile("IBRA-Download-Manager-Setup-1.0.117.exe"), "IBRA Download Manager");
+  assert.strictEqual(c.aliasFromFile("iBRA.PLAYER.Setup.1.0.10.exe"), "iBRA PLAYER");
+  assert.strictEqual(c.aliasFromFile("IBMC-Setup-x64.exe"), "IBMC");
+  assert.strictEqual(c.aliasFromFile("IBRA_DRIVE_Setup_2.8.1.exe"), "IBRA DRIVE");
+  const installed = c.mapUninstallEntries(JSON.stringify([
+    { DisplayName: "IBMC 2.0.58", DisplayVersion: "2.0.58" },
+    { DisplayName: "IBRA Download Manager 1.0.116", DisplayVersion: "1.0.116" },
+    { DisplayName: "IBDM Pro", DisplayVersion: "1.0.12" },
+    { DisplayName: "لعبة", DisplayVersion: "1.0", DisplayIcon: "C:\\Users\\a\\AppData\\Local\\Programs\\ibra-penguins\\IBRA PENGUINS.exe" },
+    { DisplayName: "IBRA HUMAN", DisplayVersion: "2.0.0" },
+    { DisplayName: "Google Drive", DisplayVersion: "90" },
+  ]));
+  const apps = [
+    { repo: "ibra-adawat", kind: "windows", name: "IBRA ADAWAT", files: [{ name: "IBMC-Setup-x64.exe" }] },
+    { repo: "ibdm-pro", kind: "windows", name: "IBDM PRO", files: [{ name: "IBRA-Download-Manager-Setup-1.0.117.exe" }] },
+    { repo: "ibdm-pro-plus", kind: "windows", name: "IBDM PRO PLUS", files: [{ name: "IBDM-Pro-Setup.exe" }] },
+    { repo: "ibra-penguins", kind: "windows", name: "IBRA PENGUINS", files: [{ name: "IBRA-PENGUINS-Setup-1.1.1.exe" }] },
+    { repo: "ibra-humanvsAI", kind: "windows", name: "IBRA HUMANVSAI", files: [{ name: "IBRA-HUMAN-Setup-2.0.0.exe" }] },
+    { repo: "ibra-drive", kind: "windows", name: "IBRA DRIVE", files: [{ name: "IBRA_DRIVE_Setup_2.8.1.exe" }] },
+  ];
+  const m = c.assignInstalled(apps, installed);
+  assert.strictEqual(m.get("ibra-adawat").name, "IBMC 2.0.58");
+  assert.strictEqual(m.get("ibdm-pro").name, "IBRA Download Manager 1.0.116");
+  assert.strictEqual(m.get("ibdm-pro-plus").name, "IBDM Pro");
+  assert.strictEqual(m.get("ibra-penguins").version, "1.0");
+  assert.strictEqual(m.get("ibra-humanvsAI").name, "IBRA HUMAN");
+  assert.strictEqual(m.get("ibra-drive"), undefined); // not "Google Drive"
+});

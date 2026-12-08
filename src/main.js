@@ -77,12 +77,14 @@ async function refreshCatalog() {
       if (a && (a.files || []).some((f) => live[repo].files.some((g) => g.url === f.url))) delete live[repo];
     }
     catalog = core.applyControl(raw, control);
+    instMapKey = null;
   }
   return catalog;
 }
 
 /* ---------------- installed programs ---------------- */
 function readInstalled() {
+  instMapKey = null;
   return new Promise((resolve) => {
     if (process.platform !== "win32") return resolve([]);
     const ps = [
@@ -98,10 +100,33 @@ function readInstalled() {
   });
 }
 
+let learned = {};          // repo → the name Windows lists it under (learned when we install it)
+let instMap = new Map();   // repo → installed entry
+let instMapKey = null;
+
+function remap() {
+  if (!catalog) return;
+  const k = installed.length + "|" + catalog.all.length + "|" + Object.keys(learned).length;
+  if (k === instMapKey && instMap.size) return;
+  instMap = core.assignInstalled(catalog.all.map(withLive), installed, learned);
+  instMapKey = k;
+}
+
 function installedFor(a) {
   const p = portable[a.repo];
   if (p && fs.existsSync(p.exe)) return { name: a.name, version: p.version, exe: p.exe, portable: true };
-  return core.matchInstalled(a, installed);
+  remap();
+  return instMap.get(a.repo) || null;
+}
+
+/** After an install: whatever entry is new or changed in Windows' list is this program. */
+function learnFrom(a, before) {
+  const old = new Map(before.map((p) => [p.name, p.version]));
+  const fresh = installed.filter((p) => !old.has(p.name) || old.get(p.name) !== p.version);
+  if (fresh.length !== 1) return;
+  learned[a.repo] = fresh[0].name.replace(/\s+v?\d+(\.\d+)+\s*$/, "");
+  saveJSON("learned.json", learned);
+  instMapKey = null;
 }
 
 function withLive(a) {
@@ -204,10 +229,11 @@ async function closeRunning(dir) {
 }
 
 /** Short check after the installer has finished: does Windows now list the new version? */
-async function confirmInstalled(a, target, seconds = 30) {
+async function confirmInstalled(a, target, seconds = 30, before = null) {
   const end = Date.now() + seconds * 1000;
   do {
     installed = await readInstalled();
+    if (before) learnFrom(a, before);
     const inst = installedFor(a);
     if (inst && core.compareVersions(inst.version, target) !== -1) return true;
     await new Promise((r) => setTimeout(r, 3000));
@@ -271,6 +297,7 @@ async function installApp(repo, { silent = false } = {}) {
   if (!f) return setTask(repo, { phase: "failed", message: "ماكو ملف ويندوز لهذا البرنامج" });
   const ver = a.versionName || a.version;
   const existing = installedFor(a);
+  const before = installed.slice();
   const ctl = new AbortController();
   jobs[repo] = ctl;
   let failMsg = null;
@@ -315,7 +342,7 @@ async function installApp(repo, { silent = false } = {}) {
     else if (r.error) failMsg = r.error;
     else if (r.ok === false && r.code) failMsg = "المثبّت ما كمّل (رمز " + r.code + ")";
 
-    const ok = !failMsg && await confirmInstalled(a, ver, 30);
+    const ok = !failMsg && await confirmInstalled(a, ver, 30, before);
     if (ok) {
       delete live[repo];
       notify(`تم ${existing ? "تحديث" : "تثبيت"} ${a.name} ✓`, ver);
@@ -593,6 +620,7 @@ app.on("window-all-closed", () => { if (!settings.runInBackground) app.quit(); }
 app.whenReady().then(async () => {
   settings = { ...DEFAULT_SETTINGS, ...loadJSON("settings.json", {}) };
   portable = loadJSON("portable.json", {});
+  learned = loadJSON("learned.json", {});
   createWindow();
   createTray();
   applyStartup();
