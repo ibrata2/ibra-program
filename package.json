@@ -39,6 +39,6 @@
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false
     },
-    "publish": [{ "provider": "github", "owner": "ibrata2", "repo": "ibra-program", "releaseType": "release" }]
+    "publish": [{ "provider": "github", "owner": "ibrata2", "repo": "ibra-program", "releaseType": "draft" }]
   }
 }

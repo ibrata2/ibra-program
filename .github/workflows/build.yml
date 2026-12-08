@@ -48,15 +48,35 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --win --publish always
 
-      - name: Release notes
+      - name: Publish release and tidy duplicates
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
-          gh release edit "v${VER}" --repo "${{ github.repository }}" --draft=false --latest --title "IBRA PROGRAM v${VER}" --notes "IBRA PROGRAM v${VER}
+          NOTES="IBRA PROGRAM v${VER}
           متجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.
           حمّل IBRA-PROGRAM-Setup-${VER}.exe وثبّته.
-          برمجة وتطوير ابراهيم الخزرجي" || true
+          برمجة وتطوير ابراهيم الخزرجي"
+          # keep one release per tag (the one holding the installer); delete empty/duplicate ones
+          gh api "repos/$REPO/releases?per_page=100" > rel.json
+          node -e '
+            const r = require("./rel.json"); const keep = {}; const del = [];
+            for (const x of r) {
+              const hasExe = x.assets.some(a => a.name.endsWith(".exe"));
+              const k = keep[x.tag_name];
+              if (!hasExe && (k || r.some(y => y !== x && y.tag_name === x.tag_name))) { del.push(x.id); continue; }
+              if (!hasExe && x.tag_name !== "v" + process.env.VER) { del.push(x.id); continue; }
+              if (k) del.push(x.id); else keep[x.tag_name] = x.id;
+            }
+            require("fs").writeFileSync("del.txt", del.join("\n"));
+            require("fs").writeFileSync("cur.txt", String(keep["v" + process.env.VER] || ""));
+          '
+          for id in $(cat del.txt); do gh api -X DELETE "repos/$REPO/releases/$id" || true; done
+          CUR=$(cat cur.txt)
+          if [ -n "$CUR" ]; then
+            gh api -X PATCH "repos/$REPO/releases/$CUR" -f draft=false -f make_latest=true -f name="IBRA PROGRAM v${VER}" -f body="$NOTES"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
