@@ -2,7 +2,7 @@
  "schema": 1,
  "owner": "ibrata2",
  "site": "https://ibraprogram.netlify.app/",
- "generatedAt": "2026-12-08T17:20:08+00:00",
+ "generatedAt": "2026-12-08T21:26:16+00:00",
  "apps": [
   {
    "repo": "ibra-program",
@@ -12,7 +12,7 @@
    "about": "متجر برامج IBRA PROGRAM للويندوز — يجمع كل برامجي بمكان واحد: الاسم، الأيقونة، صور البرنامج، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة. والبرنامج يحدّث نفسه.\n\n• كل ساعة يفحص مستودعاتي؛ أي إصدار فيه ملف ويندوز (‎.exe / .msi / .zip) يظهر لحاله، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الويندوز»).\n• تخصيص اختياري لأي برنامج بملف ibra-windows.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden, regName).",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-08T17:18:19Z",
+   "pushedAt": "2026-12-08T17:20:10Z",
    "version": "v1.0.7",
    "releaseName": "IBRA PROGRAM v1.0.7",
    "releaseNotes": "IBRA PROGRAM v1.0.7\nمتجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.\nحمّل IBRA-PROGRAM-Setup-1.0.7.exe وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
@@ -50,6 +50,96 @@
    "_exeIcon": null,
    "_relIcon": null,
    "_fileId": 851473757,
+   "regName": ""
+  },
+  {
+   "repo": "ibra-mc",
+   "kind": "windows",
+   "name": "Ibra MC",
+   "description": "Ibra MC — Ibrahim Multimedia Converter: محوّل الفيديو والصوت والصور وPDF الشامل",
+   "about": "IB إبراهيم · M ملتيميديا · C محوّل\n\nمحوّل الملتيميديا الشامل: حوّل واضغط وعدّل الفيديو والصوت والصور وملفات PDF على جهازك بضغطة.\n\nIbra MC برنامج واحد يجمع كل أدوات الملتيميديا اللي تحتاجها يومياً. تحوّل الفيديو والصوت والصور وملفات PDF لأي صيغة، تضغطها، تعدّلها، وتجهّزها للسوشيال ميديا — وكل الشغل يصير على جهازك بدون رفع ملفاتك لأي موقع وبدون حساب.\n\nعلى الويندوز تفتح البرنامج وتسحب الملفات عليه، أو تضيفها بالأزرار، أو كليك يمين على أي ملف ← Ibra MC. وعلى الموبايل تختار الملفات من الصور أو الملفات، أو تشاركها للتطبيق من أي مكان.\n\nشنو تگدر تسوي بيه\n\n• تحويل الفيديو لـ MP4 وMKV وMOV وAVI وWebM وGIF، واستخراج الصوت منه بكل الصيغ\n• ضغط الفيديو والصور والصوت، وحجم مناسب للواتساب\n• تحويل الكلام إلى نص (TXT) وترجمة بالتوقيت (SRT)، وطباعة الترجمة على الفيديو\n• فصل صوت المغني عن الموسيقى (كاريوكي)، وتبديل الآلات الموسيقية\n• علامة مائية بلوگوك، ومقاسات ستوري وبوست، وصورة قبل وبعد\n• إزالة خلفية الصور وتكبيرها بالذكاء الاصطناعي\n• دمج وتقسيم وترتيب ملفات PDF وتحويلها لصور ونص\n• فحص وإزالة معلومات الذكاء الاصطناعي المخفية بالصور والفيديو والصوت\n• تحميل الفيديو من رابط\n• ثلاث ستايلات: زجاجي (الافتراضي)، عادي، ليلي — وواجهة عربي وإنگليزي\n• تحديث تلقائي من داخل البرنامج",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-08T19:47:22Z",
+   "version": "v2.0.63",
+   "releaseName": "Ibra MC — Ibrahim Multimedia Converter 2.0.63",
+   "releaseNotes": "Ibra MC — Ibrahim Multimedia Converter — نسخة مطوّرة من أدوات (GPL v3).\nويندوز: Ibra-MC-2.0.63.zip (المفضّل للتنزيل والنشر) أو IBMC-Setup-x64.exe · أندرويد: IBMC-Android.apk · آيفون (بدون توقيع): IBMC-iOS-unsigned.ipa",
+   "releasedAt": "2026-12-08T19:47:22Z",
+   "platforms": [
+    "android",
+    "ios",
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/icon.png",
+   "screenshots": [
+    "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-annotate.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-bleep.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-compress.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-edit.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-frame.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-metadata.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-qr.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-welcome1.png"
+   ],
+   "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBMC-Android.apk",
+     "url": "https://github.com/ibrata2/ibra-mc/releases/download/v2.0.63/IBMC-Android.apk",
+     "size": 65249392,
+     "platform": "android",
+     "version": "v2.0.63"
+    },
+    {
+     "name": "IBMC-iOS-unsigned.ipa",
+     "url": "https://github.com/ibrata2/ibra-mc/releases/download/v2.0.63/IBMC-iOS-unsigned.ipa",
+     "size": 64388408,
+     "platform": "ios",
+     "version": "v2.0.63"
+    }
+   ],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "shots": [
+     "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-annotate.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-bleep.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-compress.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-edit.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-frame.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-metadata.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-qr.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/docs/media/screens/ar-welcome1.png"
+    ],
+    "about": "IB إبراهيم · M ملتيميديا · C محوّل\n\nمحوّل الملتيميديا الشامل: حوّل واضغط وعدّل الفيديو والصوت والصور وملفات PDF على جهازك بضغطة.\n\nIbra MC برنامج واحد يجمع كل أدوات الملتيميديا اللي تحتاجها يومياً. تحوّل الفيديو والصوت والصور وملفات PDF لأي صيغة، تضغطها، تعدّلها، وتجهّزها للسوشيال ميديا — وكل الشغل يصير على جهازك بدون رفع ملفاتك لأي موقع وبدون حساب.\n\nعلى الويندوز تفتح البرنامج وتسحب الملفات عليه، أو تضيفها بالأزرار، أو كليك يمين على أي ملف ← Ibra MC. وعلى الموبايل تختار الملفات من الصور أو الملفات، أو تشاركها للتطبيق من أي مكان.\n\nشنو تگدر تسوي بيه\n\n• تحويل الفيديو لـ MP4 وMKV وMOV وAVI وWebM وGIF، واستخراج الصوت منه بكل الصيغ\n• ضغط الفيديو والصور والصوت، وحجم مناسب للواتساب\n• تحويل الكلام إلى نص (TXT) وترجمة بالتوقيت (SRT)، وطباعة الترجمة على الفيديو\n• فصل صوت المغني عن الموسيقى (كاريوكي)، وتبديل الآلات الموسيقية\n• علامة مائية بلوگوك، ومقاسات ستوري وبوست، وصورة قبل وبعد\n• إزالة خلفية الصور وتكبيرها بالذكاء الاصطناعي\n• دمج وتقسيم وترتيب ملفات PDF وتحويلها لصور ونص\n• فحص وإزالة معلومات الذكاء الاصطناعي المخفية بالصور والفيديو والصوت\n• تحميل الفيديو من رابط\n• ثلاث ستايلات: زجاجي (الافتراضي)، عادي، ليلي — وواجهة عربي وإنگليزي\n• تحديث تلقائي من داخل البرنامج",
+    "override": {
+     "name": "Ibra MC",
+     "description": "Ibra MC — Ibrahim Multimedia Converter: محوّل الفيديو والصوت والصور وPDF الشامل",
+     "icon": "icon.png"
+    },
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/"
+   },
+   "files": [
+    {
+     "name": "IBMC-Setup-x64.exe",
+     "url": "https://github.com/ibrata2/ibra-mc/releases/download/v2.0.63/IBMC-Setup-x64.exe",
+     "size": 233748168,
+     "type": "installer",
+     "id": 852025287
+    },
+    {
+     "name": "Ibra-MC-2.0.63.zip",
+     "url": "https://github.com/ibrata2/ibra-mc/releases/download/v2.0.63/Ibra-MC-2.0.63.zip",
+     "size": 233295590,
+     "type": "zip",
+     "id": 852025286
+    }
+   ],
+   "size": 233748168,
+   "versionName": "2.0.63",
+   "_exeIcon": null,
+   "_relIcon": null,
+   "_fileId": 852025287,
    "regName": ""
   },
   {
@@ -301,92 +391,6 @@
    "_exeIcon": null,
    "_relIcon": null,
    "_fileId": 850004810,
-   "regName": ""
-  },
-  {
-   "repo": "ibra-adawat",
-   "kind": "windows",
-   "name": "IBRA ADAWAT",
-   "description": "Ibra MC — Ibrahim Multimedia Converter",
-   "about": "Ibra MC — Ibrahim Multimedia Converter\n\nIB إبراهيم · M ملتيميديا · C محوّل\n\nمحوّل الملتيميديا الشامل: حوّل واضغط وعدّل الفيديو والصوت والصور وملفات PDF على جهازك بضغطة.\n\nIbra MC برنامج واحد يجمع كل أدوات الملتيميديا اللي تحتاجها يومياً. تحوّل الفيديو والصوت والصور وملفات PDF لأي صيغة، تضغطها، تعدّلها، وتجهّزها للسوشيال ميديا — وكل الشغل يصير على جهازك بدون رفع ملفاتك لأي موقع وبدون حساب.\n\nعلى الويندوز تفتح البرنامج وتسحب الملفات عليه، أو تضيفها بالأزرار، أو كليك يمين على أي ملف ← Ibra MC. وعلى الموبايل تختار الملفات من الصور أو الملفات، أو تشاركها للتطبيق من أي مكان.\n\nشنو تگدر تسوي بيه\n\n• تحويل الفيديو لـ MP4 وMKV وMOV وAVI وWebM وGIF، واستخراج الصوت منه بكل الصيغ\n• ضغط الفيديو والصور والصوت، وحجم مناسب للواتساب\n• تحويل الكلام إلى نص (TXT) وترجمة بالتوقيت (SRT)، وطباعة الترجمة على الفيديو\n• فصل صوت المغني عن الموسيقى (كاريوكي)، وتبديل الآلات الموسيقية\n• علامة مائية بلوگوك، ومقاسات ستوري وبوست، وصورة قبل وبعد\n• إزالة خلفية الصور وتكبيرها بالذكاء الاصطناعي\n• دمج وتقسيم وترتيب ملفات PDF وتحويلها لصور ونص\n• فحص وإزالة معلومات الذكاء الاصطناعي المخفية بالصور والفيديو والصوت\n• تحميل الفيديو من رابط\n• ثلاث ستايلات: زجاجي (الافتراضي)، عادي، ليلي — وواجهة عربي وإنگليزي\n• تحديث تلقائي من داخل البرنامج",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-12-08T17:19:32Z",
-   "version": "v2.0.58",
-   "releaseName": "IBMC — Ibrahim Multimedia Converter 2.0.58",
-   "releaseNotes": "IBMC — Ibrahim Multimedia Converter — نسخة مطوّرة من أدوات (GPL v3).\nويندوز: IBMC-2.0.58.zip (المفضّل للتنزيل والنشر) أو IBMC-Setup-x64.exe · أندرويد: IBMC-Android.apk · آيفون (بدون توقيع): IBMC-iOS-unsigned.ipa",
-   "releasedAt": "2026-12-08T07:43:21Z",
-   "platforms": [
-    "android",
-    "ios",
-    "windows"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-   "screenshots": [
-    "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-annotate.png",
-    "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-bleep.png",
-    "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-compress.png",
-    "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-edit.png",
-    "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-frame.png",
-    "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-metadata.png",
-    "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-qr.png",
-    "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-welcome1.png"
-   ],
-   "self": false,
-   "deviceFiles": [
-    {
-     "name": "IBMC-Android.apk",
-     "url": "https://github.com/ibrata2/ibra-adawat/releases/download/v2.0.58/IBMC-Android.apk",
-     "size": 65268384,
-     "platform": "android",
-     "version": "v2.0.58"
-    },
-    {
-     "name": "IBMC-iOS-unsigned.ipa",
-     "url": "https://github.com/ibrata2/ibra-adawat/releases/download/v2.0.58/IBMC-iOS-unsigned.ipa",
-     "size": 64834991,
-     "platform": "ios",
-     "version": "v2.0.58"
-    }
-   ],
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-    "shots": [
-     "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-annotate.png",
-     "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-bleep.png",
-     "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-compress.png",
-     "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-edit.png",
-     "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-frame.png",
-     "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-metadata.png",
-     "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-qr.png",
-     "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/docs/media/screens/ar-welcome1.png"
-    ],
-    "about": "Ibra MC — Ibrahim Multimedia Converter\n\nIB إبراهيم · M ملتيميديا · C محوّل\n\nمحوّل الملتيميديا الشامل: حوّل واضغط وعدّل الفيديو والصوت والصور وملفات PDF على جهازك بضغطة.\n\nIbra MC برنامج واحد يجمع كل أدوات الملتيميديا اللي تحتاجها يومياً. تحوّل الفيديو والصوت والصور وملفات PDF لأي صيغة، تضغطها، تعدّلها، وتجهّزها للسوشيال ميديا — وكل الشغل يصير على جهازك بدون رفع ملفاتك لأي موقع وبدون حساب.\n\nعلى الويندوز تفتح البرنامج وتسحب الملفات عليه، أو تضيفها بالأزرار، أو كليك يمين على أي ملف ← Ibra MC. وعلى الموبايل تختار الملفات من الصور أو الملفات، أو تشاركها للتطبيق من أي مكان.\n\nشنو تگدر تسوي بيه\n\n• تحويل الفيديو لـ MP4 وMKV وMOV وAVI وWebM وGIF، واستخراج الصوت منه بكل الصيغ\n• ضغط الفيديو والصور والصوت، وحجم مناسب للواتساب\n• تحويل الكلام إلى نص (TXT) وترجمة بالتوقيت (SRT)، وطباعة الترجمة على الفيديو\n• فصل صوت المغني عن الموسيقى (كاريوكي)، وتبديل الآلات الموسيقية\n• علامة مائية بلوگوك، ومقاسات ستوري وبوست، وصورة قبل وبعد\n• إزالة خلفية الصور وتكبيرها بالذكاء الاصطناعي\n• دمج وتقسيم وترتيب ملفات PDF وتحويلها لصور ونص\n• فحص وإزالة معلومات الذكاء الاصطناعي المخفية بالصور والفيديو والصوت\n• تحميل الفيديو من رابط\n• ثلاث ستايلات: زجاجي (الافتراضي)، عادي، ليلي — وواجهة عربي وإنگليزي\n• تحديث تلقائي من داخل البرنامج",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/"
-   },
-   "files": [
-    {
-     "name": "IBMC-Setup-x64.exe",
-     "url": "https://github.com/ibrata2/ibra-adawat/releases/download/v2.0.58/IBMC-Setup-x64.exe",
-     "size": 233843511,
-     "type": "installer",
-     "id": 849346216
-    },
-    {
-     "name": "IBMC-2.0.58.zip",
-     "url": "https://github.com/ibrata2/ibra-adawat/releases/download/v2.0.58/IBMC-2.0.58.zip",
-     "size": 233389202,
-     "type": "zip",
-     "id": 849346218
-    }
-   ],
-   "size": 233843511,
-   "versionName": "2.0.58",
-   "_exeIcon": null,
-   "_relIcon": null,
-   "_fileId": 849346216,
    "regName": ""
   },
   {
@@ -1054,7 +1058,7 @@
    "about": "لعبة سيارات 3D بمحرك Godot 4.3 على طرق العراق: قصة لكل سيارة، توصيل حمولات بالشاحنات بين المحافظات، استكشاف حر بـ120 مكان، ومدرسة سياقة.\n\nالأوضاع (v2.0)\n• وضع القصة: 8 قصص (طريق المحافظات، دليل البادية، خيرات البساتين، مشاوير العائلة، ملك الكثبان، رالي الرافدين، إغاثة الشمال، وحش الأهوار) و32 فصل.\n• أركيد — توصيل بين المحافظات: لوحة طلبات، 18 محافظة، خريطة العراق، سمعة، عقود متتالية، رؤوس تريلات ومقطورة أو ثنتين، تطوير وتزيين.\n• أركيد — الاستكشاف الحر: الوضع الأصلي بـ120 مكان.\n• مدرسة السياقة: 9 دروس (سيارة، شاحنة، مقطورتين، دفع رباعي) وامتحان وإجازة سوق.\n\nعلى الطريق",
    "category": "ألعاب",
    "homepage": "",
-   "pushedAt": "2026-12-05T08:10:54Z",
+   "pushedAt": "2026-12-08T17:47:17Z",
    "version": "v2.8.1",
    "releaseName": "IBRA DRIVE v2.8.1",
    "releaseNotes": "IBRA DRIVE v2.8.1 — تنزيل آمن بملف مضغوط\n\nبرمجة وتطوير إبراهيم الخزرجي • تطبيقاتي: ibraprogram.netlify.app • تليكرام: t.me/ibraprogram • تيك توك: ibraprogram\n\nالتنزيل\n• IBRA_DRIVE_2.8.1.zip (ننصح بيه): ملف مضغوط بيه ملف التنصيب + ملف ترحيب ومعلومات المطور + طريقة التنصيب خطوة بخطوة.\n• IBRA_DRIVE_Setup_2.8.1.exe: ملف التنصيب للويندوز.\n• IBRA_DRIVE.exe: نسخة محمولة للويندوز.\n• IBRA_DRIVE_2.8.1.apk: أندرويد (64-bit).\n• IBRA_DRIVE_2.8.1_unsigned.ipa: آيفون وآيباد، بدون توقيع (توقّعها بنفسك قبل التنصيب).\n\nجديد 2.8.1\n• ملف تنصيب داخل ZIP: تنزّل ملف مضغوط باسم اللعبة والإصدار، بداخله ملف التنصيب وملف ترحيب ومعلومات المطور وملف بطريقة التنصيب (وشلون تتجاوز شاشة ويندوز الزرقة)، ورابط طلب التطبيقات.\n• ملف التنصيب الأصلي باقي بنفس اسمه حتى التحديث التلقائي يشتغل مثل قبل.\n\nجديد 2.8.0\n• أعمدة إنارة على طول الطرق السريعة (يمين ويسار بالتناوب) وتضوي الطريق بالليل — خفيفة على الأداء.\n• خطوط الطريق عاكسة وتبين من بعيد بالليل.\n• أضواء السيارة صارت أقوى وأبعد وتضوي الطريق كدامك فعلاً.\n\nجديد 2.7.0\n• معالم كل محافظة: برج بغداد ونصب الحرية، بوابة عشتار بالحلة، زقورة أور بالناصرية، ملوية سامراء بتكريت، منارة الحدباء بالموصل، قلعة أربيل، وجسر دلال بدهوك — ويه لوحة باسم كل معلم.\n• بنايات عراقية حقيقية بالمدن: بيوت بغدادية، شناشيل، عمارات دكاكين، عمارات مكاتب، وبيوت ريفية بالقرى.\n• تكسي بغداد البرتقالي، الكيا الباص، والدفع الرباعي واقفين بالشوارع.\n• السيطرات: جنود عراقيين بخمس أشكال، صبات كونكريتية، أكياس رمل، ومدرعات وشاحنات عسكرية واقفة.\n• حقول نفط بالجنوب والشمال، مولدة أهلية بكل مدينة، وأشجار يوكالبتوس وصخور حقيقية.\n\nجديد 2.6.0\n• أيقونة جديدة للعبة على الويندوز (البرنامج وملف التنصيب والاختصارات) والأندرويد والآيفون.\n\nجديد 2.5.0\n• خامات حقيقية: إسفلت بحبيبات وتشققات وآثار تايرات، أرض بتفاصيل وبروز، وبنايات بلياسة وأوساخ تحت الشبابيك وقرب الأرض.\n• إضاءة أحسن: إضاءة محيطة من السما، ألوان ACES، ضباب واطي يعطي عمق، والليل صار أوضح بدون ما يفقد جوه.\n• الموبايل أخف وأنعم: تنعيم الحواف (FXAA)، دقة ذكية مع FSR، وظلال أخف — رسم أقل بحوالي الثلث.\n• الأرض البعيدة صارت أخف على كل الأجهزة.\n• نظام شخصيات متحركة جاهز: وقوف، مشي، ركض، تلويح، وارتعاب لما تمر سيارة سريعة — يشتغل أول ما تنضاف ملفات الشخصيات المتحركة.\n\nجديد 2.4.0\n• قاطرة الرافدين بتصميم جديد كامل الألوان: كابينة حمرة بالأضواء والزجاج والشاصي والخزانات، بتفاصيل أكثر بكثير.\n\nجديد 2.3.0\n• قاطرة الرافدين بمجسم جديد (كابينة أوروبية)، تنصبغ بأي لون من التزيين.\n• مقطورة الصندوق بمجسم جديد ويه لوحة نقليات الرافدين.\n• عجلات شاحنات حقيقية بجنط وبراغي، تدور ويه السرعة، على القاطرات والمقطورات.\n• زر «الشكل» بالتزيين: يرجعك للشكل الكلاسيكي مالت القاطرة ويه الكروم والأعلام والأضواء.\n• كاميرا المطاردة صارت ترجع ورا المقطورات بدل ما تدخل جوه المقطورة.\n\nجديد 2.2.0\n• مجسمات ثلاثية الأبعاد مصممة بدل الأشكال البسيطة: السيدان الفضية والجيب الأصفر.\n• أربع سيارات جديدة: تاكسي سايبا، كيا حمل، الكهربائية الزرقة، والجكسارة المدرعة بست عجلات.\n• بالكراج: زر «الشكل» يبدل بين المجسم الاحترافي والشكل الكلاسيكي اللي ينصبغ.\n• المدن صارت عايشة: سيارات واكفة كدام المحلات (تاكسيات، كيات، ستوتات، بايسكلات) وناس بالشارع.\n• جنود بالسيطرات، عمال بالمحطات والمط",
@@ -1440,7 +1444,7 @@
    "about": "تطبيق ويندوز يفتح المواقع والتطبيقات المحجوبة (مثل تليكرام).\n\nالمميزات\n• ثلاث طرق اتصال\n• WARP مجاني: سيرفر Cloudflare المجاني، يتسجل تلقائياً بدون حساب\n• كسر الحجب بدون سيرفر: تقطيع TLS + DNS مشفّر ضد الحجب المعتمد على اسم الموقع\n• وضعين: بروكسي النظام (بدون صلاحيات) أو كل الجهاز (TUN، يحتاج مسؤول) — يشمل تليكرام وكل البرامج\n• توجيه ذكي: المواقع العراقية تروح مباشرة والباقي عبر السيرفر\n• حظر الإعلانات، DNS مشفّر (Cloudflare / Google / Quad9 / AdGuard)\n• فحص سرعة حقيقي لكل السيرفرات، ترتيب، اختيار الأسرع، حذف المعطلة\n• عرض IP والدولة بعد الاتصال، سرعة التنزيل والرفع، مؤقت\n• أيقونة بجانب الساعة، تشغيل مع الويندوز، اتصال تلقائي\n• عربي / English، ثيمات: ذهبي، أحمر، فاتح، حسب النظام\n• تحديث تلقائي من داخل التطبيق\n• روابط MTProto (tg://proxy) تنفتح مباشرة داخل تليكرام",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-08T02:05:23Z",
+   "pushedAt": "2026-12-08T18:33:44Z",
    "version": "v1.0.9",
    "releaseName": "IBRA VPN 1.0.9",
    "releaseNotes": "",
@@ -2147,6 +2151,43 @@
    "regName": ""
   },
   {
+   "repo": "ibra-iphone",
+   "kind": "other",
+   "name": "IBRA IPHONE",
+   "description": "متجر تطبيقات IBRA PROGRAM للآيفون — كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تحميل بضغطة وتوقيع بتطبيق التوقيع،…",
+   "about": "متجر تطبيقات IBRA PROGRAM للآيفون — كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تحميل بضغطة وتوقيع بتطبيق التوقيع، وتنبيه من تنزل نسخة جديدة.\n\n• كل ساعة يفحص تطبيقاتي؛ أي نسخة آيفون جديدة تظهر لحالها، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الآيفون»).\n• مصدر لتطبيقات التوقيع (ESign، Feather، Scarlet، SideStore): https://raw.githubusercontent.com/ibrata2/ibra-iphone/catalog/source.json\n• تخصيص اختياري لأي تطبيق بملف ibra-iphone.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden).",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-08T18:35:06Z",
+   "version": "v1.0.2",
+   "releaseName": "IBRA IPHONE v1.0.2",
+   "releaseNotes": "IBRA IPHONE v1.0.2\nمتجر تطبيقات IBRA PROGRAM للآيفون — كل التطبيقات بمكان واحد، تحميل وتوقيع بتطبيق التوقيع، وتنبيه بالتحديثات.\nوقّع الملف بتطبيق التوقيع مالتك وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
+   "releasedAt": "2026-12-08T18:34:00Z",
+   "platforms": [
+    "ios"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-iphone/main/icon.png",
+   "screenshots": [],
+   "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA-IPHONE-v1.0.2.ipa",
+     "url": "https://github.com/ibrata2/ibra-iphone/releases/download/v1.0.2/IBRA-IPHONE-v1.0.2.ipa",
+     "size": 4102027,
+     "platform": "ios",
+     "version": "v1.0.2"
+    }
+   ],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-iphone/main/icon.png",
+    "shots": [],
+    "about": "متجر تطبيقات IBRA PROGRAM للآيفون — كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تحميل بضغطة وتوقيع بتطبيق التوقيع، وتنبيه من تنزل نسخة جديدة.\n\n• كل ساعة يفحص تطبيقاتي؛ أي نسخة آيفون جديدة تظهر لحالها، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الآيفون»).\n• مصدر لتطبيقات التوقيع (ESign، Feather، Scarlet، SideStore): https://raw.githubusercontent.com/ibrata2/ibra-iphone/catalog/source.json\n• تخصيص اختياري لأي تطبيق بملف ibra-iphone.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden).",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-iphone/main/"
+   }
+  },
+  {
    "repo": "ibra-tube",
    "kind": "other",
    "name": "IBRA TUBE",
@@ -2247,7 +2288,7 @@
    "about": "متجر تطبيقات IBRA PROGRAM للأندرويد — يجمع كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة.\n\nشلون يشتغل\n• كل ساعة يفحص كل تطبيقاتي. أي تطبيق تنزل له نسخة أندرويد جديدة يظهر بالمتجر لحاله، والبرامج اللي نسخها للحاسبة أو الآيفون تظهر بقسم «برامج الحاسبة والآيفون».\n• الاسم والأيقونة والإصدار تنقرى من ملف التطبيق نفسه، ومعاها الشرح وصور التطبيق.\n• من تنزل نسخة جديدة، التطبيق يعرض «تحديث» ويحدّث تلقائياً بالخلفية.\n\nتخصيص أي تطبيق (اختياري)\nضع ملف ibra-android.json بجذر مستودع التطبيق:",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-08T09:41:14Z",
+   "pushedAt": "2026-12-08T19:37:08Z",
    "version": "v1.0.5",
    "releaseName": "IBRA ANDROID v1.0.5",
    "releaseNotes": "IBRA ANDROID v1.0.5\nمتجر تطبيقات IBRA PROGRAM — كل التطبيقات بمكان واحد، تثبيت وتحديث تلقائي.\nنسخة واحدة (Universal) تشتغل على كل أجهزة الأندرويد: موبايل، تابلت، تلفزيون، شاشة سيارة.\nبرمجة وتطوير ابراهيم الخزرجي",
