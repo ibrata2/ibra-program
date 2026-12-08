@@ -173,6 +173,22 @@ def win_score(a):
     return s
 
 
+def device_platform(name):
+    """Files for other devices that people can download and move over (not install here)."""
+    n = name.lower()
+    if n.endswith((".blockmap", ".yml", ".yaml", ".sha256", ".txt", ".json", ".sig")):
+        return None
+    if n.endswith((".apk", ".aab", ".xapk", ".apks")):
+        return "android"
+    if n.endswith(".ipa"):
+        return "ios"
+    if n.endswith((".dmg", ".pkg")) or re.search(r"(macos|darwin|[-_]mac[-_.])", n):
+        return "mac"
+    if n.endswith((".appimage", ".deb", ".rpm")) or ("linux" in n and n.endswith((".zip", ".tar.gz", ".tgz"))):
+        return "linux"
+    return None
+
+
 def exe_icon_png(path):
     """Largest icon inside a Windows .exe as PNG bytes (None if it has none)."""
     try:
@@ -411,6 +427,15 @@ def main():
             if not rel:
                 continue
 
+        dev_rel = next((x for x in stable if any(device_platform(a["name"]) for a in x["assets"])), None)
+        device_files = []
+        if dev_rel:
+            for a in dev_rel["assets"]:
+                plat = device_platform(a["name"])
+                if plat and not a["name"].lower().endswith(".aab"):
+                    device_files.append({"name": a["name"], "url": a["browser_download_url"], "size": a["size"],
+                                         "platform": plat, "version": dev_rel.get("tag_name") or ""})
+
         old = prev.get(name, {})
         entry = {
             "repo": name,
@@ -425,10 +450,11 @@ def main():
             "releaseName": rel.get("name") or "",
             "releaseNotes": clean_markdown(rel.get("body") or "")[:3000],
             "releasedAt": rel.get("published_at") or rel.get("created_at"),
-            "platforms": platforms_of(rel["assets"]),
+            "platforms": sorted(set(platforms_of(rel["assets"])) | {f["platform"] for f in device_files}),
             "icon": None,
             "screenshots": [],
             "self": name.lower() == args.self_repo.lower(),
+            "deviceFiles": device_files,
         }
 
         # --- descriptive data (cached until the repo is pushed again)

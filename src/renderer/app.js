@@ -31,6 +31,8 @@ const EN = {
   "معروض من آخر نسخة محفوظة": "Showing the last saved list", "ماكو تحديثات جديدة": "No new updates",
   "الإصدار": "Version", "الحجم": "Size", "تاريخ النشر": "Released", "نوع الملف": "File type", "المثبت عندك": "Installed here",
   "متوفر لـ": "Available for", "لا يوجد شرح بعد.": "No description yet.",
+  "تحميل لأجهزة ثانية": "Download for other devices", "تحميل": "Download", "تم التنزيل": "Downloaded", "إظهار بالمجلد": "Show in folder",
+  "ينحفظ الملف بمجلد التنزيلات (بدون تنصيب) — بعدها انقله لجهازك بالكيبل أو البلوتوث.": "The file is saved to your Downloads folder (not installed) — then move it to your device by cable or Bluetooth.",
 };
 const T = (s) => (settings.lang === "en" && EN[s]) || s;
 function translateStatic() {
@@ -59,7 +61,8 @@ function label(row, task) {
   if (task?.phase === "downloading") return T("إلغاء");
   if (task?.phase === "installing") return T("بالانتظار…");
   if (task?.phase === "failed") return T("إعادة");
-  return T({ install: "تثبيت", update: "تحديث", open: "فتح", self: "مثبّت", other: "عرض" }[row.status] || "عرض");
+  if (row.status === "other") return T((row.app.deviceFiles || []).length ? "تحميل" : "عرض");
+  return T({ install: "تثبيت", update: "تحديث", open: "فتح", self: "مثبّت" }[row.status] || "عرض");
 }
 const btnClass = (row) => (row.status === "open" || row.status === "other" ? "btn tonal" : row.status === "self" ? "btn muted" : "btn");
 function statusLine(task) {
@@ -138,7 +141,16 @@ async function act(repo) {
   if (t?.phase === "installing") return;
   if (r.status === "install" || r.status === "update") return api.install(repo);
   if (r.status === "open") { const ok = await api.open(repo); if (!ok) toast(settings.lang === "en" ? "Couldn't open this program" : "ما گدرت أفتح البرنامج"); return; }
-  if (r.status === "other") return openPage(repo);
+  if (r.status === "other") {
+    const f = (r.app.deviceFiles || [])[0];
+    if (!f || (r.app.deviceFiles || []).length > 1) return openPage(repo);
+    return downloadFile(repo, f.url);
+  }
+}
+
+async function downloadFile(repo, url) {
+  const res = await api.downloadFile(repo, url);
+  if (res && res.ok) toast(settings.lang === "en" ? "Downloaded — move it to your device by cable or Bluetooth" : "تم التنزيل ✓ — انقله لجهازك بالكيبل أو البلوتوث");
 }
 
 async function checkNow() {
@@ -175,6 +187,8 @@ function renderPage() {
   $("#pSub").textContent = [a.category, r.status === "other" ? plats(a.platforms) : a.versionName || a.version, size(a.size)].filter(Boolean).join("  •  ");
   $("#pDesc").textContent = a.description || "";
   const btn = $("#pAction");
+  const devFiles = a.deviceFiles || [];
+  btn.hidden = r.status === "other" && devFiles.length > 0;
   btn.textContent = r.status === "other" ? T("فتح في موقع IBRA PROGRAM") : label(r, t);
   btn.className = btnClass(r) + " big";
   btn.disabled = r.status === "self" || t?.phase === "installing";
@@ -185,6 +199,17 @@ function renderPage() {
   if (t && t.phase !== "failed") { bar.hidden = false; bar.classList.toggle("ind", t.phase === "installing"); bar.querySelector("i").style.width = t.phase === "installing" ? "" : (t.progress || 0) + "%"; }
   else bar.hidden = true;
   const st = $("#pStatus"); st.hidden = !t; st.textContent = statusLine(t); st.className = "status" + (t?.phase === "failed" ? " bad" : "");
+
+  $("#pFilesBox").hidden = !devFiles.length;
+  const platName = (p) => (settings.lang === "en" ? PLAT_EN : PLAT)[p] || p;
+  $("#pFiles").innerHTML = devFiles.map((f) => {
+    const ft = tasks[a.repo + "::" + f.name];
+    const btnTxt = ft?.phase === "downloading" ? T("إلغاء") : ft?.phase === "done" ? T("إظهار بالمجلد") : T("تحميل");
+    return `<div class="file"><div class="fi"><b><span class="plat">${esc(platName(f.platform))}</span>${esc(f.name)}</b>
+      <small>${esc([f.version, size(f.size)].filter(Boolean).join("  •  "))}${ft?.phase === "done" ? "  •  " + T("تم التنزيل") + " ✓" : ""}${ft?.phase === "failed" ? "  •  " + esc(ft.message || "") : ""}</small>
+      ${ft?.phase === "downloading" ? `<div class="bar"><i style="width:${ft.progress || 0}%"></i></div>` : ""}</div>
+      <button class="btn ${ft?.phase === "done" ? "tonal" : ""}" data-file="${esc(f.url)}">${btnTxt}</button></div>`;
+  }).join("");
 
   const shots = a.screenshots || [];
   $("#pShotsT").hidden = !shots.length;
@@ -257,6 +282,15 @@ $("#sStart").onchange = (e) => saveSetting({ startWithWindows: e.target.checked 
 $("#sTheme").onchange = (e) => saveSetting({ theme: e.target.value });
 $("#sLang").onchange = (e) => saveSetting({ lang: e.target.value });
 $("#backBtn").onclick = closePage;
+$("#pFiles").onclick = (e) => {
+  const b = e.target.closest("[data-file]"); if (!b || !current) return;
+  const a = state.apps.find((x) => x.app.repo === current)?.app; if (!a) return;
+  const f = (a.deviceFiles || []).find((x) => x.url === b.dataset.file); if (!f) return;
+  const ft = tasks[a.repo + "::" + f.name];
+  if (ft?.phase === "downloading") return api.cancel(a.repo + "::" + f.name);
+  if (ft?.phase === "done") return api.showFile(ft.path);
+  downloadFile(a.repo, f.url);
+};
 $("#pShots").onclick = (e) => { const i = e.target.closest("[data-shot]"); if (i) openViewer(+i.dataset.shot); };
 $("#viewer").onclick = (e) => { if (e.target.id === "vPrev") stepViewer(settings.lang === "en" ? -1 : 1); else if (e.target.id === "vNext") stepViewer(settings.lang === "en" ? 1 : -1); else $("#viewer").hidden = true; };
 $("#selfBtn").onclick = () => api.selfRestart();

@@ -299,6 +299,30 @@ async function installApp(repo, { silent = false } = {}) {
   }
 }
 
+/* ---------------- files for other devices (download only, no install) ---------------- */
+async function downloadDeviceFile(repo, url) {
+  const a = catalog && catalog.all.find((x) => x.repo === repo);
+  const f = a && (a.deviceFiles || []).find((x) => x.url === url);   // only files listed in the catalog
+  if (!f || !/^https:\/\/github\.com\//.test(f.url)) return { ok: false };
+  const key = repo + "::" + f.name;
+  if (jobs[key]) return { ok: false };
+  const dir = path.join(app.getPath("downloads"), "IBRA PROGRAM");
+  const dest = path.join(dir, f.name.replace(/[\\/:*?"<>|]/g, "_"));
+  const ctl = new AbortController();
+  jobs[key] = ctl;
+  try {
+    await fsp.mkdir(dir, { recursive: true });
+    setTask(key, { phase: "downloading", progress: 0 });
+    await download(f.url, dest, (p) => setTask(key, { phase: "downloading", progress: p }), ctl.signal);
+    setTask(key, { phase: "done", path: dest });
+    shell.showItemInFolder(dest);
+    return { ok: true, path: dest };
+  } catch (e) {
+    setTask(key, e.message === "cancelled" ? null : { phase: "failed", message: e.message });
+    return { ok: false };
+  } finally { delete jobs[key]; }
+}
+
 async function openApp(repo) {
   const a = catalog && catalog.all.find((x) => x.repo === repo);
   if (!a) return false;
@@ -489,6 +513,8 @@ ipcMain.handle("check-live", () => checkLive());
 ipcMain.handle("install", (_e, repo) => { installApp(repo); return true; });
 ipcMain.handle("install-many", (_e, repos) => { (async () => { for (const r of repos) await installApp(r); })(); return true; });
 ipcMain.handle("cancel", (_e, repo) => { jobs[repo]?.abort(); setTask(repo, null); return true; });
+ipcMain.handle("download-file", (_e, repo, url) => downloadDeviceFile(repo, url));
+ipcMain.handle("show-file", (_e, p) => { const dir = path.join(app.getPath("downloads"), "IBRA PROGRAM"); if (typeof p === "string" && path.resolve(p).startsWith(dir)) shell.showItemInFolder(p); });
 ipcMain.handle("open", (_e, repo) => openApp(repo));
 ipcMain.handle("uninstall", (_e, repo) => uninstallApp(repo));
 ipcMain.handle("tasks", () => ({ ...tasks }));

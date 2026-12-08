@@ -10,6 +10,8 @@ contextBridge.exposeInMainWorld("ibra", {
   install: (repo) => ipcRenderer.invoke("install", repo),
   installMany: (repos) => ipcRenderer.invoke("install-many", repos),
   cancel: (repo) => ipcRenderer.invoke("cancel", repo),
+  downloadFile: (repo, url) => ipcRenderer.invoke("download-file", repo, url),
+  showFile: (p) => ipcRenderer.invoke("show-file", p),
   open: (repo) => ipcRenderer.invoke("open", repo),
   uninstall: (repo) => ipcRenderer.invoke("uninstall", repo),
   tasks: () => ipcRenderer.invoke("tasks"),
