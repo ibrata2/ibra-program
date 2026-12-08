@@ -1,0 +1,58 @@
+name: Build IBRA PROGRAM
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore: [ "README.md", "scripts/**", ".github/workflows/catalog.yml" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Tests
+        run: npm test
+
+      # every build gets a higher version, so installed copies update themselves
+      - name: Set version
+        shell: bash
+        run: |
+          npm version "1.0.${{ github.run_number }}" --no-git-tag-version
+          echo "VER=1.0.${{ github.run_number }}" >> "$GITHUB_ENV"
+
+      - name: Build installer and publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win --publish always
+
+      - name: Release notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release edit "v${VER}" --repo "${{ github.repository }}" --draft=false --latest --title "IBRA PROGRAM v${VER}" --notes "IBRA PROGRAM v${VER}
+          متجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.
+          حمّل IBRA-PROGRAM-Setup-${VER}.exe وثبّته.
+          برمجة وتطوير ابراهيم الخزرجي" || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IBRA-PROGRAM-v${{ env.VER }}
+          path: dist/*.exe

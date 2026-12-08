@@ -1,0 +1,44 @@
+{
+  "name": "ibra-program",
+  "productName": "IBRA PROGRAM",
+  "version": "1.0.0",
+  "description": "متجر برامج IBRA PROGRAM للويندوز — برمجة وتطوير ابراهيم الخزرجي",
+  "author": "IBRA PROGRAM",
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/core.test.js",
+    "dist": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.ibraprogram.store",
+    "productName": "IBRA PROGRAM",
+    "copyright": "IBRA PROGRAM — ابراهيم الخزرجي",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "build/icon.png", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "artifactName": "IBRA-PROGRAM-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IBRA PROGRAM",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [{ "provider": "github", "owner": "ibrata2", "repo": "ibra-program", "releaseType": "release" }]
+  }
+}

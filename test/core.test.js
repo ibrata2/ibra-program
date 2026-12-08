@@ -1,0 +1,54 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const c = require("../src/lib/core");
+
+test("versions", () => {
+  assert.strictEqual(c.compareVersions("v1.0.9", "1.0.10"), -1);
+  assert.strictEqual(c.compareVersions("2.0", "2.0.0"), 0);
+  assert.strictEqual(c.compareVersions("1.18.1", "v1.18.0"), 1);
+  assert.strictEqual(c.compareVersions("", "1.0"), null);
+});
+
+test("uninstall list and matching", () => {
+  const json = JSON.stringify([
+    { DisplayName: "IBRA VPN 4.1.0", DisplayVersion: "4.1.0", DisplayIcon: '"C:\\Users\\a\\IBRA VPN\\IBRA VPN.exe",0', UninstallString: '"C:\\x\\Uninstall IBRA VPN.exe" /currentuser' },
+    { DisplayName: "Microsoft Edge", SystemComponent: 1 },
+    { DisplayName: "ابرا جامعي", DisplayVersion: "1.0.0" },
+  ]);
+  const list = c.mapUninstallEntries(json);
+  assert.strictEqual(list.length, 2);
+  assert.ok(list[0].icon.endsWith("IBRA VPN.exe"));
+  const app = { repo: "IBRA-VPN", name: "IBRA VPN", kind: "windows", versionName: "4.2.0" };
+  const m = c.matchInstalled(app, list);
+  assert.ok(m);
+  assert.strictEqual(c.statusOf(app, m), "update");
+  assert.strictEqual(c.matchInstalled({ repo: "ibra-lens", name: "IBRA LENS" }, list), null);
+  assert.ok(c.matchInstalled({ repo: "ibra-jamii", name: "ابرا جامعي" }, list));
+  assert.strictEqual(c.mapUninstallEntries('{"DisplayName":"One"}').length, 1);
+});
+
+test("installer engines", () => {
+  assert.strictEqual(c.installerKind(Buffer.from("xx Nullsoft.NSIS.exehead yy")), "nsis");
+  assert.strictEqual(c.installerKind(Buffer.from("Inno Setup Setup Data")), "inno");
+  assert.strictEqual(c.installerKind(Buffer.from("plain app")), null);
+  assert.deepStrictEqual(c.silentArgs("nsis"), ["/S"]);
+});
+
+test("file choice and types", () => {
+  assert.strictEqual(c.winType("IBRA-Setup-1.0.exe"), "installer");
+  assert.strictEqual(c.winType("app.exe.blockmap"), null);
+  assert.strictEqual(c.winType("android.apk"), null);
+  const f = c.pickFile([{ name: "a.zip", type: "zip" }, { name: "a-setup.exe", type: "installer" }]);
+  assert.strictEqual(f.type, "installer");
+});
+
+test("control panel", () => {
+  const cat = { apps: [{ repo: "a", kind: "windows", name: "A" }, { repo: "b", kind: "other", name: "B" }, { repo: "c", kind: "windows", name: "C" }] };
+  const r = c.applyControl(cat, { updatedAt: "x", showOther: false, autoPublish: false,
+    apps: { a: { visible: true, order: 2 }, b: { visible: true }, c: { visible: true, featured: true, name: "سي" } } });
+  assert.deepStrictEqual(r.apps.map((x) => x.repo), ["c", "a"]);
+  assert.strictEqual(r.apps[0].name, "سي");
+  assert.strictEqual(r.all.length, 3);
+  assert.strictEqual(c.applyControl(cat, { apps: {} }).apps.length, 3);
+});

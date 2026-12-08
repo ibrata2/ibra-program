@@ -1,0 +1,522 @@
+// IBRA PROGRAM — متجر برامج IBRA PROGRAM للويندوز
+// برمجة وتطوير ابراهيم الخزرجي
+"use strict";
+
+const { app, BrowserWindow, ipcMain, shell, Tray, Menu, Notification, net, nativeImage, dialog } = require("electron");
+const path = require("node:path");
+const fs = require("node:fs");
+const fsp = require("node:fs/promises");
+const os = require("node:os");
+const { spawn, execFile } = require("node:child_process");
+const core = require("./lib/core");
+
+let autoUpdater = null;
+try { autoUpdater = require("electron-updater").autoUpdater; } catch { /* dev without the module */ }
+
+app.setAppUserModelId("com.ibraprogram.store");
+if (!app.requestSingleInstanceLock()) { app.quit(); }
+
+const DATA = app.getPath("userData");
+const DL_DIR = path.join(DATA, "downloads");
+const APPS_DIR = path.join(process.env.LOCALAPPDATA || DATA, "IBRA PROGRAM", "apps");
+const FILE = (n) => path.join(DATA, n);
+const startHidden = process.argv.includes("--hidden");
+
+let win = null, tray = null, quitting = false;
+
+/* ---------------- settings ---------------- */
+const DEFAULT_SETTINGS = { autoUpdate: true, notify: true, runInBackground: true, startWithWindows: true, theme: "system", lang: "ar" };
+let settings = { ...DEFAULT_SETTINGS };
+function loadJSON(name, def) { try { return JSON.parse(fs.readFileSync(FILE(name), "utf8")); } catch { return def; } }
+function saveJSON(name, v) { try { fs.mkdirSync(DATA, { recursive: true }); fs.writeFileSync(FILE(name), JSON.stringify(v, null, 1)); } catch {} }
+
+/* ---------------- state ---------------- */
+let catalog = null;        // after control panel
+let installed = [];        // Windows uninstall list
+let portable = {};         // apps we unpacked ourselves: repo → {version, exe, dir, shortcut}
+const tasks = {};          // repo → {phase, progress, message}
+const live = {};           // repo → newer release found by "البحث عن تحديثات"
+const jobs = {};           // repo → {abort}
+let selfUpdate = { state: "idle" };
+let offline = false;
+
+const send = (ch, data) => { if (win && !win.isDestroyed()) win.webContents.send(ch, data); };
+function setTask(repo, t) { if (t) tasks[repo] = t; else delete tasks[repo]; send("tasks", { ...tasks }); }
+
+/* ---------------- network ---------------- */
+async function getText(url, timeout = 20000) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const r = await net.fetch(url, { signal: ctl.signal, headers: { "user-agent": "IBRA-PROGRAM/" + app.getVersion(), "cache-control": "no-cache" } });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.text();
+  } finally { clearTimeout(timer); }
+}
+
+async function refreshCatalog() {
+  let raw = null;
+  try {
+    const text = await getText(core.CATALOG_URL + "?t=" + Math.floor(Date.now() / 60000));
+    raw = JSON.parse(text);
+    saveJSON("catalog.json", raw);
+    offline = false;
+  } catch {
+    raw = loadJSON("catalog.json", null);
+    offline = true;
+  }
+  let control = null;
+  try {
+    control = JSON.parse(await getText(core.CONTROL_URL, 12000));
+    saveJSON("control.json", control);
+  } catch { control = loadJSON("control.json", null); }
+  if (raw) {
+    // drop live finds that the catalog already caught up with
+    for (const repo of Object.keys(live)) {
+      const a = (raw.apps || []).find((x) => x.repo === repo);
+      if (a && (a.files || []).some((f) => live[repo].files.some((g) => g.url === f.url))) delete live[repo];
+    }
+    catalog = core.applyControl(raw, control);
+  }
+  return catalog;
+}
+
+/* ---------------- installed programs ---------------- */
+function readInstalled() {
+  return new Promise((resolve) => {
+    if (process.platform !== "win32") return resolve([]);
+    const ps = [
+      "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;",
+      "$k=@('HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*');",
+      "Get-ItemProperty $k -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName } |",
+      "Select-Object DisplayName,DisplayVersion,Publisher,DisplayIcon,InstallLocation,UninstallString,QuietUninstallString,SystemComponent |",
+      "ConvertTo-Json -Compress",
+    ].join(" ");
+    execFile("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", ps],
+      { windowsHide: true, maxBuffer: 32 * 1024 * 1024, encoding: "utf8", timeout: 30000 },
+      (err, out) => resolve(err ? installed : core.mapUninstallEntries(out)));
+  });
+}
+
+function installedFor(a) {
+  const p = portable[a.repo];
+  if (p && fs.existsSync(p.exe)) return { name: a.name, version: p.version, exe: p.exe, portable: true };
+  return core.matchInstalled(a, installed);
+}
+
+function withLive(a) {
+  const l = live[a.repo];
+  return l ? { ...a, version: l.version, versionName: l.versionName, files: l.files, size: l.size, releaseNotes: l.releaseNotes || a.releaseNotes, releasedAt: l.releasedAt } : a;
+}
+
+function rows() {
+  if (!catalog) return null;
+  const make = (a0) => {
+    const a = withLive(a0);
+    const inst = installedFor(a);
+    let status = core.statusOf(a, inst);
+    if (a.self) status = "self";
+    return { app: a, status, installedVersion: inst ? inst.version : null };
+  };
+  return {
+    apps: catalog.apps.map(make),
+    self: { current: app.getVersion(), update: selfUpdate },
+    showOther: catalog.showOther,
+    offline,
+    site: core.SITE,
+  };
+}
+
+async function fullRefresh() {
+  [installed] = await Promise.all([readInstalled(), refreshCatalog()]);
+  const r = rows();
+  send("state", r);
+  tray && tray.setToolTip(trayTip(r));
+  return r;
+}
+
+/* ---------------- download + install ---------------- */
+function download(url, dest, onProgress, signal) {
+  return new Promise((resolve, reject) => {
+    const req = net.request({ url, redirect: "follow" });
+    req.setHeader("user-agent", "IBRA-PROGRAM/" + app.getVersion());
+    let file = null, total = 0, done = 0, last = -1;
+    const part = dest + ".part";
+    const abort = () => { try { req.abort(); } catch {} ; reject(new Error("cancelled")); };
+    if (signal) signal.onabort = abort;
+    req.on("response", (res) => {
+      if (res.statusCode !== 200) { reject(new Error("HTTP " + res.statusCode)); return; }
+      total = parseInt(res.headers["content-length"] || "0", 10) || 0;
+      file = fs.createWriteStream(part);
+      res.on("data", (chunk) => {
+        file.write(chunk);
+        done += chunk.length;
+        if (total) { const p = Math.floor(done * 100 / total); if (p !== last) { last = p; onProgress(p); } }
+      });
+      res.on("end", () => file.end(() => { try { fs.renameSync(part, dest); resolve(dest); } catch (e) { reject(e); } }));
+      res.on("error", (e) => { file.destroy(); reject(e); });
+    });
+    req.on("error", reject);
+    req.end();
+  });
+}
+
+async function sniffInstaller(file) {
+  const fh = await fsp.open(file, "r");
+  try {
+    const size = (await fh.stat()).size;
+    const len = Math.min(size, 6 * 1024 * 1024);
+    const buf = Buffer.alloc(len);
+    await fh.read(buf, 0, len, 0);
+    return core.installerKind(buf);
+  } finally { await fh.close(); }
+}
+
+function run(file, args = [], opts = {}) {
+  return new Promise((resolve) => {
+    try {
+      const child = spawn(file, args, { detached: !opts.wait, stdio: "ignore", windowsHide: false, ...opts });
+      child.on("error", (e) => resolve({ ok: false, error: e.message }));
+      if (opts.wait) child.on("exit", (code) => resolve({ ok: code === 0, code }));
+      else { child.unref(); setTimeout(() => resolve({ ok: true }), 800); }
+    } catch (e) { resolve({ ok: false, error: e.message }); }
+  });
+}
+
+function powershell(cmd) {
+  return new Promise((resolve, reject) => execFile("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", cmd],
+    { windowsHide: true, timeout: 10 * 60 * 1000 }, (e, out) => (e ? reject(e) : resolve(out))));
+}
+const psq = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+
+function findExes(dir, depth = 0) {
+  let out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory() && depth < 3) out = out.concat(findExes(p, depth + 1));
+    else if (/\.exe$/i.test(e.name) && !/uninst|crash|update|helper|vc_?redist|dxsetup/i.test(e.name)) out.push(p);
+  }
+  return out;
+}
+
+async function installPortable(a, srcDir, version) {
+  const dir = path.join(APPS_DIR, a.repo);
+  await fsp.rm(dir, { recursive: true, force: true });
+  await fsp.mkdir(path.dirname(dir), { recursive: true });
+  await fsp.cp(srcDir, dir, { recursive: true });
+  const exes = findExes(dir);
+  if (!exes.length) throw new Error("ما لكيت ملف تشغيل داخل البرنامج");
+  const key = core.norm(a.name);
+  exes.sort((x, y) => (core.norm(path.basename(y)).includes(key) ? 1 : 0) - (core.norm(path.basename(x)).includes(key) ? 1 : 0)
+    || fs.statSync(y).size - fs.statSync(x).size);
+  const exe = exes[0];
+  const shortcut = path.join(app.getPath("appData"), "Microsoft", "Windows", "Start Menu", "Programs", "IBRA PROGRAM", a.name.replace(/[\\/:*?"<>|]/g, "") + ".lnk");
+  try { fs.mkdirSync(path.dirname(shortcut), { recursive: true }); shell.writeShortcutLink(shortcut, { target: exe, cwd: path.dirname(exe), description: a.description || a.name }); } catch {}
+  portable[a.repo] = { version, exe, dir, shortcut };
+  saveJSON("portable.json", portable);
+}
+
+/** Waits until Windows lists the new version (the installer runs on its own). */
+async function waitForInstall(a, target, minutes = 15) {
+  const end = Date.now() + minutes * 60000;
+  while (Date.now() < end) {
+    await new Promise((r) => setTimeout(r, 4000));
+    installed = await readInstalled();
+    const inst = installedFor(a);
+    if (inst && core.compareVersions(inst.version, target) !== -1) return true;
+  }
+  return false;
+}
+
+async function installApp(repo, { silent = false } = {}) {
+  if (tasks[repo] && ["downloading", "installing"].includes(tasks[repo].phase)) return;
+  const a0 = (catalog && catalog.all.find((x) => x.repo === repo));
+  if (!a0) return;
+  const a = withLive(a0);
+  const f = core.pickFile(a.files);
+  if (!f) return setTask(repo, { phase: "failed", message: "ماكو ملف ويندوز لهذا البرنامج" });
+  const ver = a.versionName || a.version;
+  const ctl = new AbortController();
+  jobs[repo] = ctl;
+  try {
+    await fsp.mkdir(DL_DIR, { recursive: true });
+    const dest = path.join(DL_DIR, `${repo}-${ver}-${f.name}`.replace(/[\\/:*?"<>|]/g, "_"));
+    let have = false;
+    try { have = (await fsp.stat(dest)).size === f.size && f.size > 0; } catch {}
+    if (!have) {
+      setTask(repo, { phase: "downloading", progress: 0 });
+      await download(f.url, dest, (p) => setTask(repo, { phase: "downloading", progress: p }), ctl.signal);
+    }
+    setTask(repo, { phase: "installing" });
+    let ok = true;
+    if (f.type === "msi") {
+      const r = await run("msiexec.exe", ["/i", dest].concat(silent ? ["/passive", "/norestart"] : []), { wait: true });
+      ok = r.ok;
+    } else if (f.type === "zip") {
+      const tmp = path.join(os.tmpdir(), "ibra-" + repo + "-" + Date.now());
+      await powershell(`Expand-Archive -LiteralPath ${psq(dest)} -DestinationPath ${psq(tmp)} -Force`);
+      const exes = findExes(tmp);
+      let setup = null;
+      for (const e of exes) if (/setup|install|تنصيب/i.test(path.basename(e)) || await sniffInstaller(e)) { setup = e; break; }
+      if (setup) {
+        const kind = await sniffInstaller(setup);
+        const args = silent ? (core.silentArgs(kind) || []) : [];
+        await run(setup, args, { wait: !!args.length });
+        ok = await waitForInstall(a, ver, silent ? 10 : 20);
+      } else {
+        await installPortable(a, tmp, ver);
+      }
+      fsp.rm(tmp, { recursive: true, force: true }).catch(() => {});
+    } else if (f.type === "exe" && !(await sniffInstaller(dest))) {
+      // a single-file program with no installer: keep it in our apps folder
+      const tmp = path.join(os.tmpdir(), "ibra-" + repo + "-" + Date.now());
+      await fsp.mkdir(tmp, { recursive: true });
+      await fsp.copyFile(dest, path.join(tmp, f.name));
+      await installPortable(a, tmp, ver);
+      fsp.rm(tmp, { recursive: true, force: true }).catch(() => {});
+    } else {
+      const kind = await sniffInstaller(dest);
+      const args = silent ? (core.silentArgs(kind) || []) : [];
+      const r = await run(dest, args, { wait: !!args.length });
+      if (!r.ok && r.error) throw new Error(r.error);
+      ok = await waitForInstall(a, ver, silent ? 10 : 20);
+    }
+    installed = await readInstalled();
+    if (ok) {
+      delete live[repo];
+      setTask(repo, null);
+      notify(`تم تثبيت ${a.name} ✓`, ver);
+      fsp.rm(dest, { force: true }).catch(() => {});
+    } else {
+      setTask(repo, null);
+    }
+    send("state", rows());
+  } catch (e) {
+    if (e.message === "cancelled") setTask(repo, null);
+    else setTask(repo, { phase: "failed", message: e.message || "ما تم التثبيت" });
+  } finally {
+    delete jobs[repo];
+  }
+}
+
+async function openApp(repo) {
+  const a = catalog && catalog.all.find((x) => x.repo === repo);
+  if (!a) return false;
+  const inst = installedFor(a);
+  if (!inst) return false;
+  const tries = [];
+  if (inst.exe) tries.push(inst.exe);
+  if (inst.icon && /\.exe$/i.test(inst.icon)) tries.push(inst.icon);
+  if (inst.location && fs.existsSync(inst.location)) {
+    try { tries.push(...findExes(inst.location)); } catch {}
+  }
+  for (const t of tries) {
+    if (fs.existsSync(t)) { const err = await shell.openPath(t); if (!err) return true; }
+  }
+  if (inst.location) { await shell.openPath(inst.location); return true; }
+  return false;
+}
+
+async function uninstallApp(repo) {
+  const a = catalog && catalog.all.find((x) => x.repo === repo);
+  if (!a) return;
+  const inst = installedFor(a);
+  if (!inst) return;
+  const { response } = await dialog.showMessageBox(win, {
+    type: "question", buttons: ["حذف", "إلغاء"], defaultId: 1, cancelId: 1,
+    title: "IBRA PROGRAM", message: `حذف ${a.name} من الحاسبة؟`,
+  });
+  if (response !== 0) return;
+  if (inst.portable) {
+    const p = portable[repo];
+    await fsp.rm(p.dir, { recursive: true, force: true }).catch(() => {});
+    if (p.shortcut) await fsp.rm(p.shortcut, { force: true }).catch(() => {});
+    delete portable[repo];
+    saveJSON("portable.json", portable);
+  } else if (inst.uninstall) {
+    await new Promise((r) => execFile("cmd.exe", ["/c", inst.uninstall], { windowsHide: false }, () => r()));
+  }
+  installed = await readInstalled();
+  send("state", rows());
+}
+
+/* ---------------- "البحث عن تحديثات للتطبيقات" ---------------- */
+async function latestRelease(repo) {
+  const text = await getText(`https://api.github.com/repos/${core.SOURCE_OWNER}/${repo}/releases?per_page=8`, 15000);
+  for (const r of JSON.parse(text)) {
+    if (r.draft || r.prerelease) continue;
+    const files = (r.assets || []).map((x) => ({ name: x.name, url: x.browser_download_url, size: x.size, type: core.winType(x.name) })).filter((x) => x.type);
+    if (!files.length) continue;
+    return { version: r.tag_name, versionName: String(r.tag_name || "").replace(/^[vV]/, ""), files, size: core.pickFile(files).size, releaseNotes: (r.body || "").slice(0, 3000), releasedAt: r.published_at };
+  }
+  return null;
+}
+
+async function checkLive() {
+  await fullRefresh();
+  if (!catalog) return { updates: 0, failed: true };
+  const targets = catalog.all.filter((a) => a.kind === "windows" && !a.self && installedFor(a));
+  let failed = 0;
+  await Promise.all(targets.map(async (a) => {
+    try {
+      const l = await latestRelease(a.repo);
+      if (!l) return;
+      const inst = installedFor(a);
+      const newer = core.compareVersions(inst.version, l.versionName);
+      const known = (a.files || []).some((f) => l.files.some((g) => g.url === f.url));
+      if (newer === -1 && !known) live[a.repo] = l; else delete live[a.repo];
+    } catch { failed++; }
+  }));
+  if (autoUpdater && app.isPackaged) autoUpdater.checkForUpdates().catch(() => {});
+  const r = rows();
+  send("state", r);
+  const updates = r.apps.filter((x) => x.status === "update").length;
+  return { updates, failed: failed > 0 && failed === targets.length };
+}
+
+/* ---------------- background ---------------- */
+let lastNotified = "";
+async function backgroundCheck() {
+  try {
+    await checkLive();
+    const all = catalog ? catalog.all.map((a0) => { const a = withLive(a0); return { a, inst: installedFor(a) }; }) : [];
+    const ups = all.filter(({ a, inst }) => !a.self && core.statusOf(a, inst) === "update").map((x) => x.a);
+    if (!ups.length) return;
+    const leftover = [];
+    for (const a of ups) {
+      const f = core.pickFile(a.files);
+      // silent background update only for installers we know how to run quietly
+      if (settings.autoUpdate && f && (f.type === "installer" || f.type === "exe" || f.type === "zip")) {
+        await installApp(a.repo, { silent: true });
+        const inst = installedFor(withLive(a));
+        if (core.statusOf(withLive(a), inst) === "update") leftover.push(a);
+      } else leftover.push(a);
+    }
+    const key = leftover.map((a) => a.repo + a.version).join(",");
+    if (settings.notify && leftover.length && key !== lastNotified) {
+      lastNotified = key;
+      notify(leftover.length === 1 ? "تحديث جديد متوفر" : `${leftover.length} تحديثات جديدة متوفرة`, leftover.map((a) => a.name).join("، "), "updates");
+    }
+  } catch {}
+}
+
+function notify(title, body, tab) {
+  if (!Notification.isSupported()) return;
+  const n = new Notification({ title, body: body || "", icon: path.join(__dirname, "..", "build", "icon.png"), silent: false });
+  n.on("click", () => { showWindow(); if (tab) send("navigate", tab); });
+  n.show();
+}
+
+function trayTip(r) {
+  const n = r ? r.apps.filter((x) => x.status === "update").length : 0;
+  return n ? `IBRA PROGRAM — ${n} تحديث متوفر` : "IBRA PROGRAM";
+}
+
+/* ---------------- self update ---------------- */
+function setupSelfUpdate() {
+  if (!autoUpdater || !app.isPackaged) return;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  const upd = (s) => { selfUpdate = s; send("self-update", s); };
+  autoUpdater.on("checking-for-update", () => upd({ state: "checking" }));
+  autoUpdater.on("update-not-available", () => upd({ state: "idle" }));
+  autoUpdater.on("update-available", (i) => upd({ state: "downloading", version: i.version, progress: 0 }));
+  autoUpdater.on("download-progress", (p) => upd({ ...selfUpdate, state: "downloading", progress: Math.round(p.percent) }));
+  autoUpdater.on("update-downloaded", (i) => {
+    upd({ state: "ready", version: i.version });
+    notify("نسخة جديدة من IBRA PROGRAM جاهزة", `الإصدار ${i.version} — يتحدث عند إعادة التشغيل`);
+  });
+  autoUpdater.on("error", () => upd({ state: "idle" }));
+  autoUpdater.checkForUpdates().catch(() => {});
+}
+
+/* ---------------- window & tray ---------------- */
+function showWindow() {
+  if (!win || win.isDestroyed()) createWindow();
+  if (win.isMinimized()) win.restore();
+  win.show();
+  win.focus();
+}
+
+function createWindow() {
+  win = new BrowserWindow({
+    width: 1180, height: 780, minWidth: 760, minHeight: 540,
+    title: "IBRA PROGRAM",
+    icon: path.join(__dirname, "..", "build", "icon.png"),
+    backgroundColor: "#f6f4f5",
+    show: false,
+    autoHideMenuBar: true,
+    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true },
+  });
+  win.removeMenu();
+  win.loadFile(path.join(__dirname, "renderer", "index.html"));
+  win.once("ready-to-show", () => { if (!startHidden) win.show(); });
+  win.on("close", (e) => {
+    if (!quitting && settings.runInBackground) { e.preventDefault(); win.hide(); }
+  });
+  win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: "deny" }; });
+  win.webContents.on("will-navigate", (e, url) => { if (!url.startsWith("file:")) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
+}
+
+function createTray() {
+  const img = nativeImage.createFromPath(path.join(__dirname, "..", "build", "icon.png")).resize({ width: 16, height: 16 });
+  tray = new Tray(img);
+  tray.setToolTip("IBRA PROGRAM");
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: "فتح IBRA PROGRAM", click: showWindow },
+    { label: "البحث عن تحديثات للتطبيقات", click: () => { showWindow(); send("check-now"); } },
+    { type: "separator" },
+    { label: "خروج", click: () => { quitting = true; app.quit(); } },
+  ]));
+  tray.on("click", showWindow);
+}
+
+function applyStartup() {
+  if (process.platform !== "win32" || !app.isPackaged) return;
+  app.setLoginItemSettings({ openAtLogin: !!settings.startWithWindows, args: ["--hidden"] });
+}
+
+/* ---------------- IPC ---------------- */
+ipcMain.handle("load", async () => {
+  if (!catalog) {
+    const raw = loadJSON("catalog.json", null);
+    if (raw) catalog = core.applyControl(raw, loadJSON("control.json", null));
+  }
+  return rows();
+});
+ipcMain.handle("refresh", () => fullRefresh());
+ipcMain.handle("check-live", () => checkLive());
+ipcMain.handle("install", (_e, repo) => { installApp(repo); return true; });
+ipcMain.handle("install-many", (_e, repos) => { (async () => { for (const r of repos) await installApp(r); })(); return true; });
+ipcMain.handle("cancel", (_e, repo) => { jobs[repo]?.abort(); setTask(repo, null); return true; });
+ipcMain.handle("open", (_e, repo) => openApp(repo));
+ipcMain.handle("uninstall", (_e, repo) => uninstallApp(repo));
+ipcMain.handle("tasks", () => ({ ...tasks }));
+ipcMain.handle("settings:get", () => ({ ...settings, version: app.getVersion() }));
+ipcMain.handle("settings:set", (_e, patch) => {
+  settings = { ...settings, ...patch };
+  saveJSON("settings.json", settings);
+  applyStartup();
+  return settings;
+});
+ipcMain.handle("external", (_e, url) => { if (/^https:\/\//.test(url)) shell.openExternal(url); });
+ipcMain.handle("self-restart", () => { if (autoUpdater && selfUpdate.state === "ready") { quitting = true; autoUpdater.quitAndInstall(false, true); } });
+
+/* ---------------- start ---------------- */
+app.on("second-instance", showWindow);
+app.on("before-quit", () => { quitting = true; });
+app.on("window-all-closed", () => { if (!settings.runInBackground) app.quit(); });
+
+app.whenReady().then(async () => {
+  settings = { ...DEFAULT_SETTINGS, ...loadJSON("settings.json", {}) };
+  portable = loadJSON("portable.json", {});
+  createWindow();
+  createTray();
+  applyStartup();
+  setupSelfUpdate();
+  fullRefresh().catch(() => {});
+  // a first look shortly after start, then every 4 hours
+  setTimeout(backgroundCheck, 2 * 60 * 1000);
+  setInterval(backgroundCheck, 4 * 60 * 60 * 1000);
+  setInterval(() => { if (autoUpdater && app.isPackaged) autoUpdater.checkForUpdates().catch(() => {}); }, 4 * 60 * 60 * 1000);
+});
