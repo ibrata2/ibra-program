@@ -172,22 +172,55 @@ async function sniffInstaller(file) {
   } finally { await fh.close(); }
 }
 
-function run(file, args = [], opts = {}) {
+/** Runs a program and waits for it to finish (max `minutes`). Asks for admin rights if the program needs them. */
+function run(file, args = [], { minutes = 15 } = {}) {
   return new Promise((resolve) => {
+    let done = false;
+    const finish = (r) => { if (!done) { done = true; clearTimeout(timer); resolve(r); } };
+    const timer = setTimeout(() => finish({ ok: false, timeout: true }), minutes * 60000);
+    let child;
     try {
-      const child = spawn(file, args, { detached: !opts.wait, stdio: "ignore", windowsHide: false, ...opts });
-      child.on("error", (e) => resolve({ ok: false, error: e.message }));
-      if (opts.wait) child.on("exit", (code) => resolve({ ok: code === 0, code }));
-      else { child.unref(); setTimeout(() => resolve({ ok: true }), 800); }
-    } catch (e) { resolve({ ok: false, error: e.message }); }
+      child = spawn(file, args, { stdio: "ignore", windowsHide: true });
+    } catch (e) { return elevated(); }
+    child.on("error", (e) => (/EACCES|EPERM|740|elevation/i.test(String(e.code) + e.message) ? elevated() : finish({ ok: false, error: e.message })));
+    child.on("exit", (code) => finish({ ok: code === 0, code }));
+    function elevated() {
+      // the installer is marked "run as administrator": start it through Windows so the UAC prompt appears
+      const argList = args.length ? " -ArgumentList " + args.map(psq).join(",") : "";
+      const cmd = `$p = Start-Process -FilePath ${psq(file)}${argList} -Verb RunAs -Wait -PassThru; exit $p.ExitCode`;
+      execFile("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", cmd],
+        { windowsHide: true, timeout: minutes * 60000 }, (err) => finish({ ok: !err, code: err ? err.code : 0, error: err && /canceled|cancelled|1223/i.test(String(err.message)) ? "cancelled-uac" : undefined }));
+    }
   });
 }
+
+/** Closes a program before updating or removing it (only processes running from its own folder). */
+async function closeRunning(dir) {
+  if (!dir || dir.length < 8 || process.platform !== "win32") return;
+  const self = process.execPath.replace(/'/g, "''");
+  const cmd = `Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith(${psq(dir.replace(/[\\/]+$/, "") + "\\")}, 'OrdinalIgnoreCase') -and $_.Path -ne '${self}' } | Stop-Process -Force -ErrorAction SilentlyContinue`;
+  await powershell(cmd).catch(() => {});
+  await new Promise((r) => setTimeout(r, 800));
+}
+
+/** Short check after the installer has finished: does Windows now list the new version? */
+async function confirmInstalled(a, target, seconds = 30) {
+  const end = Date.now() + seconds * 1000;
+  do {
+    installed = await readInstalled();
+    const inst = installedFor(a);
+    if (inst && core.compareVersions(inst.version, target) !== -1) return true;
+    await new Promise((r) => setTimeout(r, 3000));
+  } while (Date.now() < end);
+  return false;
+}
+
+const psq = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 
 function powershell(cmd) {
   return new Promise((resolve, reject) => execFile("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", cmd],
     { windowsHide: true, timeout: 10 * 60 * 1000 }, (e, out) => (e ? reject(e) : resolve(out))));
 }
-const psq = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 
 function findExes(dir, depth = 0) {
   let out = [];
@@ -216,28 +249,31 @@ async function installPortable(a, srcDir, version) {
   saveJSON("portable.json", portable);
 }
 
-/** Waits until Windows lists the new version (the installer runs on its own). */
-async function waitForInstall(a, target, minutes = 15) {
-  const end = Date.now() + minutes * 60000;
-  while (Date.now() < end) {
-    await new Promise((r) => setTimeout(r, 4000));
-    installed = await readInstalled();
-    const inst = installedFor(a);
-    if (inst && core.compareVersions(inst.version, target) !== -1) return true;
+async function runInstaller(a, file, existing, background) {
+  const kind = await sniffInstaller(file);
+  const args = core.silentArgs(kind, existing && existing.location);
+  if (!args) {
+    // installer we can't run quietly: in the background leave it for the person, otherwise open it and wait
+    if (background) return { skipped: true };
+    setTask(a.repo, { phase: "installing", interactive: true });
+    return run(file, [], { minutes: 30 });
   }
-  return false;
+  return run(file, args, { minutes: 15 });
 }
 
 async function installApp(repo, { silent = false } = {}) {
-  if (tasks[repo] && ["downloading", "installing"].includes(tasks[repo].phase)) return;
+  const background = silent;
+  if (tasks[repo] && ["downloading", "installing", "uninstalling"].includes(tasks[repo].phase)) return;
   const a0 = (catalog && catalog.all.find((x) => x.repo === repo));
   if (!a0) return;
   const a = withLive(a0);
   const f = core.pickFile(a.files);
   if (!f) return setTask(repo, { phase: "failed", message: "ماكو ملف ويندوز لهذا البرنامج" });
   const ver = a.versionName || a.version;
+  const existing = installedFor(a);
   const ctl = new AbortController();
   jobs[repo] = ctl;
+  let failMsg = null;
   try {
     await fsp.mkdir(DL_DIR, { recursive: true });
     const dest = path.join(DL_DIR, `${repo}-${ver}-${f.name}`.replace(/[\\/:*?"<>|]/g, "_"));
@@ -248,24 +284,19 @@ async function installApp(repo, { silent = false } = {}) {
       await download(f.url, dest, (p) => setTask(repo, { phase: "downloading", progress: p }), ctl.signal);
     }
     setTask(repo, { phase: "installing" });
-    let ok = true;
+    delete jobs[repo]; // can't cancel from here on
+    if (existing) await closeRunning(existing.location || (existing.exe && path.dirname(existing.exe)));
+
+    let r = { ok: true };
     if (f.type === "msi") {
-      const r = await run("msiexec.exe", ["/i", dest].concat(silent ? ["/passive", "/norestart"] : []), { wait: true });
-      ok = r.ok;
+      r = await run("msiexec.exe", ["/i", dest, "/passive", "/norestart"], { minutes: 15 });
     } else if (f.type === "zip") {
       const tmp = path.join(os.tmpdir(), "ibra-" + repo + "-" + Date.now());
       await powershell(`Expand-Archive -LiteralPath ${psq(dest)} -DestinationPath ${psq(tmp)} -Force`);
-      const exes = findExes(tmp);
       let setup = null;
-      for (const e of exes) if (/setup|install|تنصيب/i.test(path.basename(e)) || await sniffInstaller(e)) { setup = e; break; }
-      if (setup) {
-        const kind = await sniffInstaller(setup);
-        const args = silent ? (core.silentArgs(kind) || []) : [];
-        await run(setup, args, { wait: !!args.length });
-        ok = await waitForInstall(a, ver, silent ? 10 : 20);
-      } else {
-        await installPortable(a, tmp, ver);
-      }
+      for (const e of findExes(tmp)) if (/setup|install|تنصيب/i.test(path.basename(e)) || await sniffInstaller(e)) { setup = e; break; }
+      if (setup) r = await runInstaller(a, setup, existing, background);
+      else await installPortable(a, tmp, ver);
       fsp.rm(tmp, { recursive: true, force: true }).catch(() => {});
     } else if (f.type === "exe" && !(await sniffInstaller(dest))) {
       // a single-file program with no installer: keep it in our apps folder
@@ -275,27 +306,29 @@ async function installApp(repo, { silent = false } = {}) {
       await installPortable(a, tmp, ver);
       fsp.rm(tmp, { recursive: true, force: true }).catch(() => {});
     } else {
-      const kind = await sniffInstaller(dest);
-      const args = silent ? (core.silentArgs(kind) || []) : [];
-      const r = await run(dest, args, { wait: !!args.length });
-      if (!r.ok && r.error) throw new Error(r.error);
-      ok = await waitForInstall(a, ver, silent ? 10 : 20);
+      r = await runInstaller(a, dest, existing, background);
     }
-    installed = await readInstalled();
+
+    if (r.skipped) { setTask(repo, null); return; }
+    if (r.error === "cancelled-uac") failMsg = "انلغى التثبيت (ما تمت الموافقة على صلاحيات المسؤول)";
+    else if (r.timeout) failMsg = "التثبيت طوّل أكثر من اللازم — جرّب مرة ثانية";
+    else if (r.error) failMsg = r.error;
+    else if (r.ok === false && r.code) failMsg = "المثبّت ما كمّل (رمز " + r.code + ")";
+
+    const ok = !failMsg && await confirmInstalled(a, ver, 30);
     if (ok) {
       delete live[repo];
-      setTask(repo, null);
-      notify(`تم تثبيت ${a.name} ✓`, ver);
+      notify(`تم ${existing ? "تحديث" : "تثبيت"} ${a.name} ✓`, ver);
       fsp.rm(dest, { force: true }).catch(() => {});
-    } else {
-      setTask(repo, null);
     }
-    send("state", rows());
+    setTask(repo, failMsg ? { phase: "failed", message: failMsg } : null);
   } catch (e) {
     if (e.message === "cancelled") setTask(repo, null);
     else setTask(repo, { phase: "failed", message: e.message || "ما تم التثبيت" });
   } finally {
     delete jobs[repo];
+    installed = await readInstalled();
+    send("state", rows());
   }
 }
 
@@ -343,7 +376,7 @@ async function openApp(repo) {
 
 async function uninstallApp(repo) {
   const a = catalog && catalog.all.find((x) => x.repo === repo);
-  if (!a) return;
+  if (!a || (tasks[repo] && tasks[repo].phase !== "failed")) return;
   const inst = installedFor(a);
   if (!inst) return;
   const { response } = await dialog.showMessageBox(win, {
@@ -351,17 +384,41 @@ async function uninstallApp(repo) {
     title: "IBRA PROGRAM", message: `حذف ${a.name} من الحاسبة؟`,
   });
   if (response !== 0) return;
-  if (inst.portable) {
-    const p = portable[repo];
-    await fsp.rm(p.dir, { recursive: true, force: true }).catch(() => {});
-    if (p.shortcut) await fsp.rm(p.shortcut, { force: true }).catch(() => {});
-    delete portable[repo];
-    saveJSON("portable.json", portable);
-  } else if (inst.uninstall) {
-    await new Promise((r) => execFile("cmd.exe", ["/c", inst.uninstall], { windowsHide: false }, () => r()));
+  setTask(repo, { phase: "uninstalling" });
+  let failMsg = null;
+  try {
+    await closeRunning(inst.location || (inst.exe && path.dirname(inst.exe)));
+    if (inst.portable) {
+      const p = portable[repo];
+      await fsp.rm(p.dir, { recursive: true, force: true });
+      if (p.shortcut) await fsp.rm(p.shortcut, { force: true }).catch(() => {});
+      delete portable[repo];
+      saveJSON("portable.json", portable);
+    } else {
+      let kind = null;
+      const first = core.splitCommand(inst.quietUninstall || inst.uninstall);
+      if (first && /\.exe$/i.test(first.file) && fs.existsSync(first.file)) kind = await sniffInstaller(first.file).catch(() => null);
+      const plan = core.uninstallPlan(inst, kind);
+      if (!plan) throw new Error("ما لكيت طريقة حذف لهذا البرنامج");
+      const r = await run(plan.file, plan.args, { minutes: 10 });
+      if (r.error === "cancelled-uac") throw new Error("انلغى الحذف");
+      // uninstallers often hand over to a copy of themselves and exit early — wait until Windows drops the entry
+      const end = Date.now() + 90 * 1000;
+      let gone = false;
+      while (Date.now() < end) {
+        installed = await readInstalled();
+        if (!installedFor(a)) { gone = true; break; }
+        await new Promise((res) => setTimeout(res, 3000));
+      }
+      if (!gone) failMsg = "ما انحذف — سكّر البرنامج إذا مفتوح وجرّب مرة ثانية";
+    }
+  } catch (e) {
+    failMsg = e.message || "ما انحذف";
   }
+  setTask(repo, failMsg ? { phase: "failed", message: failMsg } : null);
   installed = await readInstalled();
   send("state", rows());
+  if (!failMsg) notify(`تم حذف ${a.name}`, "");
 }
 
 /* ---------------- "البحث عن تحديثات للتطبيقات" ---------------- */
@@ -410,7 +467,7 @@ async function backgroundCheck() {
     for (const a of ups) {
       const f = core.pickFile(a.files);
       // silent background update only for installers we know how to run quietly
-      if (settings.autoUpdate && f && (f.type === "installer" || f.type === "exe" || f.type === "zip")) {
+      if (settings.autoUpdate && f) {
         await installApp(a.repo, { silent: true });
         const inst = installedFor(withLive(a));
         if (core.statusOf(withLive(a), inst) === "update") leftover.push(a);

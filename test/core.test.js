@@ -52,3 +52,21 @@ test("control panel", () => {
   assert.strictEqual(r.all.length, 3);
   assert.strictEqual(c.applyControl(cat, { apps: {} }).apps.length, 3);
 });
+
+test("uninstall commands", () => {
+  const sc = c.splitCommand('"C:\\Users\\a\\AppData\\Local\\Programs\\IBRA ZOMBIE\\Uninstall IBRA ZOMBIE.exe" /currentuser');
+  assert.strictEqual(sc.file, "C:\\Users\\a\\AppData\\Local\\Programs\\IBRA ZOMBIE\\Uninstall IBRA ZOMBIE.exe");
+  assert.deepStrictEqual(sc.args, ["/currentuser"]);
+  const nsis = c.uninstallPlan({ uninstall: '"C:\\p q\\Uninstall IBRA ZOMBIE.exe" /currentuser' }, null);
+  assert.deepStrictEqual(nsis.args, ["/currentuser", "/S"]);
+  const inno = c.uninstallPlan({ uninstall: '"C:\\Program Files\\Game\\unins000.exe"' }, null);
+  assert.ok(inno.args.includes("/VERYSILENT"));
+  const msi = c.uninstallPlan({ uninstall: "MsiExec.exe /I{12345678-1234-1234-1234-123456789ABC}" }, null);
+  assert.deepStrictEqual(msi.args, ["/x", "{12345678-1234-1234-1234-123456789ABC}", "/passive", "/norestart"]);
+  const q = c.uninstallPlan({ uninstall: "x", quietUninstall: '"C:\\a\\u.exe" /S /currentuser' }, null);
+  assert.deepStrictEqual(q.args, ["/S", "/currentuser"]);
+  const plain = c.splitCommand("C:\\Games\\My Game\\uninstall.exe /x");
+  assert.strictEqual(plain.file, "C:\\Games\\My Game\\uninstall.exe");
+  assert.deepStrictEqual(c.silentArgs("nsis", "C:\\Program Files\\IBRA X"), ["/S", "/allusers"]);
+  assert.deepStrictEqual(c.silentArgs("nsis", "C:\\Users\\a\\AppData"), ["/S"]);
+});

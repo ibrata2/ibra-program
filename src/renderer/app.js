@@ -25,6 +25,7 @@ const EN = {
   "متجر برامج IBRA PROGRAM للويندوز: كل برامجي بمكان واحد مع الاسم والصورة والشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة.": "The IBRA PROGRAM store for Windows: all my programs in one place with name, picture and description, one-click install and automatic updates.",
   "تثبيت": "Install", "تحديث": "Update", "فتح": "Open", "عرض": "View", "إلغاء": "Cancel", "إعادة": "Retry", "بالانتظار…": "Waiting…",
   "مثبّت": "Installed", "جاري التثبيت… أكمل خطوات التثبيت إذا طلعتلك": "Installing… finish the installer steps if they appear",
+  "جاري التثبيت…": "Installing…", "جاري الحذف…": "Removing…", "يثبّت…": "Installing…", "يحذف…": "Removing…",
   "فتح في موقع IBRA PROGRAM": "Open on the IBRA PROGRAM site",
   "ماكو برامج هنا": "No programs here", "كل برامجك محدّثة ✓": "All your programs are up to date ✓",
   "جاري تحميل البرامج…": "Loading programs…", "ماكو اتصال بالإنترنت": "No internet connection",
@@ -59,7 +60,8 @@ function fmtDate(iso) { try { return new Date(iso).toLocaleDateString(settings.l
 
 function label(row, task) {
   if (task?.phase === "downloading") return T("إلغاء");
-  if (task?.phase === "installing") return T("بالانتظار…");
+  if (task?.phase === "installing") return T("يثبّت…");
+  if (task?.phase === "uninstalling") return T("يحذف…");
   if (task?.phase === "failed") return T("إعادة");
   if (row.status === "other") return T((row.app.deviceFiles || []).length ? "تحميل" : "عرض");
   return T({ install: "تثبيت", update: "تحديث", open: "فتح", self: "مثبّت" }[row.status] || "عرض");
@@ -68,13 +70,14 @@ const btnClass = (row) => (row.status === "open" || row.status === "other" ? "bt
 function statusLine(task) {
   if (!task) return "";
   if (task.phase === "downloading") return (settings.lang === "en" ? "Downloading " : "جاري التحميل ") + (task.progress || 0) + "%";
-  if (task.phase === "installing") return T("جاري التثبيت… أكمل خطوات التثبيت إذا طلعتلك");
+  if (task.phase === "installing") return T(task.interactive ? "جاري التثبيت… أكمل خطوات التثبيت إذا طلعتلك" : "جاري التثبيت…");
+  if (task.phase === "uninstalling") return T("جاري الحذف…");
   if (task.phase === "failed") return task.message || "";
   return "";
 }
 function barHTML(task) {
   if (!task || task.phase === "failed") return "";
-  const ind = task.phase === "installing";
+  const ind = task.phase === "installing" || task.phase === "uninstalling";
   return `<div class="bar ${ind ? "ind" : ""}"><i style="width:${ind ? "" : (task.progress || 0) + "%"}"></i></div>`;
 }
 
@@ -116,7 +119,7 @@ function render() {
     return `<article class="card" data-repo="${esc(a.repo)}">
       <div class="row1">${iconHTML(a)}
         <div class="nm"><b>${esc(a.name)}</b><p>${esc(a.description || a.about || "")}</p><div class="meta">${esc(meta)}</div></div>
-        <button class="${btnClass(r)}" data-act="${esc(a.repo)}" ${r.status === "self" || t?.phase === "installing" ? "disabled" : ""}>${label(r, t)}</button>
+        <button class="${btnClass(r)}" data-act="${esc(a.repo)}" ${r.status === "self" || t?.phase === "installing" || t?.phase === "uninstalling" ? "disabled" : ""}>${label(r, t)}</button>
       </div>${barHTML(t)}${t ? `<div class="status ${t.phase === "failed" ? "bad" : ""}">${esc(statusLine(t))}</div>` : ""}</article>`;
   }).join("");
   if (current) renderPage();
@@ -138,7 +141,7 @@ async function act(repo) {
   if (!r) return;
   const t = tasks[repo];
   if (t?.phase === "downloading") return api.cancel(repo);
-  if (t?.phase === "installing") return;
+  if (t?.phase === "installing" || t?.phase === "uninstalling") return;
   if (r.status === "install" || r.status === "update") return api.install(repo);
   if (r.status === "open") { const ok = await api.open(repo); if (!ok) toast(settings.lang === "en" ? "Couldn't open this program" : "ما گدرت أفتح البرنامج"); return; }
   if (r.status === "other") {
@@ -191,12 +194,12 @@ function renderPage() {
   btn.hidden = r.status === "other" && devFiles.length > 0;
   btn.textContent = r.status === "other" ? T("فتح في موقع IBRA PROGRAM") : label(r, t);
   btn.className = btnClass(r) + " big";
-  btn.disabled = r.status === "self" || t?.phase === "installing";
+  btn.disabled = r.status === "self" || t?.phase === "installing" || t?.phase === "uninstalling";
   btn.onclick = () => (r.status === "other" ? api.external(state.site) : act(a.repo));
-  $("#pUninstall").hidden = !(["open", "update"].includes(r.status) && !t);
+  $("#pUninstall").hidden = !(["open", "update"].includes(r.status) && (!t || t.phase === "failed"));
   $("#pUninstall").onclick = () => api.uninstall(a.repo);
   const bar = $("#pBar");
-  if (t && t.phase !== "failed") { bar.hidden = false; bar.classList.toggle("ind", t.phase === "installing"); bar.querySelector("i").style.width = t.phase === "installing" ? "" : (t.progress || 0) + "%"; }
+  if (t && t.phase !== "failed") { bar.hidden = false; const busy = t.phase === "installing" || t.phase === "uninstalling"; bar.classList.toggle("ind", busy); bar.querySelector("i").style.width = busy ? "" : (t.progress || 0) + "%"; }
   else bar.hidden = true;
   const st = $("#pStatus"); st.hidden = !t; st.textContent = statusLine(t); st.className = "status" + (t?.phase === "failed" ? " bad" : "");
 

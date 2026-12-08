@@ -152,14 +152,62 @@ function installerKind(buf) {
   return null;
 }
 
-/** Silent switches for a background update, when the engine is known. */
-function silentArgs(kind) {
-  if (kind === "nsis") return ["/S"];
-  if (kind === "inno") return ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-"];
+/** Silent switches so an install/update runs with no installer windows, when the engine is known. */
+function silentArgs(kind, existingLocation) {
+  if (kind === "nsis") {
+    // keep a machine-wide install machine-wide (electron-builder installers understand /allusers)
+    const machine = /^[a-z]:\\program files/i.test(String(existingLocation || ""));
+    return machine ? ["/S", "/allusers"] : ["/S"];
+  }
+  if (kind === "inno") return ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/CLOSEAPPLICATIONS"];
   return null;
+}
+
+/** Splits a Windows command line: '"C:\\a b\\x.exe" /S' → {file, args}. */
+function splitCommand(cmd) {
+  const s = String(cmd || "").trim();
+  if (!s) return null;
+  let file, rest;
+  if (s.startsWith('"')) {
+    const end = s.indexOf('"', 1);
+    if (end < 0) return null;
+    file = s.slice(1, end);
+    rest = s.slice(end + 1);
+  } else {
+    const m = s.match(/^(.+?\.exe)(\s|$)/i);
+    file = m ? m[1] : s.split(/\s+/)[0];
+    rest = s.slice(file.length);
+  }
+  const args = [];
+  const re = /"([^"]*)"|(\S+)/g;
+  let m;
+  while ((m = re.exec(rest))) args.push(m[1] !== undefined ? m[1] : m[2]);
+  return { file, args };
+}
+
+/**
+ * How to remove an installed program quietly.
+ * kind = engine of the uninstaller exe ("nsis" / "inno" / null), sniffed by the caller.
+ */
+function uninstallPlan(entry, kind) {
+  const quiet = splitCommand(entry.quietUninstall);
+  if (quiet) return { ...quiet, quiet: true };
+  const u = splitCommand(entry.uninstall);
+  if (!u) return null;
+  const guid = (entry.uninstall.match(/\{[0-9A-F-]{36}\}/i) || [])[0];
+  if (/msiexec/i.test(u.file) && guid) return { file: "msiexec.exe", args: ["/x", guid, "/passive", "/norestart"], quiet: true };
+  const has = (x) => u.args.some((a) => a.toLowerCase() === x.toLowerCase());
+  const looksInno = kind === "inno" || /unins\d{3}\.exe$/i.test(u.file);
+  if (looksInno) {
+    return { file: u.file, args: u.args.concat(["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"].filter((x) => !has(x))), quiet: true };
+  }
+  if (kind === "nsis" || /uninstall[^\\]*\.exe$/i.test(u.file)) {
+    return { file: u.file, args: has("/S") ? u.args : u.args.concat(["/S"]), quiet: true };
+  }
+  return { file: u.file, args: u.args, quiet: false };
 }
 
 module.exports = {
   CATALOG_URL, CONTROL_URL, SOURCE_OWNER, SITE,
-  parseVersion, compareVersions, norm, coreName, matchInstalled, pickFile, statusOf, applyControl, winType, mapUninstallEntries, installerKind, silentArgs,
+  parseVersion, compareVersions, norm, coreName, matchInstalled, pickFile, statusOf, applyControl, winType, mapUninstallEntries, installerKind, silentArgs, splitCommand, uninstallPlan,
 };
