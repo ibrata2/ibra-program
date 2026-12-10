@@ -101,6 +101,7 @@ function readInstalled() {
 }
 
 let learned = {};          // repo → the name Windows lists it under (learned when we install it)
+let learnedExe = {};       // repo → the .exe that opened it last time
 let instMap = new Map();   // repo → installed entry
 let instMapKey = null;
 
@@ -383,21 +384,81 @@ async function downloadDeviceFile(repo, url) {
   } finally { delete jobs[key]; }
 }
 
+/** Shortcut files (.lnk) on the Desktop and in the Start Menu, a couple of folders deep. */
+function shortcutFiles() {
+  const roots = [
+    app.getPath("desktop"),
+    process.env.PUBLIC && path.join(process.env.PUBLIC, "Desktop"),
+    path.join(app.getPath("appData"), "Microsoft", "Windows", "Start Menu", "Programs"),
+    process.env.ProgramData && path.join(process.env.ProgramData, "Microsoft", "Windows", "Start Menu", "Programs"),
+  ].filter(Boolean);
+  const out = [];
+  const walk = (dir, depth) => {
+    let list = [];
+    try { list = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const e of list) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory() && depth < 2) walk(p, depth + 1);
+      else if (/\.lnk$/i.test(e.name)) out.push(p);
+    }
+  };
+  roots.forEach((r) => walk(r, 0));
+  return out;
+}
+
+/** Picks the program's own .exe in a folder (the one named like it, else the biggest). */
+function mainExeIn(dir, keys) {
+  let exes = [];
+  try { exes = findExes(dir); } catch { return null; }
+  if (!exes.length) return null;
+  const score = (f) => {
+    const n = core.coreName(path.basename(f, ".exe"));
+    let s = 0;
+    for (const k of keys) { if (n === k) s = Math.max(s, 3); else if (n.startsWith(k) || k.startsWith(n)) s = Math.max(s, 2); }
+    if (path.dirname(f) === dir) s += 1;           // top-level exe beats helpers in sub-folders
+    return s;
+  };
+  exes.sort((x, y) => score(y) - score(x) || fs.statSync(y).size - fs.statSync(x).size);
+  return exes[0];
+}
+
 async function openApp(repo) {
   const a = catalog && catalog.all.find((x) => x.repo === repo);
   if (!a) return false;
   const inst = installedFor(a);
   if (!inst) return false;
+  const keys = core.appKeys(a, learned[a.repo]).map((x) => x.k).concat(core.coreName(inst.name).length >= 3 ? [core.coreName(inst.name)] : []);
   const tries = [];
-  if (inst.exe) tries.push(inst.exe);
-  if (inst.icon && /\.exe$/i.test(inst.icon)) tries.push(inst.icon);
-  if (inst.location && fs.existsSync(inst.location)) {
-    try { tries.push(...findExes(inst.location)); } catch {}
+  const add = (f) => { if (f && !tries.includes(f)) tries.push(f); };
+
+  // 1) what worked last time, then what Windows recorded for it
+  if (learnedExe[a.repo]) add(learnedExe[a.repo]);
+  if (inst.exe) add(inst.exe);
+  if (inst.icon && /\.exe$/i.test(inst.icon) && !/uninst/i.test(path.basename(inst.icon))) add(inst.icon);
+  // 2) its install folder, or the folder its uninstaller lives in, or the folder of its icon
+  const dirs = [inst.location];
+  const un = core.splitCommand(inst.quietUninstall || inst.uninstall);
+  if (un && /\.exe$/i.test(un.file) && !/msiexec/i.test(un.file)) dirs.push(path.dirname(un.file));
+  if (inst.icon) dirs.push(path.dirname(inst.icon));
+  for (const d of dirs) if (d && fs.existsSync(d)) add(mainExeIn(d, keys));
+  // 3) the Desktop / Start Menu shortcut — the same thing the person double-clicks
+  for (const lnk of shortcutFiles()) {
+    const n = core.coreName(path.basename(lnk, ".lnk"));
+    if (n && keys.some((k) => n === k || (Math.min(n.length, k.length) >= 4 && (n.startsWith(k) || k.startsWith(n))))) {
+      if (!/uninst/i.test(lnk)) add(lnk);
+    }
   }
+
   for (const t of tries) {
-    if (fs.existsSync(t)) { const err = await shell.openPath(t); if (!err) return true; }
+    if (!fs.existsSync(t)) continue;
+    const err = await shell.openPath(t);
+    if (!err) {
+      if (/\.exe$/i.test(t)) { learnedExe[a.repo] = t; saveJSON("learned-exe.json", learnedExe); }
+      return true;
+    }
   }
-  if (inst.location) { await shell.openPath(inst.location); return true; }
+  const remembered = learnedExe[a.repo];
+  if (remembered && fs.existsSync(remembered) && !(await shell.openPath(remembered))) return true;
   return false;
 }
 
@@ -621,6 +682,7 @@ app.whenReady().then(async () => {
   settings = { ...DEFAULT_SETTINGS, ...loadJSON("settings.json", {}) };
   portable = loadJSON("portable.json", {});
   learned = loadJSON("learned.json", {});
+  learnedExe = loadJSON("learned-exe.json", {});
   createWindow();
   createTray();
   applyStartup();
