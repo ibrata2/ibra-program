@@ -2,7 +2,7 @@
  "schema": 1,
  "owner": "ibrata2",
  "site": "https://ibraprogram.netlify.app/",
- "generatedAt": "2026-12-10T08:31:09+00:00",
+ "generatedAt": "2026-12-10T11:20:03+00:00",
  "apps": [
   {
    "repo": "ibra-program",
@@ -12,7 +12,7 @@
    "about": "متجر برامج IBRA PROGRAM للويندوز — يجمع كل برامجي بمكان واحد: الاسم، الأيقونة، صور البرنامج، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة. والبرنامج يحدّث نفسه.\n\n• كل ساعة يفحص مستودعاتي؛ أي إصدار فيه ملف ويندوز (‎.exe / .msi / .zip) يظهر لحاله، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الويندوز»).\n• تخصيص اختياري لأي برنامج بملف ibra-windows.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden, regName).",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-10T08:29:10Z",
+   "pushedAt": "2026-12-10T08:31:11Z",
    "version": "v1.0.8",
    "releaseName": "IBRA PROGRAM v1.0.8",
    "releaseNotes": "IBRA PROGRAM v1.0.8\nمتجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.\nحمّل IBRA-PROGRAM-Setup-1.0.8.exe وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
@@ -50,6 +50,165 @@
    "_exeIcon": null,
    "_relIcon": null,
    "_fileId": 859407294,
+   "regName": ""
+  },
+  {
+   "repo": "ibra-fonts",
+   "kind": "windows",
+   "name": "IBRA FONTS",
+   "description": "IBRA FONT DOCTOR — طبيب الخطوط",
+   "about": "IBRA FONT DOCTOR — طبيب الخطوط\n\nبرنامج متخصص بالخطوط لـ Windows، بواجهة عربية (من اليمين لليسار) وإنجليزية كاملة.",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-10T09:25:26Z",
+   "version": "v1.0.5",
+   "releaseName": "IBRA FONT DOCTOR 1.0.5",
+   "releaseNotes": "IBRA FONT DOCTOR 1.0.5\nطبيب الخطوط لـ Windows — برمجة وتطوير ابراهيم الخزرجي\n\n• فحص كل الخطوط: التالفة، المكررة، دعم العربية والإنجليزية، مشاكل Photoshop\n• تحويل الخطوط العربية القديمة (FS_ و MCS و Al-Hadith) إلى Unicode لتشتغل في Photoshop الحديث\n• المكرر بالشكل: دمج أو حذف النسخ المكررة\n• نسخ الخطوط لحاسبة ثانية بملف واحد جاهز للتثبيت\n• خطوط عربية موثوقة من Google Fonts\n• السجل والنسخ الاحتياطية والتراجع عن أي إصلاح\n\nالتثبيت: حمّل IBRA-Font-Doctor-Setup.exe وشغّله. إذا ظهر تحذير Windows: More info ← Run anyway.\nأو استخدم النسخة المحمولة IBRA-Font-Doctor-Portable-x64.zip (فك الضغط وشغّل IbraFontDoctor.exe).",
+   "releasedAt": "2026-12-10T09:25:26Z",
+   "platforms": [
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-program/catalog/icons/ibra-fonts.png?v=859610965",
+   "screenshots": [
+    "https://raw.githubusercontent.com/ibrata2/ibra-fonts/main/assets/ibrafont-256.png"
+   ],
+   "self": false,
+   "deviceFiles": [],
+   "_meta": {
+    "v": 1,
+    "treeIcon": null,
+    "shots": [
+     "https://raw.githubusercontent.com/ibrata2/ibra-fonts/main/assets/ibrafont-256.png"
+    ],
+    "about": "IBRA FONT DOCTOR — طبيب الخطوط\n\nبرنامج متخصص بالخطوط لـ Windows، بواجهة عربية (من اليمين لليسار) وإنجليزية كاملة.",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-fonts/main/"
+   },
+   "files": [
+    {
+     "name": "IBRA-Font-Doctor-Setup.exe",
+     "url": "https://github.com/ibrata2/ibra-fonts/releases/download/v1.0.5/IBRA-Font-Doctor-Setup.exe",
+     "size": 48572204,
+     "type": "installer",
+     "id": 859610965
+    },
+    {
+     "name": "IBRA-Font-Doctor-Portable-x64.zip",
+     "url": "https://github.com/ibrata2/ibra-fonts/releases/download/v1.0.5/IBRA-Font-Doctor-Portable-x64.zip",
+     "size": 68723303,
+     "type": "zip",
+     "id": 859610956
+    }
+   ],
+   "size": 48572204,
+   "versionName": "1.0.5",
+   "_exeIcon": "icons/ibra-fonts.png",
+   "_relIcon": null,
+   "_fileId": 859610965,
+   "regName": ""
+  },
+  {
+   "repo": "ibra-clean-up",
+   "kind": "windows",
+   "name": "IBRA CLEAN UP",
+   "description": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن،…",
+   "about": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن، ويخليك تحذف بالتحديد بعد ما تشوف الملفات.\n\nالمميزات\n• محلل المساحة: فحص سريع لأي مجلد أو قرص (افتراضياً C:\\Users) مع خريطة مرئية للأحجام، تنقل بين المجلدات، ملفات كل مجلد، وتفاصيل كاملة (الحجم، عدد الملفات، آخر تعديل).\n• شرح لكل مجلد: قاعدة معرفة تقول شنو هذا المجلد (AppData، كاش كروم، مشاريع كاب كات، نسخ الآيفون...) وتصنيفه: آمن / راجعه / لا تحذفه / نظام.\n• المؤقتة والكاش: Temp، كاش المتصفحات، كرت الشاشة، تقارير الأعطال، تحديثات ويندوز، سلة المحذوفات، تيليكرام، ديسكورد، npm/pip/Gradle...\n• تحميلات تلقائية بدون علمك: نموذج الذكاء حق كروم (Gemini Nano) مع زر منع التحميل التلقائي، نماذج Edge، نسخ الآيفون الاحتياطية (iTunes / Apple Devices)، تحديثات IPSW، ملفات 3uTools، كاش أوفيس.\n• المونتاج والتصميم: كاش ومسودات CapCut (كل مشروع لوحده بحجمه وتاريخه)، كاش Adobe (بريمير، أفتر، فوتوشوب، Camera Raw) والحفظ التلقائي والمعاينات.\n• الملفات الكبيرة: أكبر 1500 ملف مع فلترة حسب النوع والحجم والعمر والبحث.\n• اقتراحات ذكية: node_modules والبيئات البرمجية القديمة، ملفات ISO والمثبتات الضخمة، أكبر مجلدات AppData.\n• حذف آمن: تأكيد يعرض كل العناصر، اختيار سلة المحذوفات أو حذف نهائي، حماية مجلدات النظام، تخطي الاختصارات والـ Junction، وسجل لكل عملية حذف.\n• مخلفات التثبيت (Windows Installer Cleaner): يفحص C:\\Windows\\Installer بمحرك مستقل — Windows Installer API (ProductsEx / PatchesEx عبر كائن COM الرسمي، بكل السياقات والحسابات، 32 و64 بت) + تحقق ثاني من سجل الويندوز. لا يستخدم Win32_Product. التصنيف: مستخدمة / يتيمة محتملة / مستثناة / غير معروفة. أي فحص ناقص",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-10T09:20:54Z",
+   "version": "v2.1.1",
+   "releaseName": "IBRA CLEAN UP 2.1.1",
+   "releaseNotes": "IBRA CLEAN UP 2.1.1 — آخر إصدار\n\nإصلاح\n• أيقونات البرامج تطلع صح، وأسماء البرامج الإنكليزية ما تنقلب بالعربي.\n\nالجديد: قسم البرامج\n• حذف البرامج من جذورها: قائمة كل البرامج المثبتة وتطبيقات المتجر بأيقوناتها وحجمها، مع بحث وترتيب.\n1. يشغّل أداة الإزالة الرسمية للبرنامج.\n2. يفحص البقايا: المجلدات، الاختصارات، مفاتيح الرجستري، الخدمات، المهام المجدولة، التشغيل التلقائي.\n3. يقسمها «مؤكد» (محدد تلقائياً) و«محتمل» (إنت تختار)، وأي شي يخص برنامج ثاني يطلع «محمي» وما ينلمس.\n4. ياخذ نسخة احتياطية من الرجستري والخدمات والمهام قبل الحذف — ترجعها من مركز الاستعادة.\n• إزالة إجبارية للبرامج الخربانة اللي أداة إزالتها ما تشتغل.\n• بدء التشغيل: كل برنامج يشتغل ويا ويندوز، مع زر إيقاف/تشغيل بنفس طريقة مدير المهام (ما ينحذف شي). الطابعة تتعلّم «خليه شغّال»، وأساسيات ويندوز مقفلة.\n\nالتثبيت\n1. حمّل IBRA-CLEAN-UP-Setup-2.1.1.exe وشغّله (فوق النسخة القديمة عادي).\n2. إذا طلع تحذير SmartScreen اضغط \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".\n3. البرنامج يطلب صلاحيات المسؤول عند الفتح — وافق عليها.\n\nالملف: IBRA-CLEAN-UP-Setup-2.1.1.exe — 81 MB — ويندوز 10/11 (64-bit)\n\nSHA-256: 138621a33b4defb6cc8f244565267b91a6d7d959082a580cc562ab179c56c978\n\nبرمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/",
+   "releasedAt": "2026-12-10T09:20:54Z",
+   "platforms": [
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/build/icon.png",
+   "screenshots": [],
+   "self": false,
+   "deviceFiles": [],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/build/icon.png",
+    "shots": [],
+    "about": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن، ويخليك تحذف بالتحديد بعد ما تشوف الملفات.\n\nالمميزات\n• محلل المساحة: فحص سريع لأي مجلد أو قرص (افتراضياً C:\\Users) مع خريطة مرئية للأحجام، تنقل بين المجلدات، ملفات كل مجلد، وتفاصيل كاملة (الحجم، عدد الملفات، آخر تعديل).\n• شرح لكل مجلد: قاعدة معرفة تقول شنو هذا المجلد (AppData، كاش كروم، مشاريع كاب كات، نسخ الآيفون...) وتصنيفه: آمن / راجعه / لا تحذفه / نظام.\n• المؤقتة والكاش: Temp، كاش المتصفحات، كرت الشاشة، تقارير الأعطال، تحديثات ويندوز، سلة المحذوفات، تيليكرام، ديسكورد، npm/pip/Gradle...\n• تحميلات تلقائية بدون علمك: نموذج الذكاء حق كروم (Gemini Nano) مع زر منع التحميل التلقائي، نماذج Edge، نسخ الآيفون الاحتياطية (iTunes / Apple Devices)، تحديثات IPSW، ملفات 3uTools، كاش أوفيس.\n• المونتاج والتصميم: كاش ومسودات CapCut (كل مشروع لوحده بحجمه وتاريخه)، كاش Adobe (بريمير، أفتر، فوتوشوب، Camera Raw) والحفظ التلقائي والمعاينات.\n• الملفات الكبيرة: أكبر 1500 ملف مع فلترة حسب النوع والحجم والعمر والبحث.\n• اقتراحات ذكية: node_modules والبيئات البرمجية القديمة، ملفات ISO والمثبتات الضخمة، أكبر مجلدات AppData.\n• حذف آمن: تأكيد يعرض كل العناصر، اختيار سلة المحذوفات أو حذف نهائي، حماية مجلدات النظام، تخطي الاختصارات والـ Junction، وسجل لكل عملية حذف.\n• مخلفات التثبيت (Windows Installer Cleaner): يفحص C:\\Windows\\Installer بمحرك مستقل — Windows Installer API (ProductsEx / PatchesEx عبر كائن COM الرسمي، بكل السياقات والحسابات، 32 و64 بت) + تحقق ثاني من سجل الويندوز. لا يستخدم Win32_Product. التصنيف: مستخدمة / يتيمة محتملة / مستثناة / غير معروفة. أي فحص ناقص",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/"
+   },
+   "files": [
+    {
+     "name": "IBRA-CLEAN-UP-Setup-2.1.1.exe",
+     "url": "https://github.com/ibrata2/ibra-clean-up/releases/download/v2.1.1/IBRA-CLEAN-UP-Setup-2.1.1.exe",
+     "size": 84434091,
+     "type": "installer",
+     "id": 859593141
+    }
+   ],
+   "size": 84434091,
+   "versionName": "2.1.1",
+   "_exeIcon": null,
+   "_relIcon": null,
+   "_fileId": 859593141,
+   "regName": ""
+  },
+  {
+   "repo": "ibra-player",
+   "kind": "windows",
+   "name": "IBRA PLAYER",
+   "description": "برمجة و تطوير ابراهيم الخزرجي — Telegram",
+   "about": "برمجة و تطوير ابراهيم الخزرجي — Telegram\n\nA bilingual (Arabic / English) media player for Windows 10/11 (64-bit) with a customizable glass interface, plus an Android prototype.\n\nWindows desktop player (apps/windows)",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-10T08:46:16Z",
+   "version": "v1.0.11",
+   "releaseName": "IBRA PLAYER 1.0.11",
+   "releaseNotes": "IBRA PLAYER 1.0.11\nبرمجة و تطوير ابراهيم الخزرجي — https://t.me/ibraprogram\n\nويندوز / Windows 10-11 (64-bit)\n• IBRA PLAYER Setup 1.0.11.exe — التنصيب (لا يحتاج صلاحيات المسؤول)\n• IBRA PLAYER Portable 1.0.11.zip — نسخة محمولة\n\nأندرويد — شاشة السيارة / الموبايل / التابلت\n• IBRA PLAYER Android 1.0.11.apk — Android 6.0+، كل القياسات (1024×600، 1280×720، 1920×720، عمودي)، لمس + أزرار الدركسون\n\nEvery Windows build is played through an automated real-media test (H.264, HEVC, AV1, VP9, MPEG, WMV, 4K HDR, MP3, FLAC, DTS, TrueHD, Arabic subtitles…) and a normal start-up check before it is published.",
+   "releasedAt": "2026-12-10T08:46:17Z",
+   "platforms": [
+    "android",
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-player/main/apps/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+   "screenshots": [],
+   "self": false,
+   "deviceFiles": [
+    {
+     "name": "IBRA.PLAYER.Android.1.0.11.apk",
+     "url": "https://github.com/ibrata2/ibra-player/releases/download/v1.0.11/IBRA.PLAYER.Android.1.0.11.apk",
+     "size": 8357718,
+     "platform": "android",
+     "version": "v1.0.11"
+    }
+   ],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-player/main/apps/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "shots": [],
+    "about": "برمجة و تطوير ابراهيم الخزرجي — Telegram\n\nA bilingual (Arabic / English) media player for Windows 10/11 (64-bit) with a customizable glass interface, plus an Android prototype.\n\nWindows desktop player (apps/windows)",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-player/main/"
+   },
+   "files": [
+    {
+     "name": "IBRA.PLAYER.Setup.1.0.11.exe",
+     "url": "https://github.com/ibrata2/ibra-player/releases/download/v1.0.11/IBRA.PLAYER.Setup.1.0.11.exe",
+     "size": 73235303,
+     "type": "installer",
+     "id": 859468303
+    },
+    {
+     "name": "IBRA.PLAYER.Portable.1.0.11.zip",
+     "url": "https://github.com/ibrata2/ibra-player/releases/download/v1.0.11/IBRA.PLAYER.Portable.1.0.11.zip",
+     "size": 105009435,
+     "type": "zip",
+     "id": 859468301
+    }
+   ],
+   "size": 73235303,
+   "versionName": "1.0.11",
+   "_exeIcon": null,
+   "_relIcon": null,
+   "_fileId": 859468303,
    "regName": ""
   },
   {
@@ -417,50 +576,6 @@
    "_exeIcon": null,
    "_relIcon": null,
    "_fileId": 852025287,
-   "regName": ""
-  },
-  {
-   "repo": "ibra-clean-up",
-   "kind": "windows",
-   "name": "IBRA CLEAN UP",
-   "description": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن،…",
-   "about": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن، ويخليك تحذف بالتحديد بعد ما تشوف الملفات.\n\nالمميزات\n• محلل المساحة: فحص سريع لأي مجلد أو قرص (افتراضياً C:\\Users) مع خريطة مرئية للأحجام، تنقل بين المجلدات، ملفات كل مجلد، وتفاصيل كاملة (الحجم، عدد الملفات، آخر تعديل).\n• شرح لكل مجلد: قاعدة معرفة تقول شنو هذا المجلد (AppData، كاش كروم، مشاريع كاب كات، نسخ الآيفون...) وتصنيفه: آمن / راجعه / لا تحذفه / نظام.\n• المؤقتة والكاش: Temp، كاش المتصفحات، كرت الشاشة، تقارير الأعطال، تحديثات ويندوز، سلة المحذوفات، تيليكرام، ديسكورد، npm/pip/Gradle...\n• تحميلات تلقائية بدون علمك: نموذج الذكاء حق كروم (Gemini Nano) مع زر منع التحميل التلقائي، نماذج Edge، نسخ الآيفون الاحتياطية (iTunes / Apple Devices)، تحديثات IPSW، ملفات 3uTools، كاش أوفيس.\n• المونتاج والتصميم: كاش ومسودات CapCut (كل مشروع لوحده بحجمه وتاريخه)، كاش Adobe (بريمير، أفتر، فوتوشوب، Camera Raw) والحفظ التلقائي والمعاينات.\n• الملفات الكبيرة: أكبر 1500 ملف مع فلترة حسب النوع والحجم والعمر والبحث.\n• اقتراحات ذكية: node_modules والبيئات البرمجية القديمة، ملفات ISO والمثبتات الضخمة، أكبر مجلدات AppData.\n• حذف آمن: تأكيد يعرض كل العناصر، اختيار سلة المحذوفات أو حذف نهائي، حماية مجلدات النظام، تخطي الاختصارات والـ Junction، وسجل لكل عملية حذف.\n• مخلفات التثبيت (Windows Installer Cleaner): يفحص C:\\Windows\\Installer بمحرك مستقل — Windows Installer API (ProductsEx / PatchesEx عبر كائن COM الرسمي، بكل السياقات والحسابات، 32 و64 بت) + تحقق ثاني من سجل الويندوز. لا يستخدم Win32_Product. التصنيف: مستخدمة / يتيمة محتملة / مستثناة / غير معروفة. أي فحص ناقص",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-12-08T13:42:09Z",
-   "version": "v2.0.3",
-   "releaseName": "IBRA CLEAN UP 2.0.3",
-   "releaseNotes": "IBRA CLEAN UP 2.0.3 — آخر إصدار\n\nإصلاح\n• رسالة «Error opening file for writing» بالتنصيب فوق نسخة شغّالة: ملف التثبيت صار يسكّر البرنامج بنفسه حتى لو جان شغّال كمسؤول (يطلب موافقة ويندوز مرة وحدة).\n• نفس إصلاحات 2.0.2: مخلفات التثبيت، تقرير WinSxS، ملف السبات، حماية Windows.old، تأكيد تفريغ السلة.\n\nالتثبيت\n1. حمّل IBRA-CLEAN-UP-Setup-2.0.3.exe وشغّله.\n2. إذا طلع تحذير SmartScreen اضغط \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".\n3. البرنامج يطلب صلاحيات المسؤول عند الفتح — وافق عليها.\n\nالملف: IBRA-CLEAN-UP-Setup-2.0.3.exe — 81 MB — ويندوز 10/11 (64-bit)\n\nSHA-256: a41f20f406e6d53d6ae903c7008105e7afdb41c51d585872872f1ce1a6ceda44\n\nبرمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/",
-   "releasedAt": "2026-12-08T13:42:10Z",
-   "platforms": [
-    "windows"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/build/icon.png",
-   "screenshots": [],
-   "self": false,
-   "deviceFiles": [],
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/build/icon.png",
-    "shots": [],
-    "about": "محلل المساحة ومنظف الملفات المؤقتة والكاش لويندوز — يكشف شنو ماكل مساحة القرص C وخصوصاً مجلد C:\\Users، يشرح كل مجلد شنو هو وهل حذفه آمن، ويخليك تحذف بالتحديد بعد ما تشوف الملفات.\n\nالمميزات\n• محلل المساحة: فحص سريع لأي مجلد أو قرص (افتراضياً C:\\Users) مع خريطة مرئية للأحجام، تنقل بين المجلدات، ملفات كل مجلد، وتفاصيل كاملة (الحجم، عدد الملفات، آخر تعديل).\n• شرح لكل مجلد: قاعدة معرفة تقول شنو هذا المجلد (AppData، كاش كروم، مشاريع كاب كات، نسخ الآيفون...) وتصنيفه: آمن / راجعه / لا تحذفه / نظام.\n• المؤقتة والكاش: Temp، كاش المتصفحات، كرت الشاشة، تقارير الأعطال، تحديثات ويندوز، سلة المحذوفات، تيليكرام، ديسكورد، npm/pip/Gradle...\n• تحميلات تلقائية بدون علمك: نموذج الذكاء حق كروم (Gemini Nano) مع زر منع التحميل التلقائي، نماذج Edge، نسخ الآيفون الاحتياطية (iTunes / Apple Devices)، تحديثات IPSW، ملفات 3uTools، كاش أوفيس.\n• المونتاج والتصميم: كاش ومسودات CapCut (كل مشروع لوحده بحجمه وتاريخه)، كاش Adobe (بريمير، أفتر، فوتوشوب، Camera Raw) والحفظ التلقائي والمعاينات.\n• الملفات الكبيرة: أكبر 1500 ملف مع فلترة حسب النوع والحجم والعمر والبحث.\n• اقتراحات ذكية: node_modules والبيئات البرمجية القديمة، ملفات ISO والمثبتات الضخمة، أكبر مجلدات AppData.\n• حذف آمن: تأكيد يعرض كل العناصر، اختيار سلة المحذوفات أو حذف نهائي، حماية مجلدات النظام، تخطي الاختصارات والـ Junction، وسجل لكل عملية حذف.\n• مخلفات التثبيت (Windows Installer Cleaner): يفحص C:\\Windows\\Installer بمحرك مستقل — Windows Installer API (ProductsEx / PatchesEx عبر كائن COM الرسمي، بكل السياقات والحسابات، 32 و64 بت) + تحقق ثاني من سجل الويندوز. لا يستخدم Win32_Product. التصنيف: مستخدمة / يتيمة محتملة / مستثناة / غير معروفة. أي فحص ناقص",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-clean-up/main/"
-   },
-   "files": [
-    {
-     "name": "IBRA-CLEAN-UP-Setup-2.0.3.exe",
-     "url": "https://github.com/ibrata2/ibra-clean-up/releases/download/v2.0.3/IBRA-CLEAN-UP-Setup-2.0.3.exe",
-     "size": 84443246,
-     "type": "installer",
-     "id": 850636925
-    }
-   ],
-   "size": 84443246,
-   "versionName": "2.0.3",
-   "_exeIcon": null,
-   "_relIcon": null,
-   "_fileId": 850636925,
    "regName": ""
   },
   {
@@ -1570,66 +1685,6 @@
    "regName": ""
   },
   {
-   "repo": "ibra-player",
-   "kind": "windows",
-   "name": "IBRA PLAYER",
-   "description": "برمجة و تطوير ابراهيم الخزرجي — Telegram",
-   "about": "برمجة و تطوير ابراهيم الخزرجي — Telegram\n\nA bilingual (Arabic / English) media player for Windows 10/11 (64-bit) with a customizable glass interface, plus an Android prototype.\n\nWindows desktop player (apps/windows)",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-11-23T18:28:58Z",
-   "version": "v1.0.10",
-   "releaseName": "iBRA PLAYER 1.0.10",
-   "releaseNotes": "iBRA PLAYER 1.0.10\nبرمجة و تطوير ابراهيم الخزرجي — https://t.me/ibraprogram\n\nويندوز / Windows 10-11 (64-bit)\n• iBRA PLAYER Setup 1.0.10.exe — التنصيب (لا يحتاج صلاحيات المسؤول)\n• iBRA PLAYER Portable 1.0.10.zip — نسخة محمولة\n\nأندرويد — شاشة السيارة / الموبايل / التابلت\n• iBRA PLAYER Android 1.0.10.apk — Android 6.0+، كل القياسات (1024×600، 1280×720، 1920×720، عمودي)، لمس + أزرار الدركسون\n\nEvery Windows build is played through an automated real-media test (H.264, HEVC, AV1, VP9, MPEG, WMV, 4K HDR, MP3, FLAC, DTS, TrueHD, Arabic subtitles…) and a normal start-up check before it is published.",
-   "releasedAt": "2026-11-23T18:28:59Z",
-   "platforms": [
-    "android",
-    "windows"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-player/main/apps/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-   "screenshots": [],
-   "self": false,
-   "deviceFiles": [
-    {
-     "name": "iBRA.PLAYER.Android.1.0.10.apk",
-     "url": "https://github.com/ibrata2/ibra-player/releases/download/v1.0.10/iBRA.PLAYER.Android.1.0.10.apk",
-     "size": 8355546,
-     "platform": "android",
-     "version": "v1.0.10"
-    }
-   ],
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-player/main/apps/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-    "shots": [],
-    "about": "برمجة و تطوير ابراهيم الخزرجي — Telegram\n\nA bilingual (Arabic / English) media player for Windows 10/11 (64-bit) with a customizable glass interface, plus an Android prototype.\n\nWindows desktop player (apps/windows)",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-player/main/"
-   },
-   "files": [
-    {
-     "name": "iBRA.PLAYER.Setup.1.0.10.exe",
-     "url": "https://github.com/ibrata2/ibra-player/releases/download/v1.0.10/iBRA.PLAYER.Setup.1.0.10.exe",
-     "size": 73152837,
-     "type": "installer",
-     "id": 784074607
-    },
-    {
-     "name": "iBRA.PLAYER.Portable.1.0.10.zip",
-     "url": "https://github.com/ibrata2/ibra-player/releases/download/v1.0.10/iBRA.PLAYER.Portable.1.0.10.zip",
-     "size": 104926163,
-     "type": "zip",
-     "id": 784074608
-    }
-   ],
-   "size": 73152837,
-   "versionName": "1.0.10",
-   "_exeIcon": null,
-   "_relIcon": null,
-   "_fileId": 784074607,
-   "regName": ""
-  },
-  {
    "repo": "IBRACROM",
    "kind": "windows",
    "name": "IBRACROM",
@@ -2148,50 +2203,6 @@
    "_exeIcon": "icons/ibra-system-care.png",
    "_relIcon": null,
    "_fileId": 672404286,
-   "regName": ""
-  },
-  {
-   "repo": "ibra-fonts",
-   "kind": "windows",
-   "name": "IBRA FONTS",
-   "description": "طبيب ومحرر الخطوط العربية لـ Windows — من تصميم و تطوير و تعريب ابراهيم الخزرجي",
-   "about": "طبيب ومحرر الخطوط العربية لـ Windows — من تصميم و تطوير و تعريب ابراهيم الخزرجي",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-10-23T13:45:20Z",
-   "version": "v1.0.3",
-   "releaseName": "IBRA خطوط 1.0.3",
-   "releaseNotes": "IBRA خطوط 1.0.3\nطبيب ومحرر الخطوط العربية — من تصميم و تطوير و تعريب ابراهيم الخزرجي\n\nالتثبيت: حمّل IBRA-Fonts-Setup.exe وشغّله. إذا طلع تحذير Windows: More info ← Run anyway.\n\nصفحة البرنامج: https://ibrata2.github.io/ibra-fonts/",
-   "releasedAt": "2026-10-23T13:45:20Z",
-   "platforms": [
-    "windows"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-fonts/main/site/icon.png",
-   "screenshots": [],
-   "self": false,
-   "deviceFiles": [],
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-fonts/main/site/icon.png",
-    "shots": [],
-    "about": "طبيب ومحرر الخطوط العربية لـ Windows — من تصميم و تطوير و تعريب ابراهيم الخزرجي",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-fonts/main/"
-   },
-   "files": [
-    {
-     "name": "IBRA-Fonts-Setup.exe",
-     "url": "https://github.com/ibrata2/ibra-fonts/releases/download/v1.0.3/IBRA-Fonts-Setup.exe",
-     "size": 55145182,
-     "type": "installer",
-     "id": 669257975
-    }
-   ],
-   "size": 55145182,
-   "versionName": "1.0.3",
-   "_exeIcon": null,
-   "_relIcon": null,
-   "_fileId": 669257975,
    "regName": ""
   },
   {
