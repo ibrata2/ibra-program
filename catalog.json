@@ -2,7 +2,7 @@
  "schema": 1,
  "owner": "ibrata2",
  "site": "https://ibraprogram.netlify.app/",
- "generatedAt": "2026-12-25T06:13:58+00:00",
+ "generatedAt": "2026-12-25T13:59:29+00:00",
  "apps": [
   {
    "repo": "ibra-program",
@@ -12,7 +12,7 @@
    "about": "متجر برامج IBRA PROGRAM للويندوز — يجمع كل برامجي بمكان واحد: الاسم، الأيقونة، صور البرنامج، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة. والبرنامج يحدّث نفسه.\n\n• كل ساعة يفحص مستودعاتي؛ أي إصدار فيه ملف ويندوز (‎.exe / .msi / .zip) يظهر لحاله، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الويندوز»).\n• تخصيص اختياري لأي برنامج بملف ibra-windows.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden, regName).",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-24T23:31:11Z",
+   "pushedAt": "2026-12-25T06:13:59Z",
    "version": "v1.0.8",
    "releaseName": "IBRA PROGRAM v1.0.8",
    "releaseNotes": "IBRA PROGRAM v1.0.8\nمتجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.\nحمّل IBRA-PROGRAM-Setup-1.0.8.exe وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
@@ -50,6 +50,105 @@
    "_exeIcon": null,
    "_relIcon": null,
    "_fileId": 859407294,
+   "regName": ""
+  },
+  {
+   "repo": "ibra-launcher",
+   "kind": "windows",
+   "name": "IBRA LAUNCHER",
+   "description": "تطبيق Windows x64 مستقل مشتق من المشروع المفتوح Americas Launcher. يجمع المشغلات في واجهة عربية RTL وإنجليزية، ويحافظ على وظائف المصدر…",
+   "about": "تطبيق Windows x64 مستقل مشتق من المشروع المفتوح Americas Launcher. يجمع المشغلات في واجهة عربية RTL وإنجليزية، ويحافظ على وظائف المصدر ومجلدات الحفظ والإعدادات. الهوية والأيقونة والخلفيات الأصلية خاصة بإبرا. نسخة Setup للاستخدام على Windows 10/11، ومجلد تثبيت تختاره وأيقونة على سطح المكتب.\n\nالمميزات\n• بطاقات المشغلات الأصلية في Americas: Darner، VODKA وRDNA، Larpcity، Original CNF، Larp-AMD، Gimzzy، Larp More Better، Project Kovak، MiniXS، FoxHound، ReVIctory، VIctory Bogdy/SandBar، وثلاثة مشغلات مخصصة، وفق توافر المصادر الأصلية. المصدر في هذه النسخة مؤرشف من commit 72274daff89dab5fd72643f11042f8d9c1f81e4d؛ Runners تُنزّل أو تُبنى من مستودعات مطوريها الشرعية المنشورة كما يحدد كتالوج المصدر. لا يتم نسخ ملفات الألعاب أو مفاتيحها أو ملفات SDK الخاصة بأجهزة الكونسول.\n• صفحات Settings وLaunch وMods وSaves وFolders وRuntime وغيرها من المصدر. احتفظنا بكتالوج المودات الأصلي وأضفنا IBRA NIGHTLIFE حصرياً بقسم Mods.\n• مود IBRA NIGHTLIFE 0.1.0-alpha مدمج بحزمة تحقق SHA-256، مع زر التنصيب في مجلد mods الذي تختاره وزر رابط التحميل الرسمي. يحتاج ViceHook 0.31.0+ وViceMenu؛ لا يتم تركيب الـhook تلقائيًا. يحفظ بيانات المود عند إعادة التنصيب، ويحتفظ بنسخة قديمة قبل الاستبدال. المود تجريبي، لم يخضع للاختبار في اللعبة الحقيقية على كل المشغلات.\n• ملفات لانشر إبرا وإعداداته منفصلة عن لانشر Americas الأصلي. اختر مسار اللعبة ومجلدات التخزين من Settings. لا تحذف الكاش لمجرد الانتقال بين المشغلات. المشغلات التي تستعمل مجلدات ثابتة قد تبقى على AppData، كما في المصدر.\n• التحديث الذاتي يتحقق من هذا المستودع فقط، لا يستبدل إبرا باميريكانس ولا يستعمل مرآة تحديث غير تابعة له.",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2026-12-25T11:05:09Z",
+   "version": "v1.0.3",
+   "releaseName": "IBRA Launcher 1.0.3 — Windows",
+   "releaseNotes": "Windows x64 application built and verified by installer smoke test. Includes standalone VODKA IBRA verified portable download in Settings. Arabic/English, upstream runner catalog, built-in mods, IBRA NIGHTLIFE alpha, Arabic UI/subtitles author download catalog and local F4 Arabic dictionary importer. Every mod now has Arabic and English installation and destination guidance. Third-party packs are not bundled. External runners and gameplay require separate live testing with your legally owned game; no game files are included.",
+   "releasedAt": "2026-12-25T11:05:10Z",
+   "platforms": [
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/branding/logo.png",
+   "screenshots": [
+    "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/branding/logo.png"
+   ],
+   "self": false,
+   "deviceFiles": [],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/branding/logo.png",
+    "shots": [
+     "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/branding/logo.png"
+    ],
+    "about": "تطبيق Windows x64 مستقل مشتق من المشروع المفتوح Americas Launcher. يجمع المشغلات في واجهة عربية RTL وإنجليزية، ويحافظ على وظائف المصدر ومجلدات الحفظ والإعدادات. الهوية والأيقونة والخلفيات الأصلية خاصة بإبرا. نسخة Setup للاستخدام على Windows 10/11، ومجلد تثبيت تختاره وأيقونة على سطح المكتب.\n\nالمميزات\n• بطاقات المشغلات الأصلية في Americas: Darner، VODKA وRDNA، Larpcity، Original CNF، Larp-AMD، Gimzzy، Larp More Better، Project Kovak، MiniXS، FoxHound، ReVIctory، VIctory Bogdy/SandBar، وثلاثة مشغلات مخصصة، وفق توافر المصادر الأصلية. المصدر في هذه النسخة مؤرشف من commit 72274daff89dab5fd72643f11042f8d9c1f81e4d؛ Runners تُنزّل أو تُبنى من مستودعات مطوريها الشرعية المنشورة كما يحدد كتالوج المصدر. لا يتم نسخ ملفات الألعاب أو مفاتيحها أو ملفات SDK الخاصة بأجهزة الكونسول.\n• صفحات Settings وLaunch وMods وSaves وFolders وRuntime وغيرها من المصدر. احتفظنا بكتالوج المودات الأصلي وأضفنا IBRA NIGHTLIFE حصرياً بقسم Mods.\n• مود IBRA NIGHTLIFE 0.1.0-alpha مدمج بحزمة تحقق SHA-256، مع زر التنصيب في مجلد mods الذي تختاره وزر رابط التحميل الرسمي. يحتاج ViceHook 0.31.0+ وViceMenu؛ لا يتم تركيب الـhook تلقائيًا. يحفظ بيانات المود عند إعادة التنصيب، ويحتفظ بنسخة قديمة قبل الاستبدال. المود تجريبي، لم يخضع للاختبار في اللعبة الحقيقية على كل المشغلات.\n• ملفات لانشر إبرا وإعداداته منفصلة عن لانشر Americas الأصلي. اختر مسار اللعبة ومجلدات التخزين من Settings. لا تحذف الكاش لمجرد الانتقال بين المشغلات. المشغلات التي تستعمل مجلدات ثابتة قد تبقى على AppData، كما في المصدر.\n• التحديث الذاتي يتحقق من هذا المستودع فقط، لا يستبدل إبرا باميريكانس ولا يستعمل مرآة تحديث غير تابعة له.",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/"
+   },
+   "files": [
+    {
+     "name": "IBRA-Launcher-Setup-v1.0.3.exe",
+     "url": "https://github.com/ibrata2/ibra-launcher/releases/download/v1.0.3/IBRA-Launcher-Setup-v1.0.3.exe",
+     "size": 52159807,
+     "type": "installer",
+     "id": 940152623
+    },
+    {
+     "name": "IbraLauncher-v1.0.3-win-x64.zip",
+     "url": "https://github.com/ibrata2/ibra-launcher/releases/download/v1.0.3/IbraLauncher-v1.0.3-win-x64.zip",
+     "size": 73149969,
+     "type": "zip",
+     "id": 940152625
+    }
+   ],
+   "size": 52159807,
+   "versionName": "1.0.3",
+   "_exeIcon": null,
+   "_relIcon": null,
+   "_fileId": 940152623,
+   "regName": ""
+  },
+  {
+   "repo": "vodka-ibra",
+   "kind": "windows",
+   "name": "VODKA IBRA",
+   "description": "واجهة ويندوز أصلية ثنائية اللغة لإدارة وتشغيل التطبيقات والألعاب المثبتة بصورة مشروعة. مشروع مستقل تماماً، لا يتضمن كود أو ملفات أي لعبة…",
+   "about": "واجهة ويندوز أصلية ثنائية اللغة لإدارة وتشغيل التطبيقات والألعاب المثبتة بصورة مشروعة. مشروع مستقل تماماً، لا يتضمن كود أو ملفات أي لعبة أو محرك خارجي، ولا أدوات لتجاوز الحماية.\n\nDesign & development: Ibrahim Al-Khazraji — IBRA Program\n\nAn independently authored Windows application library. No affiliation with, or source code from, any third-party runner or game. The app only opens ordinary local Windows executable files explicitly selected by the user.",
+   "category": "ألعاب",
+   "homepage": "",
+   "pushedAt": "2026-12-25T10:59:51Z",
+   "version": "v1.0.0",
+   "releaseName": "VODKA IBRA 1.0.0",
+   "releaseNotes": "Independent bilingual Windows application library. No third-party game, runner, patches, or game files included.",
+   "releasedAt": "2026-12-25T10:59:52Z",
+   "platforms": [
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-program/catalog/icons/vodka-ibra.png?v=940131205",
+   "screenshots": [],
+   "self": false,
+   "deviceFiles": [],
+   "_meta": {
+    "v": 1,
+    "treeIcon": null,
+    "shots": [],
+    "about": "واجهة ويندوز أصلية ثنائية اللغة لإدارة وتشغيل التطبيقات والألعاب المثبتة بصورة مشروعة. مشروع مستقل تماماً، لا يتضمن كود أو ملفات أي لعبة أو محرك خارجي، ولا أدوات لتجاوز الحماية.\n\nDesign & development: Ibrahim Al-Khazraji — IBRA Program\n\nAn independently authored Windows application library. No affiliation with, or source code from, any third-party runner or game. The app only opens ordinary local Windows executable files explicitly selected by the user.",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/vodka-ibra/main/"
+   },
+   "files": [
+    {
+     "name": "VODKA-IBRA-v1.0.0-win-x64.exe",
+     "url": "https://github.com/ibrata2/vodka-ibra/releases/download/v1.0.0/VODKA-IBRA-v1.0.0-win-x64.exe",
+     "size": 162003980,
+     "type": "exe",
+     "id": 940131205
+    }
+   ],
+   "size": 162003980,
+   "versionName": "1.0.0",
+   "_exeIcon": "icons/vodka-ibra.png",
+   "_relIcon": null,
+   "_fileId": 940131205,
    "regName": ""
   },
   {
@@ -92,61 +191,6 @@
    "_exeIcon": null,
    "_relIcon": null,
    "_fileId": 933394732,
-   "regName": ""
-  },
-  {
-   "repo": "ibra-launcher",
-   "kind": "windows",
-   "name": "IBRA LAUNCHER",
-   "description": "تطبيق Windows x64 مستقل مشتق من المشروع المفتوح Americas Launcher. يجمع المشغلات في واجهة عربية RTL وإنجليزية، ويحافظ على وظائف المصدر…",
-   "about": "تطبيق Windows x64 مستقل مشتق من المشروع المفتوح Americas Launcher. يجمع المشغلات في واجهة عربية RTL وإنجليزية، ويحافظ على وظائف المصدر ومجلدات الحفظ والإعدادات. الهوية والأيقونة والخلفيات الأصلية خاصة بإبرا. نسخة Setup للاستخدام على Windows 10/11، ومجلد تثبيت تختاره وأيقونة على سطح المكتب.\n\nالمميزات\n• بطاقات المشغلات الأصلية في Americas: Darner، VODKA وRDNA، Larpcity، Original CNF، Larp-AMD، Gimzzy، Larp More Better، Project Kovak، MiniXS، FoxHound، ReVIctory، VIctory Bogdy/SandBar، وثلاثة مشغلات مخصصة، وفق توافر المصادر الأصلية. المصدر في هذه النسخة مؤرشف من commit 72274daff89dab5fd72643f11042f8d9c1f81e4d؛ Runners تُنزّل أو تُبنى من مستودعات مطوريها الشرعية المنشورة كما يحدد كتالوج المصدر. لا يتم نسخ ملفات الألعاب أو مفاتيحها أو ملفات SDK الخاصة بأجهزة الكونسول.\n• صفحات Settings وLaunch وMods وSaves وFolders وRuntime وغيرها من المصدر. احتفظنا بكتالوج المودات الأصلي وأضفنا IBRA NIGHTLIFE حصرياً بقسم Mods.\n• مود IBRA NIGHTLIFE 0.1.0-alpha مدمج بحزمة تحقق SHA-256، مع زر التنصيب في مجلد mods الذي تختاره وزر رابط التحميل الرسمي. يحتاج ViceHook 0.31.0+ وViceMenu؛ لا يتم تركيب الـhook تلقائيًا. يحفظ بيانات المود عند إعادة التنصيب، ويحتفظ بنسخة قديمة قبل الاستبدال. المود تجريبي، لم يخضع للاختبار في اللعبة الحقيقية على كل المشغلات.\n• ملفات لانشر إبرا وإعداداته منفصلة عن لانشر Americas الأصلي. اختر مسار اللعبة ومجلدات التخزين من Settings. لا تحذف الكاش لمجرد الانتقال بين المشغلات. المشغلات التي تستعمل مجلدات ثابتة قد تبقى على AppData، كما في المصدر.\n• التحديث الذاتي يتحقق من هذا المستودع فقط، لا يستبدل إبرا باميريكانس ولا يستعمل مرآة تحديث غير تابعة له.",
-   "category": "",
-   "homepage": "",
-   "pushedAt": "2026-12-24T21:58:35Z",
-   "version": "v1.0.2",
-   "releaseName": "IBRA Launcher 1.0.2 — Windows",
-   "releaseNotes": "Windows x64 application built and verified by installer smoke test. Arabic/English, upstream runner catalog, built-in mods, IBRA NIGHTLIFE alpha, Arabic UI/subtitles author download catalog and local F4 Arabic dictionary importer. Every mod now has Arabic and English installation and destination guidance. Third-party packs are not bundled. External runners and gameplay require separate live testing with your legally owned game; no game files are included.",
-   "releasedAt": "2026-12-24T08:42:10Z",
-   "platforms": [
-    "windows"
-   ],
-   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/branding/logo.png",
-   "screenshots": [
-    "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/branding/logo.png"
-   ],
-   "self": false,
-   "deviceFiles": [],
-   "_meta": {
-    "v": 1,
-    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/branding/logo.png",
-    "shots": [
-     "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/branding/logo.png"
-    ],
-    "about": "تطبيق Windows x64 مستقل مشتق من المشروع المفتوح Americas Launcher. يجمع المشغلات في واجهة عربية RTL وإنجليزية، ويحافظ على وظائف المصدر ومجلدات الحفظ والإعدادات. الهوية والأيقونة والخلفيات الأصلية خاصة بإبرا. نسخة Setup للاستخدام على Windows 10/11، ومجلد تثبيت تختاره وأيقونة على سطح المكتب.\n\nالمميزات\n• بطاقات المشغلات الأصلية في Americas: Darner، VODKA وRDNA، Larpcity، Original CNF، Larp-AMD، Gimzzy، Larp More Better، Project Kovak، MiniXS، FoxHound، ReVIctory، VIctory Bogdy/SandBar، وثلاثة مشغلات مخصصة، وفق توافر المصادر الأصلية. المصدر في هذه النسخة مؤرشف من commit 72274daff89dab5fd72643f11042f8d9c1f81e4d؛ Runners تُنزّل أو تُبنى من مستودعات مطوريها الشرعية المنشورة كما يحدد كتالوج المصدر. لا يتم نسخ ملفات الألعاب أو مفاتيحها أو ملفات SDK الخاصة بأجهزة الكونسول.\n• صفحات Settings وLaunch وMods وSaves وFolders وRuntime وغيرها من المصدر. احتفظنا بكتالوج المودات الأصلي وأضفنا IBRA NIGHTLIFE حصرياً بقسم Mods.\n• مود IBRA NIGHTLIFE 0.1.0-alpha مدمج بحزمة تحقق SHA-256، مع زر التنصيب في مجلد mods الذي تختاره وزر رابط التحميل الرسمي. يحتاج ViceHook 0.31.0+ وViceMenu؛ لا يتم تركيب الـhook تلقائيًا. يحفظ بيانات المود عند إعادة التنصيب، ويحتفظ بنسخة قديمة قبل الاستبدال. المود تجريبي، لم يخضع للاختبار في اللعبة الحقيقية على كل المشغلات.\n• ملفات لانشر إبرا وإعداداته منفصلة عن لانشر Americas الأصلي. اختر مسار اللعبة ومجلدات التخزين من Settings. لا تحذف الكاش لمجرد الانتقال بين المشغلات. المشغلات التي تستعمل مجلدات ثابتة قد تبقى على AppData، كما في المصدر.\n• التحديث الذاتي يتحقق من هذا المستودع فقط، لا يستبدل إبرا باميريكانس ولا يستعمل مرآة تحديث غير تابعة له.",
-    "override": {},
-    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-launcher/main/"
-   },
-   "files": [
-    {
-     "name": "IBRA-Launcher-Setup-v1.0.2.exe",
-     "url": "https://github.com/ibrata2/ibra-launcher/releases/download/v1.0.2/IBRA-Launcher-Setup-v1.0.2.exe",
-     "size": 52154991,
-     "type": "installer",
-     "id": 933351099
-    },
-    {
-     "name": "IbraLauncher-v1.0.2-win-x64.zip",
-     "url": "https://github.com/ibrata2/ibra-launcher/releases/download/v1.0.2/IbraLauncher-v1.0.2-win-x64.zip",
-     "size": 73146652,
-     "type": "zip",
-     "id": 933351095
-    }
-   ],
-   "size": 52154991,
-   "versionName": "1.0.2",
-   "_exeIcon": null,
-   "_relIcon": null,
-   "_fileId": 933351099,
    "regName": ""
   },
   {
@@ -2086,7 +2130,7 @@
    "about": "تطبيق ويندوز يفتح المواقع والتطبيقات المحجوبة (مثل تليكرام).\n\nالمميزات\n• ثلاث طرق اتصال\n• WARP مجاني: سيرفر Cloudflare المجاني، يتسجل تلقائياً بدون حساب\n• كسر الحجب بدون سيرفر: تقطيع TLS + DNS مشفّر ضد الحجب المعتمد على اسم الموقع\n• وضعين: بروكسي النظام (بدون صلاحيات) أو كل الجهاز (TUN، يحتاج مسؤول) — يشمل تليكرام وكل البرامج\n• توجيه ذكي: المواقع العراقية تروح مباشرة والباقي عبر السيرفر\n• حظر الإعلانات، DNS مشفّر (Cloudflare / Google / Quad9 / AdGuard)\n• فحص سرعة حقيقي لكل السيرفرات، ترتيب، اختيار الأسرع، حذف المعطلة\n• عرض IP والدولة بعد الاتصال، سرعة التنزيل والرفع، مؤقت\n• أيقونة بجانب الساعة، تشغيل مع الويندوز، اتصال تلقائي\n• عربي / English، ثيمات: ذهبي، أحمر، فاتح، حسب النظام\n• تحديث تلقائي من داخل التطبيق\n• روابط MTProto (tg://proxy) تنفتح مباشرة داخل تليكرام",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-25T06:07:31Z",
+   "pushedAt": "2026-12-25T13:53:14Z",
    "version": "v1.0.9",
    "releaseName": "IBRA VPN 1.0.9",
    "releaseNotes": "",
@@ -2815,7 +2859,7 @@
    "about": "متجر تطبيقات IBRA PROGRAM للأندرويد — يجمع كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة.\n\nشلون يشتغل\n• كل ساعة يفحص كل تطبيقاتي. أي تطبيق تنزل له نسخة أندرويد جديدة يظهر بالمتجر لحاله، والبرامج اللي نسخها للحاسبة أو الآيفون تظهر بقسم «برامج الحاسبة والآيفون».\n• الاسم والأيقونة والإصدار تنقرى من ملف التطبيق نفسه، ومعاها الشرح وصور التطبيق.\n• من تنزل نسخة جديدة، التطبيق يعرض «تحديث» ويحدّث تلقائياً بالخلفية.\n\nتخصيص أي تطبيق (اختياري)\nضع ملف ibra-android.json بجذر مستودع التطبيق:",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-25T01:27:02Z",
+   "pushedAt": "2026-12-25T09:11:10Z",
    "version": "v1.0.6",
    "releaseName": "IBRA ANDROID v1.0.6",
    "releaseNotes": "IBRA ANDROID v1.0.6\nمتجر تطبيقات IBRA PROGRAM — كل التطبيقات بمكان واحد، تثبيت وتحديث تلقائي.\nنسخة واحدة (Universal) تشتغل على كل أجهزة الأندرويد: موبايل، تابلت، تلفزيون، شاشة سيارة.\nبرمجة وتطوير ابراهيم الخزرجي",
@@ -2990,7 +3034,7 @@
    "about": "متجر تطبيقات IBRA PROGRAM للآيفون — كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تحميل بضغطة وتوقيع بتطبيق التوقيع، وتنبيه من تنزل نسخة جديدة.\n\n• كل ساعة يفحص تطبيقاتي؛ أي نسخة آيفون جديدة تظهر لحالها، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الآيفون»).\n• مصدر لتطبيقات التوقيع (ESign، Feather، Scarlet، SideStore): https://raw.githubusercontent.com/ibrata2/ibra-iphone/catalog/source.json\n• تخصيص اختياري لأي تطبيق بملف ibra-iphone.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden).",
    "category": "",
    "homepage": "",
-   "pushedAt": "2026-12-25T03:04:15Z",
+   "pushedAt": "2026-12-25T10:27:35Z",
    "version": "v1.0.2",
    "releaseName": "IBRA IPHONE v1.0.2",
    "releaseNotes": "IBRA IPHONE v1.0.2\nمتجر تطبيقات IBRA PROGRAM للآيفون — كل التطبيقات بمكان واحد، تحميل وتوقيع بتطبيق التوقيع، وتنبيه بالتحديثات.\nوقّع الملف بتطبيق التوقيع مالتك وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
