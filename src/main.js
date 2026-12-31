@@ -518,15 +518,42 @@ async function uninstallApp(repo) {
 }
 
 /* ---------------- "البحث عن تحديثات للتطبيقات" ---------------- */
-async function latestRelease(repo) {
-  const text = await getText(`https://api.github.com/repos/${core.SOURCE_OWNER}/${repo}/releases?per_page=8`, 15000);
-  for (const r of JSON.parse(text)) {
-    if (r.draft || r.prerelease) continue;
-    const files = (r.assets || []).map((x) => ({ name: x.name, url: x.browser_download_url, size: x.size, type: core.winType(x.name) })).filter((x) => x.type);
-    if (!files.length) continue;
-    return { version: r.tag_name, versionName: String(r.tag_name || "").replace(/^[vV]/, ""), files, size: core.pickFile(files).size, releaseNotes: (r.body || "").slice(0, 3000), releasedAt: r.published_at };
+// Reads the newest release from the normal GitHub pages (not the API, which allows
+// only 60 questions an hour without an account and then answers every check with an error).
+async function fetchPage(url, timeout = 15000) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const r = await net.fetch(url, { signal: ctl.signal, headers: { "user-agent": "Mozilla/5.0 IBRA-PROGRAM/" + app.getVersion() } });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return { url: r.url, text: await r.text() };
+  } finally { clearTimeout(timer); }
+}
+
+/** null = nothing newer than the catalog (or no release). */
+async function latestRelease(repo, knownTag) {
+  const base = `https://github.com/${core.SOURCE_OWNER}/${repo}/releases`;
+  const page = await fetchPage(base + "/latest");
+  const m = page.url.match(/\/releases\/tag\/([^/?#]+)/);
+  if (!m) return null;
+  const tag = decodeURIComponent(m[1]);
+  if (knownTag && tag.replace(/^[vV]/, "") === String(knownTag).replace(/^[vV]/, "")) return null;
+  const assets = await fetchPage(`${base}/expanded_assets/${encodeURIComponent(tag)}`);
+  const seen = new Set();
+  const files = [];
+  const re = /href="(\/[^"]+\/releases\/download\/[^"]+)"/g;
+  let x;
+  while ((x = re.exec(assets.text))) {
+    const url = "https://github.com" + x[1].replace(/&amp;/g, "&");
+    if (seen.has(url)) continue;
+    seen.add(url);
+    const name = decodeURIComponent(url.split("/").pop());
+    const type = core.winType(name);
+    if (type) files.push({ name, url, size: 0, type });
   }
-  return null;
+  if (!files.length) return null;
+  const when = (page.text.match(/<relative-time[^>]*datetime="([^"]+)"/) || [])[1] || new Date().toISOString();
+  return { version: tag, versionName: tag.replace(/^[vV]/, ""), files, size: 0, releaseNotes: "", releasedAt: when };
 }
 
 async function checkLive() {
@@ -534,21 +561,22 @@ async function checkLive() {
   if (!catalog) return { updates: 0, failed: true };
   const targets = catalog.all.filter((a) => a.kind === "windows" && !a.self && installedFor(a));
   let failed = 0;
-  await Promise.all(targets.map(async (a) => {
-    try {
-      const l = await latestRelease(a.repo);
-      if (!l) return;
-      const inst = installedFor(a);
-      const newer = core.compareVersions(inst.version, l.versionName);
-      const known = (a.files || []).some((f) => l.files.some((g) => g.url === f.url));
-      if (newer === -1 && !known) live[a.repo] = l; else delete live[a.repo];
-    } catch { failed++; }
+  const queue = [...targets];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let a; (a = queue.shift());) {
+      try {
+        const l = await latestRelease(a.repo, a.version);
+        if (l && core.compareVersions(l.versionName, a.versionName || a.version) === 1) live[a.repo] = l;
+        else delete live[a.repo];
+      } catch { failed++; }
+    }
   }));
   if (autoUpdater && app.isPackaged) autoUpdater.checkForUpdates().catch(() => {});
   const r = rows();
   send("state", r);
   const updates = r.apps.filter((x) => x.status === "update").length;
-  return { updates, failed: failed > 0 && failed === targets.length };
+  // "no internet" only when nothing at all could be reached
+  return { updates, failed: offline && targets.length > 0 && failed === targets.length };
 }
 
 /* ---------------- background ---------------- */
