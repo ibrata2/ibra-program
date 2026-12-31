@@ -100,3 +100,16 @@ test("matching by product name, exe and folder", () => {
   assert.strictEqual(m.get("ibra-humanvsAI").name, "IBRA HUMAN");
   assert.strictEqual(m.get("ibra-drive"), undefined); // not "Google Drive"
 });
+
+test("updates when the program keeps an old number inside", () => {
+  const app = { kind: "windows", version: "v1.0.12", versionName: "1.0.12", releasedAt: "2026-12-20T10:00:00Z" };
+  // installed by the store at 1.0.10, Windows still shows 1.0.0
+  assert.strictEqual(c.statusOf(app, { version: "1.0.0" }, { tag: "1.0.10", display: "1.0.0" }), "update");
+  assert.strictEqual(c.statusOf(app, { version: "1.0.0" }, { tag: "1.0.12", display: "1.0.0" }), "open");
+  // no record: installed number is higher than the tag, but release is newer than the install date
+  assert.strictEqual(c.statusOf(app, { version: "2.0.0", installDate: "20261101" }), "update");
+  assert.strictEqual(c.statusOf(app, { version: "2.0.0", installDate: "20261221" }), "open");
+  // unknown installed number
+  assert.strictEqual(c.statusOf(app, { version: "", installDate: "20261101" }), "update");
+  assert.strictEqual(c.statusOf(app, { version: "1.0.11" }), "update");
+});

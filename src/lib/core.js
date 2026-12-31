@@ -114,12 +114,32 @@ function pickFile(files) {
   return [...files].sort((a, b) => (order[a.type] ?? 9) - (order[b.type] ?? 9))[0];
 }
 
-/** Status of one catalog app on this PC. */
-function statusOf(app, installedEntry) {
+/** "20251103" (registry InstallDate) → ms, or null. */
+function installDateMs(d) {
+  const m = String(d || "").match(/^(\d{4})(\d{2})(\d{2})$/);
+  return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+}
+
+/**
+ * Status of one catalog app on this PC.
+ * got = {tag, display} remembered when this store installed it: many programs keep
+ * an old number inside (e.g. always 1.0.0), so the release tag we installed counts.
+ * Without that, a release published well after the install date also means "update".
+ */
+function statusOf(app, installedEntry, got) {
   if (app.kind !== "windows") return "other";
   if (!installedEntry) return "install";
-  const c = compareVersions(installedEntry.version, app.versionName || app.version);
+  const latest = app.versionName || app.version;
+  if (installedEntry.portable) return compareVersions(installedEntry.version, latest) === -1 ? "update" : "open";
+  if (got && got.tag && (got.display || "") === (installedEntry.version || "")) {
+    return compareVersions(got.tag, latest) === -1 ? "update" : "open";
+  }
+  const c = compareVersions(installedEntry.version, latest);
   if (c === -1) return "update";
+  if (c === 0) return "open";
+  const inst = installDateMs(installedEntry.installDate);
+  const rel = app.releasedAt ? Date.parse(app.releasedAt) : NaN;
+  if (inst && rel && rel - inst > 36 * 3600 * 1000) return "update";
   return "open";
 }
 
@@ -188,6 +208,7 @@ function mapUninstallEntries(json) {
     out.push({
       name: String(e.DisplayName),
       version: e.DisplayVersion ? String(e.DisplayVersion) : "",
+      installDate: e.InstallDate ? String(e.InstallDate) : "",
       publisher: e.Publisher ? String(e.Publisher) : "",
       icon: e.DisplayIcon ? String(e.DisplayIcon).replace(/,\s*-?\d+$/, "").replace(/^"|"$/g, "") : "",
       location: e.InstallLocation ? String(e.InstallLocation).replace(/^"|"$/g, "") : "",

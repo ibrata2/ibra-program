@@ -91,7 +91,7 @@ function readInstalled() {
       "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;",
       "$k=@('HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*');",
       "Get-ItemProperty $k -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName } |",
-      "Select-Object DisplayName,DisplayVersion,Publisher,DisplayIcon,InstallLocation,UninstallString,QuietUninstallString,SystemComponent |",
+      "Select-Object DisplayName,DisplayVersion,InstallDate,Publisher,DisplayIcon,InstallLocation,UninstallString,QuietUninstallString,SystemComponent |",
       "ConvertTo-Json -Compress",
     ].join(" ");
     execFile("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", ps],
@@ -102,6 +102,7 @@ function readInstalled() {
 
 let learned = {};          // repo → the name Windows lists it under (learned when we install it)
 let learnedExe = {};       // repo → the .exe that opened it last time
+let gotVer = {};           // repo → {tag, display}: which release we installed, and what Windows showed right after
 let instMap = new Map();   // repo → installed entry
 let instMapKey = null;
 
@@ -140,7 +141,7 @@ function rows() {
   const make = (a0) => {
     const a = withLive(a0);
     const inst = installedFor(a);
-    let status = core.statusOf(a, inst);
+    let status = core.statusOf(a, inst, gotVer[a.repo]);
     if (a.self) status = "self";
     return { app: a, status, installedVersion: inst ? inst.version : null };
   };
@@ -232,14 +233,21 @@ async function closeRunning(dir) {
 /** Short check after the installer has finished: does Windows now list the new version? */
 async function confirmInstalled(a, target, seconds = 30, before = null) {
   const end = Date.now() + seconds * 1000;
+  let inst = null;
   do {
     installed = await readInstalled();
     if (before) learnFrom(a, before);
-    const inst = installedFor(a);
-    if (inst && core.compareVersions(inst.version, target) !== -1) return true;
+    inst = installedFor(a);
+    if (inst && core.compareVersions(inst.version, target) !== -1) { rememberVer(a, target, inst); return true; }
     await new Promise((r) => setTimeout(r, 3000));
   } while (Date.now() < end);
+  if (inst) { rememberVer(a, target, inst); return true; } // program says an older number inside, but this release is installed
   return false;
+}
+
+function rememberVer(a, target, inst) {
+  gotVer[a.repo] = { tag: String(target || ""), display: inst.version || "", at: Date.now() };
+  saveJSON("got-versions.json", gotVer);
 }
 
 const psq = (s) => "'" + String(s).replace(/'/g, "''") + "'";
@@ -549,7 +557,7 @@ async function backgroundCheck() {
   try {
     await checkLive();
     const all = catalog ? catalog.all.map((a0) => { const a = withLive(a0); return { a, inst: installedFor(a) }; }) : [];
-    const ups = all.filter(({ a, inst }) => !a.self && core.statusOf(a, inst) === "update").map((x) => x.a);
+    const ups = all.filter(({ a, inst }) => !a.self && core.statusOf(a, inst, gotVer[a.repo]) === "update").map((x) => x.a);
     if (!ups.length) return;
     const leftover = [];
     for (const a of ups) {
@@ -558,7 +566,7 @@ async function backgroundCheck() {
       if (settings.autoUpdate && f) {
         await installApp(a.repo, { silent: true });
         const inst = installedFor(withLive(a));
-        if (core.statusOf(withLive(a), inst) === "update") leftover.push(a);
+        if (core.statusOf(withLive(a), inst, gotVer[a.repo]) === "update") leftover.push(a);
       } else leftover.push(a);
     }
     const key = leftover.map((a) => a.repo + a.version).join(",");
@@ -683,6 +691,7 @@ app.whenReady().then(async () => {
   portable = loadJSON("portable.json", {});
   learned = loadJSON("learned.json", {});
   learnedExe = loadJSON("learned-exe.json", {});
+  gotVer = loadJSON("got-versions.json", {});
   createWindow();
   createTray();
   applyStartup();
