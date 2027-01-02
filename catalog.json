@@ -2,7 +2,7 @@
  "schema": 1,
  "owner": "ibrata2",
  "site": "https://ibraprogram.netlify.app/",
- "generatedAt": "2027-01-02T15:24:34+00:00",
+ "generatedAt": "2027-01-02T20:47:56+00:00",
  "apps": [
   {
    "repo": "ibra-program",
@@ -12,7 +12,7 @@
    "about": "متجر برامج IBRA PROGRAM للويندوز — يجمع كل برامجي بمكان واحد: الاسم، الأيقونة، صور البرنامج، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة. والبرنامج يحدّث نفسه.\n\n• كل ساعة يفحص مستودعاتي؛ أي إصدار فيه ملف ويندوز (‎.exe / .msi / .zip) يظهر لحاله، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الويندوز»).\n• تخصيص اختياري لأي برنامج بملف ibra-windows.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden, regName).",
    "category": "",
    "homepage": "",
-   "pushedAt": "2027-01-02T07:48:00Z",
+   "pushedAt": "2027-01-02T15:24:36Z",
    "version": "v1.0.10",
    "releaseName": "IBRA PROGRAM v1.0.10",
    "releaseNotes": "IBRA PROGRAM v1.0.10\nمتجر برامج IBRA PROGRAM للويندوز — كل البرامج بمكان واحد، تثبيت وتحديث تلقائي.\nحمّل IBRA-PROGRAM-Setup-1.0.10.exe وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
@@ -50,6 +50,68 @@
    "_exeIcon": null,
    "_relIcon": null,
    "_fileId": 977342398,
+   "regName": ""
+  },
+  {
+   "repo": "ibra-drop",
+   "kind": "windows",
+   "name": "IBRA DROP",
+   "description": "إرسال واستلام ملفات AirDrop بين الآيفون وكمبيوتر Windows عن طريق كارت الواي فاي الداخلي، بواجهة عربية.",
+   "about": "إرسال واستلام ملفات AirDrop بين الآيفون وكمبيوتر Windows عن طريق كارت الواي فاي الداخلي، بواجهة عربية.\n\nتنزيل آخر إصدار\n\n• Windows 10 (2004) أو Windows 11، نسخة 64-bit، والبلوتوث مفعّل.\n• كارت واي فاي مدعوم: قائمة الكروت. بدون كارت مدعوم تعمل المشاركة على الشبكة المحلية فقط.\n• البرنامج يتحكم بكارت الواي فاي أثناء عمله. أنشئ نقطة استعادة قبل التثبيت، ولإرجاع الواي فاي افتح \"IBRA DROP - restore Windows Wi-Fi\" من قائمة ابدأ.",
+   "category": "",
+   "homepage": "",
+   "pushedAt": "2027-01-02T18:37:19Z",
+   "version": "v3.9.9",
+   "releaseName": "v3.9.9 (Preview)",
+   "releaseNotes": "نسخة تجريبية أولى من IBRA DROP، مبني على nekodrop 3.9.9.\n\n• إرسال واستلام الملفات بين الآيفون والكمبيوتر عبر AirDrop، على كروت الواي فاي المدعومة.\n• مشاركة الملفات على الشبكة المحلية للأجهزة التي كارتها غير مدعوم.\n• واجهة عربية كاملة وملف تثبيت عربي.\n• هوية وأيقونة IBRA DROP وصفحة \"حول\" جديدة.\n• التحديثات تصل من مستودع IBRA DROP.\n\nقبل التثبيت: أنشئ نقطة استعادة في Windows. إذا توقف الواي فاي، افتح \"IBRA DROP - restore Windows Wi-Fi\" من قائمة ابدأ.",
+   "releasedAt": "2027-01-02T18:37:20Z",
+   "platforms": [
+    "windows"
+   ],
+   "icon": "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/icon.png",
+   "screenshots": [
+    "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/feedback-guide-zh.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/feedback-window-zh.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/gpui-home-en.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/gpui-home.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/gpui-settings-en.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/gpui-settings.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/main-list-dark.png",
+    "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/main-radar.png"
+   ],
+   "self": false,
+   "deviceFiles": [],
+   "_meta": {
+    "v": 1,
+    "treeIcon": "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/icon.png",
+    "shots": [
+     "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/feedback-guide-zh.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/feedback-window-zh.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/gpui-home-en.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/gpui-home.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/gpui-settings-en.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/gpui-settings.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/main-list-dark.png",
+     "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/docs/screenshots/main-radar.png"
+    ],
+    "about": "إرسال واستلام ملفات AirDrop بين الآيفون وكمبيوتر Windows عن طريق كارت الواي فاي الداخلي، بواجهة عربية.\n\nتنزيل آخر إصدار\n\n• Windows 10 (2004) أو Windows 11، نسخة 64-bit، والبلوتوث مفعّل.\n• كارت واي فاي مدعوم: قائمة الكروت. بدون كارت مدعوم تعمل المشاركة على الشبكة المحلية فقط.\n• البرنامج يتحكم بكارت الواي فاي أثناء عمله. أنشئ نقطة استعادة قبل التثبيت، ولإرجاع الواي فاي افتح \"IBRA DROP - restore Windows Wi-Fi\" من قائمة ابدأ.",
+    "override": {},
+    "raw": "https://raw.githubusercontent.com/ibrata2/ibra-drop/main/"
+   },
+   "files": [
+    {
+     "name": "IBRA-DROP-3.9.9-setup.exe",
+     "url": "https://github.com/ibrata2/ibra-drop/releases/download/v3.9.9/IBRA-DROP-3.9.9-setup.exe",
+     "size": 26007844,
+     "type": "installer",
+     "id": 991328072
+    }
+   ],
+   "size": 26007844,
+   "versionName": "3.9.9",
+   "_exeIcon": null,
+   "_relIcon": null,
+   "_fileId": 991328072,
    "regName": ""
   },
   {
@@ -2353,7 +2415,7 @@
    "about": "تطبيق ويندوز يفتح المواقع والتطبيقات المحجوبة (مثل تليكرام).\n\nالمميزات\n• ثلاث طرق اتصال\n• WARP مجاني: سيرفر Cloudflare المجاني، يتسجل تلقائياً بدون حساب\n• كسر الحجب بدون سيرفر: تقطيع TLS + DNS مشفّر ضد الحجب المعتمد على اسم الموقع\n• وضعين: بروكسي النظام (بدون صلاحيات) أو كل الجهاز (TUN، يحتاج مسؤول) — يشمل تليكرام وكل البرامج\n• توجيه ذكي: المواقع العراقية تروح مباشرة والباقي عبر السيرفر\n• حظر الإعلانات، DNS مشفّر (Cloudflare / Google / Quad9 / AdGuard)\n• فحص سرعة حقيقي لكل السيرفرات، ترتيب، اختيار الأسرع، حذف المعطلة\n• عرض IP والدولة بعد الاتصال، سرعة التنزيل والرفع، مؤقت\n• أيقونة بجانب الساعة، تشغيل مع الويندوز، اتصال تلقائي\n• عربي / English، ثيمات: ذهبي، أحمر، فاتح، حسب النظام\n• تحديث تلقائي من داخل التطبيق\n• روابط MTProto (tg://proxy) تنفتح مباشرة داخل تليكرام",
    "category": "",
    "homepage": "",
-   "pushedAt": "2027-01-02T06:27:26Z",
+   "pushedAt": "2027-01-02T18:27:29Z",
    "version": "v1.0.9",
    "releaseName": "IBRA VPN 1.0.9",
    "releaseNotes": "",
@@ -2963,7 +3025,7 @@
    "about": "متجر تطبيقات IBRA PROGRAM للأندرويد — يجمع كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تثبيت بضغطة، وتحديث تلقائي من تنزل نسخة جديدة.\n\nشلون يشتغل\n• كل ساعة يفحص كل تطبيقاتي. أي تطبيق تنزل له نسخة أندرويد جديدة يظهر بالمتجر لحاله، والبرامج اللي نسخها للحاسبة أو الآيفون تظهر بقسم «برامج الحاسبة والآيفون».\n• الاسم والأيقونة والإصدار تنقرى من ملف التطبيق نفسه، ومعاها الشرح وصور التطبيق.\n• من تنزل نسخة جديدة، التطبيق يعرض «تحديث» ويحدّث تلقائياً بالخلفية.\n\nتخصيص أي تطبيق (اختياري)\nضع ملف ibra-android.json بجذر مستودع التطبيق:",
    "category": "",
    "homepage": "",
-   "pushedAt": "2027-01-02T07:54:36Z",
+   "pushedAt": "2027-01-02T15:28:46Z",
    "version": "v1.0.7",
    "releaseName": "IBRA ANDROID v1.0.7",
    "releaseNotes": "IBRA ANDROID v1.0.7\nمتجر تطبيقات IBRA PROGRAM — كل التطبيقات بمكان واحد، تثبيت وتحديث تلقائي.\nنسخة واحدة (Universal) تشتغل على كل أجهزة الأندرويد: موبايل، تابلت، تلفزيون، شاشة سيارة.\nبرمجة وتطوير ابراهيم الخزرجي",
@@ -3257,7 +3319,7 @@
    "about": "متجر تطبيقات IBRA PROGRAM للآيفون — كل تطبيقاتي بمكان واحد: الاسم، الأيقونة، صور التطبيق، الشرح، تحميل بضغطة وتوقيع بتطبيق التوقيع، وتنبيه من تنزل نسخة جديدة.\n\n• كل ساعة يفحص تطبيقاتي؛ أي نسخة آيفون جديدة تظهر لحالها، وتتحكم بالظاهر من لوحة الموقع (قسم «متجر الآيفون»).\n• مصدر لتطبيقات التوقيع (ESign، Feather، Scarlet، SideStore): https://raw.githubusercontent.com/ibrata2/ibra-iphone/catalog/source.json\n• تخصيص اختياري لأي تطبيق بملف ibra-iphone.json بجذر مستودعه (name, description, about, icon, screenshots, category, hidden).",
    "category": "",
    "homepage": "",
-   "pushedAt": "2027-01-02T11:28:18Z",
+   "pushedAt": "2027-01-02T18:22:19Z",
    "version": "v1.0.2",
    "releaseName": "IBRA IPHONE v1.0.2",
    "releaseNotes": "IBRA IPHONE v1.0.2\nمتجر تطبيقات IBRA PROGRAM للآيفون — كل التطبيقات بمكان واحد، تحميل وتوقيع بتطبيق التوقيع، وتنبيه بالتحديثات.\nوقّع الملف بتطبيق التوقيع مالتك وثبّته.\nبرمجة وتطوير ابراهيم الخزرجي",
